@@ -42,14 +42,14 @@ body {
 }
 
 .container {
-    width: 92%;
-    max-width: 1200px;
+    width: 94%;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 0 12px;
+    padding: 0 14px;
 }
 
 section {
-    padding: 68px 0;
+    padding: 56px 0;
 }
 
 img {
@@ -84,20 +84,22 @@ header.scrolled {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 0;
+    padding: 11px 0;
+    gap: 16px;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     text-decoration: none;
+    flex-shrink: 0;
 }
 
 /* Logo Peta Pulau Madura */
 .logo-map {
-    width: 62px;
-    height: 30px;
+    width: 58px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -111,14 +113,14 @@ header.scrolled {
 }
 
 .lang-select {
-    height: 36px;
-    padding: 0 10px;
+    height: 34px;
+    padding: 0 8px;
     border: 1px solid var(--border);
     border-radius: 6px;
     background: #ffffff;
     color: var(--ink);
     font-family: inherit;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
     outline: none;
@@ -132,23 +134,30 @@ header.scrolled {
 
 .logo-text {
     font-family: var(--font-sans);
-    font-size: 1.15rem;
+    font-size: 1.04rem;
     font-weight: 700;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
     color: var(--ink);
     line-height: 1.1;
 }
 
-.logo-text span {
+.logo-brand {
+    display: block;
+    white-space: nowrap;
+}
+
+.logo-text .logo-accent,
+.logo-text span.logo-accent {
     color: var(--madura-red);
 }
 
 .logo-sub {
     display: block;
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 1.8px;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 1.15px;
+    line-height: 1.25;
     color: var(--muted);
     margin-top: 2px;
 }
@@ -156,36 +165,38 @@ header.scrolled {
 nav {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
 }
 
 nav ul {
     display: flex;
     list-style: none;
     align-items: center;
-    gap: 24px;
+    gap: 18px;
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
+    flex-shrink: 0;
 }
 
 .header-action-btn {
     background: #ffffff;
     border: 1px solid var(--border);
     color: var(--ink);
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 3px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.77rem;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
     transition: border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -212,10 +223,11 @@ nav ul li a {
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
     padding: 6px 0;
+    white-space: nowrap;
     border-bottom: 2px solid transparent;
     transition: color 0.2s ease, border-color 0.2s ease;
 }
@@ -244,26 +256,26 @@ nav ul li a.active {
     justify-content: center;
 }
 
-/* ===== HERO EDITORIAL (ATAS PUTIH / FOTO, BAWAH MERAH SOLID) ===== */
+/* ===== HERO EDITORIAL (PROPORSIONAL DI SKALA 100%) ===== */
 .hero-editorial {
-    padding: 96px 0 0;
+    padding: 84px 0 0;
     background: #ffffff;
 }
 
 .hero-layout {
     display: grid;
     grid-template-columns: 1.85fr 1fr;
-    gap: 28px;
+    gap: 24px;
     align-items: stretch;
-    padding-bottom: 42px;
+    padding-bottom: 28px;
 }
 
 .hero-feature {
     position: relative;
-    min-height: 490px;
+    min-height: 430px;
     background: #141414;
     overflow: hidden;
-    border-radius: 4px;
+    border-radius: 8px;
 }
 
 .hero-slider {
@@ -299,35 +311,36 @@ nav ul li a.active {
 .hero-content {
     position: relative;
     z-index: 2;
-    padding: 36px;
+    padding: 28px 32px;
     color: #ffffff;
-    max-width: 720px;
+    max-width: 700px;
 }
 
 .hero-kicker {
     display: inline-block;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: 1.8px;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
     color: #ffffff;
     background: var(--madura-red);
     padding: 4px 10px;
-    margin-bottom: 14px;
+    border-radius: 3px;
+    margin-bottom: 12px;
 }
 
 .hero-content h1 {
     font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 3vw, 2.55rem);
+    font-size: clamp(1.55rem, 2.5vw, 2.25rem);
     color: #ffffff;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     line-height: 1.24;
 }
 
 .hero-content p {
-    font-size: 0.98rem;
+    font-size: 0.94rem;
     color: rgba(255, 255, 255, 0.88);
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .hero-nav {
@@ -407,8 +420,8 @@ nav ul li a.active {
 
 .sidebar-item {
     display: flex;
-    gap: 14px;
-    padding: 14px 0;
+    gap: 12px;
+    padding: 10px 0;
     border-bottom: 1px solid var(--border);
     text-decoration: none;
     color: inherit;
@@ -420,10 +433,10 @@ nav ul li a.active {
 }
 
 .sidebar-thumb {
-    width: 96px;
-    height: 70px;
+    width: 86px;
+    height: 62px;
     object-fit: cover;
-    border-radius: 3px;
+    border-radius: 4px;
     flex-shrink: 0;
 }
 
@@ -1242,6 +1255,13 @@ nav ul li a.active {
     font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
 }
 
+[dir="rtl"] .madura-svg-map,
+[dir="rtl"] .logo-map,
+[dir="rtl"] .hero-nav,
+[dir="rtl"] .hero-indicators {
+    direction: ltr;
+}
+
 [dir="rtl"] .madura-quote-box {
     border-left: 1px solid var(--border);
     border-right: 5px solid var(--madura-red);
@@ -1250,6 +1270,18 @@ nav ul li a.active {
 [dir="rtl"] .agenda-item {
     border-left: 1px solid var(--border);
     border-right: 4px solid var(--madura-red);
+}
+
+[dir="rtl"] .detail-gallery h2,
+[dir="rtl"] .related-section h2 {
+    border-left: none;
+    padding-left: 0;
+    border-right: 4px solid var(--madura-red);
+    padding-right: 12px;
+}
+
+[dir="rtl"] .detail-header {
+    text-align: right;
 }
 
 /* ===== ABOUT SECTION ===== */

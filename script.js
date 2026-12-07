@@ -44,7 +44,6 @@ document.addEventListener('DOMContentLoaded', function () {
         { path: 'sejarah/monumenperjuangan.html', group: 'Sejarah', tag: 'Monumen', title: 'Monumen Perjuangan Sampang', loc: 'Pusat Kota', img: 'https://media.zcreators.id/crop/0x0:0x0/750x500/photo/indizone/2023/02/22/jzs7l0j/unik-monumen-kota-ini-berbentuk-tombak-ada-3-unsur-islam-di-dalamnya61.jpg' }
     ];
 
-    // Data Peta Interaktif Pulau Madura
     const MAP_PINS = {
         camplong: {
             img: 'https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg',
@@ -114,11 +113,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // Kamus terjemahan 4 Bahasa: Indonesia (id), English (en), Arabic (ar), Chinese (zh)
     const TRANSLATIONS = {
         id: {
             docTitle: 'Wisata Sampang - Jelajah Alam, Kuliner & Budaya Madura',
-            logoSub: 'Pulau Madura • Jawa Timur',
+            logoSubHtml: 'Pulau Madura<br>Jawa Timur',
             nav: ['Beranda', 'Wisata', 'Kuliner', 'Sejarah', 'Budaya', 'Peta', 'Tentang'],
             btnSearch: 'Cari',
             btnPlan: 'Rencana',
@@ -150,6 +148,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['Semua', 'Hidangan Utama', 'Khas Pesisir', 'Jajanan & Oleh-Oleh'],
                 sejarah: ['Semua', 'Religi & Ziarah', 'Keraton & Tokoh', 'Budaya & Arkeologi']
             },
+            mapPills: ['Pantai Camplong', 'Air Terjun Toroan', 'Pulau Mandangin', 'Bahari Ketapang', 'Kota Sampang', 'Bukit Jaddih'],
+            mapLegend: ['Wilayah Kabupaten Sampang', 'Bangkalan', 'Pamekasan', 'Sumenep'],
             readMore: 'Lihat Selengkapnya',
             openDetail: 'Buka Halaman Detail',
             emptySearch: 'Destinasi tidak ditemukan. Silakan ubah kata kunci atau pilih kategori Semua.',
@@ -170,17 +170,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 { time: 'Bulan Hijriah', title: 'Ziarah & Haul Leluhur', desc: 'Kunjungan ziarah ke Makam Ratu Ibu, Masjid Jami’ Sampang, dan situs tokoh ulama serta bangsawan Madura.' }
             ],
             guideTabs: ['Rute & Akses', 'Waktu Terbaik', 'Etika Lokal'],
-            footer: { desc: 'Portal informasi wisata, kuliner otentik, situs bersejarah, dan budaya Suku Madura di Kabupaten Sampang.', col2: 'Rubrik', col3: 'Kontak', col4: 'Jam Operasional' },
+            footer: {
+                brandTitle: 'Wisata Sampang',
+                desc: 'Portal informasi wisata, kuliner otentik, situs bersejarah, dan budaya Suku Madura di Kabupaten Sampang.',
+                col2: 'Rubrik',
+                col2Links: ['Beranda', 'Destinasi Wisata', 'Kuliner Khas', 'Situs Bersejarah', 'Budaya Madura'],
+                col3: 'Kontak',
+                col4: 'Jam Operasional',
+                hours: ['Senin - Jumat: 9:00 - 17:00', 'Sabtu: 9:00 - 15:00', 'Minggu: Tutup']
+            },
             searchModalPh: 'Cari wisata, kuliner, atau situs sejarah Sampang...',
             planTitle: 'Rencana Kunjungan Sampang',
             planEmpty: 'Belum ada tempat atau kuliner yang disimpan. Klik ikon bookmark pada kartu untuk menyusun daftar kunjungan Anda ke Sampang.',
             planCopy: 'Salin Daftar',
             planClear: 'Kosongkan',
-            detailUI: { home: 'Beranda', save: 'Simpan ke Rencana Wisata', saved: 'Tersimpan di Rencana', shareWa: 'Bagikan ke WhatsApp', copy: 'Salin Tautan', copied: 'Tautan Disalin', related: 'Baca Juga di Sampang', read: 'Baca' }
+            groups: { Wisata: 'Wisata', Kuliner: 'Kuliner', Sejarah: 'Sejarah' },
+            detailUI: { home: 'Beranda', save: 'Simpan ke Rencana Wisata', saved: 'Tersimpan di Rencana', shareWa: 'Bagikan ke WhatsApp', copy: 'Salin Tautan', copied: 'Tautan Disalin', gallery: 'Galeri Foto', related: 'Baca Juga di Sampang', read: 'Baca' }
         },
         en: {
             docTitle: 'Wisata Sampang - Explore Nature, Culinary & Madura Culture',
-            logoSub: 'Madura Island • East Java',
+            logoSubHtml: 'Madura Island<br>East Java',
             nav: ['Home', 'Destinations', 'Culinary', 'History', 'Culture', 'Map', 'About'],
             btnSearch: 'Search',
             btnPlan: 'Itinerary',
@@ -212,6 +221,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['All', 'Main Dishes', 'Coastal Food', 'Snacks & Gifts'],
                 sejarah: ['All', 'Religion & Pilgrimage', 'Royal & Figures', 'Culture & Archaeology']
             },
+            mapPills: ['Camplong Beach', 'Toroan Waterfall', 'Mandangin Island', 'Ketapang Marine', 'Sampang City', 'Jaddih Hills'],
+            mapLegend: ['Sampang Regency', 'Bangkalan', 'Pamekasan', 'Sumenep'],
             readMore: 'Read More',
             openDetail: 'Open Full Page',
             emptySearch: 'No destinations found. Try another keyword or select All.',
@@ -232,17 +243,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 { time: 'Hijri Calendar', title: 'Heritage Pilgrimage & Haul', desc: 'Spiritual visits to Ratu Ibu Tomb, Sampang Grand Mosque, and tombs of respected Madurese leaders.' }
             ],
             guideTabs: ['Routes & Access', 'Best Time', 'Local Etiquette'],
-            footer: { desc: 'Complete guide to tourism, authentic cuisine, historical sites, and Madurese culture in Sampang.', col2: 'Sections', col3: 'Contact', col4: 'Opening Hours' },
+            footer: {
+                brandTitle: 'Wisata Sampang',
+                desc: 'Complete guide to tourism, authentic cuisine, historical sites, and Madurese culture in Sampang.',
+                col2: 'Sections',
+                col2Links: ['Home', 'Tourist Destinations', 'Traditional Culinary', 'Historical Sites', 'Madura Culture'],
+                col3: 'Contact',
+                col4: 'Opening Hours',
+                hours: ['Monday - Friday: 9:00 - 17:00', 'Saturday: 9:00 - 15:00', 'Sunday: Closed']
+            },
             searchModalPh: 'Search Sampang destinations, food, or historical sites...',
             planTitle: 'Sampang Trip Plan',
             planEmpty: 'No places or dishes saved yet. Click the bookmark icon on any card to build your Sampang itinerary.',
             planCopy: 'Copy List',
             planClear: 'Clear All',
-            detailUI: { home: 'Home', save: 'Save to Trip Plan', saved: 'Saved in Plan', shareWa: 'Share via WhatsApp', copy: 'Copy Link', copied: 'Link Copied', related: 'Related in Sampang', read: 'Read' }
+            groups: { Wisata: 'Destinations', Kuliner: 'Culinary', Sejarah: 'History' },
+            detailUI: { home: 'Home', save: 'Save to Trip Plan', saved: 'Saved in Plan', shareWa: 'Share via WhatsApp', copy: 'Copy Link', copied: 'Link Copied', gallery: 'Photo Gallery', related: 'Related in Sampang', read: 'Read' }
         },
         ar: {
             docTitle: 'سياحة سامبانغ - استكشاف الطبيعة والمطبخ وثقافة مادورا',
-            logoSub: 'جزيرة مادورا • جاوة الشرقية',
+            logoSubHtml: 'جزيرة مادورا<br>جاوة الشرقية',
             nav: ['الرئيسية', 'السياحة', 'المأكولات', 'التاريخ', 'الثقافة', 'الخريطة', 'حول'],
             btnSearch: 'بحث',
             btnPlan: 'خطتي',
@@ -274,6 +294,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['الكل', 'أطباق رئيسية', 'مأكولات ساحلية', 'حلويات وهدايا'],
                 sejarah: ['الكل', 'ديني وزيارة', 'ملكي وشخصيات', 'ثقافة وآثار']
             },
+            mapPills: ['شاطئ كامبلونغ', 'شلال توروآن', 'جزيرة ماندانغين', 'سياحة كيتابانغ', 'مدينة سامبانغ', 'تلال جاديه'],
+            mapLegend: ['مقاطعة سامبانغ', 'بانغالان', 'باميكاسان', 'سومينيب'],
             readMore: 'اقرأ المزيد',
             openDetail: 'فتح صفحة التفاصيل',
             emptySearch: 'لم يتم العثور على نتائج. جرّب كلمة أخرى أو اختر الكل.',
@@ -294,17 +316,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 { time: 'التقويم الهجري', title: 'الزيارة والحول التراثي', desc: 'زيارات روحانية وتاريخية لضريح راتو إيبو والجامع الكبير ومعالم الأجداد.' }
             ],
             guideTabs: ['المسار والوصول', 'أفضل وقت', 'الآداب المحلية'],
-            footer: { desc: 'دليل شامل للسياحة والمأكولات الأصيلة والمعالم التاريخية وثقافة قبيلة مادورا في سامبانغ.', col2: 'الأقسام', col3: 'التواصل', col4: 'ساعات العمل' },
+            footer: {
+                brandTitle: 'سياحة سامبانغ',
+                desc: 'دليل شامل للسياحة والمأكولات الأصيلة والمعالم التاريخية وثقافة قبيلة مادورا في سامبانغ.',
+                col2: 'الأقسام',
+                col2Links: ['الرئيسية', 'الوجهات السياحية', 'المأكولات التقليدية', 'المواقع التاريخية', 'ثقافة مادورا'],
+                col3: 'التواصل',
+                col4: 'ساعات العمل',
+                hours: ['الاثنين - الجمعة: 9:00 - 17:00', 'السبت: 9:00 - 15:00', 'الأحد: مغلق']
+            },
             searchModalPh: 'ابحث عن وجهات أو مأكولات أو معالم سامبانغ...',
             planTitle: 'خطة زيارة سامبانغ',
             planEmpty: 'لم يتم حفظ أي مواقع بعد. اضغط على أيقونة الحفظ في أي بطاقة لإعداد قائمة رحلتك.',
             planCopy: 'نسخ القائمة',
             planClear: 'مسح الكل',
-            detailUI: { home: 'الرئيسية', save: 'حفظ في خطة الزيارة', saved: 'محفوظ في الخطة', shareWa: 'مشاركة عبر واتساب', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط', related: 'اقرأ أيضاً في سامبانغ', read: 'اقرأ' }
+            groups: { Wisata: 'السياحة', Kuliner: 'المأكولات', Sejarah: 'التاريخ' },
+            detailUI: { home: 'الرئيسية', save: 'حفظ في خطة الزيارة', saved: 'محفوظ في الخطة', shareWa: 'مشاركة عبر واتساب', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط', gallery: 'معرض الصور', related: 'اقرأ أيضاً في سامبانغ', read: 'اقرأ' }
         },
         zh: {
             docTitle: '桑邦旅游 - 探索马都拉自然风光、美食与文化',
-            logoSub: '马都拉岛 • 东爪哇',
+            logoSubHtml: '马都拉岛<br>东爪哇',
             nav: ['首页', '景点', '美食', '历史', '文化', '地图', '关于'],
             btnSearch: '搜索',
             btnPlan: '行程单',
@@ -336,6 +367,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['全部', '主食风味', '海鲜特色', '糕点伴手礼'],
                 sejarah: ['全部', '宗教朝圣', '王室与人物', '文化与考古']
             },
+            mapPills: ['甘普隆海滩', '托罗安瀑布', '曼丹金岛', '克塔邦海洋区', '桑邦市区', '贾迪山丘'],
+            mapLegend: ['桑邦县区域', '邦加兰', '巴米加三', '苏梅内普'],
             readMore: '查看详情',
             openDetail: '打开详情页',
             emptySearch: '未找到相关景点，请更换关键词或选择“全部”。',
@@ -356,13 +389,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 { time: '伊斯兰历月', title: '历史朝圣与纪念活动', desc: '前往拉图伊布陵墓、桑邦大清真寺及马都拉先贤遗址的传统参访活动。' }
             ],
             guideTabs: ['交通路线', '最佳季节', '当地礼仪'],
-            footer: { desc: '全面介绍东爪哇马都拉岛桑邦县的旅游景点、地道美食、历史古迹与马都拉族文化。', col2: '栏目导航', col3: '联系方式', col4: '服务时间' },
+            footer: {
+                brandTitle: '桑邦旅游',
+                desc: '全面介绍东爪哇马都拉岛桑邦县的旅游景点、地道美食、历史古迹与马都拉族文化。',
+                col2: '栏目导航',
+                col2Links: ['首页', '旅游景点', '特色美食', '历史古迹', '马都拉文化'],
+                col3: '联系方式',
+                col4: '服务时间',
+                hours: ['周一至周五: 9:00 - 17:00', '周六: 9:00 - 15:00', '周日: 休息']
+            },
             searchModalPh: '搜索桑邦景点、美食或历史遗迹...',
             planTitle: '桑邦行程清单',
             planEmpty: '暂未收藏任何地点。点击卡片右上角书签图标即可规划您的桑邦之旅。',
             planCopy: '复制清单',
             planClear: '清空',
-            detailUI: { home: '首页', save: '加入行程单', saved: '已加入行程', shareWa: '分享到 WhatsApp', copy: '复制链接', copied: '链接已复制', related: '桑邦相关推荐', read: '阅读' }
+            groups: { Wisata: '景点', Kuliner: '美食', Sejarah: '历史' },
+            detailUI: { home: '首页', save: '加入行程单', saved: '已加入行程', shareWa: '分享到 WhatsApp', copy: '复制链接', copied: '链接已复制', gallery: '照片画廊', related: '桑邦相关推荐', read: '阅读' }
         }
     };
 
@@ -601,7 +643,665 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // Simpan salinan teks asli bahasa Indonesia dari DOM saat halaman dimuat
+    // Terjemahan lengkap untuk seluruh 24 halaman detail (EN, AR, ZH)
+    const DETAIL_TRANSLATIONS = {
+        en: {
+            'wisata/airterjuntoroan.html': {
+                h1: 'Toroan Waterfall',
+                sub: 'A unique waterfall flowing directly into the sea, offering breathtaking coastal scenery.',
+                h2: 'About Toroan Waterfall',
+                p1: 'Toroan Waterfall is one of the natural wonders of Sampang, Madura. Its uniqueness lies in its location directly facing the sea, creating a rare and mesmerizing sight. Freshwater cascading down a 25-meter cliff blends with the deep blue ocean for an unforgettable visual experience.',
+                p2: 'The surrounding area remains lush and natural with green vegetation, making it an ideal spot for peaceful nature walks and photography. Although access requires a bit of effort, the beauty waiting at the shore is well worth the journey.',
+                metas: ['Location: Banyuates, Sampang', 'Rating: 4.3/5', 'Category: Nature, Adventure', 'Entrance Fee: Free (parking fee may apply)'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/aluntrunjoyo.html': {
+                h1: 'Trunjoyo City Square',
+                sub: 'A green city park equipped with family recreation areas and scenic photo spots.',
+                h2: 'About Trunjoyo City Square',
+                p1: 'Trunjoyo City Square is the lively heart of recreation and community life in Sampang. This spacious, well-kept urban park is a favorite spot to relax, exercise, or spend quality time with family, featuring playgrounds, a jogging track, and flower gardens.',
+                p2: 'In the evening, the square comes alive with local street food vendors and decorative lights. It is a welcoming gathering place for residents and travelers of all ages.',
+                metas: ['Location: Sampang City', 'Rating: 4.0/5', 'Category: Family, Recreation', 'Entrance Fee: Free'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/baharigiliketapang.html': {
+                h1: 'Giliketapang Marine',
+                sub: 'A marine tourism destination with water activities including snorkeling, diving, and fishing.',
+                h2: 'About Giliketapang Marine',
+                p1: 'Giliketapang Marine is a paradise for ocean lovers in Madura. With clear waters and captivating underwater life, it is ideal for snorkeling and diving among preserved coral reefs and colorful marine species.',
+                p2: 'Visitors can also enjoy fishing or simply relaxing by the beach in the gentle sea breeze. Snorkeling gear rentals and local boats are available to explore the best marine spots.',
+                metas: ['Location: Ketapang, Sampang', 'Rating: 4.2/5', 'Category: Beach, Marine, Adventure', 'Entrance Fee: Rp 15,000'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/bukitjaddih.html': {
+                h1: 'Jaddih Limestone Hill',
+                sub: 'A unique white limestone landscape with a turquoise lake, often called "Little Cappadocia".',
+                h2: 'About Jaddih Limestone Hill',
+                p1: 'Jaddih Hill is a former limestone quarry transformed into one of Madura’s most distinctive attractions. Natural and carved white rock formations create a dramatic landscape crowned by turquoise pools in the quarry basins.',
+                p2: 'Extremely popular among photographers and nature travelers, visitors can explore small caves, climb scenic viewpoints, and enjoy the striking contrast of white cliffs and emerald water.',
+                metas: ['Location: Jaddih, Madura', 'Rating: 4.7/5', 'Category: Nature, Photography', 'Entrance Fee: Rp 5,000'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/goalebar.html': {
+                h1: 'Goa Lebar Madura',
+                sub: 'A natural limestone cave with impressive rock formations and spacious caverns.',
+                h2: 'About Goa Lebar Madura',
+                p1: 'Goa Lebar is an intriguing natural attraction known for its wide limestone passages and stunning stalactite and stalagmite formations shaped over thousands of years.',
+                p2: 'Sunlight filtering through natural crevices creates dramatic lighting inside the cave, making it a rewarding stop for adventure seekers and photographers. Bring a flashlight and wear comfortable footwear.',
+                metas: ['Location: Madura, East Java', 'Rating: 4.3/5', 'Category: Nature, Adventure', 'Entrance Fee: Rp 5,000'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/pantaicamplong.html': {
+                h1: 'Camplong Beach',
+                sub: 'One of the finest beaches in Sampang, offering calming coastal scenery and leisure activities.',
+                h2: 'About Camplong Beach',
+                p1: 'Camplong Beach is a beloved destination in Sampang, Madura, famous for its soft white sand and clear coastal waters. Shaded by casuarina trees, the shoreline offers a cool and relaxing atmosphere for families and friends.',
+                p2: 'Guests can swim, stroll along the shore, or watch tranquil sunsets over the Madura Strait. Facilities including food stalls, restrooms, and spacious parking are readily available.',
+                metas: ['Location: Camplong, Sampang', 'Rating: 4.5/5', 'Category: Beach, Family', 'Entrance Fee: Rp 10,000'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/pulaumandangin.html': {
+                h1: 'Mandangin Island',
+                sub: 'A serene small island with authentic Madurese fishermen life and unspoiled beaches.',
+                h2: 'About Mandangin Island',
+                p1: 'Mandangin Island lies just off the southern coast of Sampang, offering an authentic glimpse into traditional Madurese maritime life. Its clear waters and quiet beaches are ideal for relaxing far from city crowds.',
+                p2: 'Visitors can interact warmly with local fishermen, learn about coastal traditions, and enjoy freshly caught seafood straight from the island.',
+                metas: ['Location: Sampang', 'Rating: 4.6/5', 'Category: Beach, Culture, Nature', 'Entrance Fee: Free (boat fare applies)'],
+                back: 'Back to Tourist Destinations'
+            },
+            'wisata/sampangwaterpark.html': {
+                h1: 'Sampang Water Park',
+                sub: 'The largest water park in Sampang, offering splash pools and rides for all ages.',
+                h2: 'About Sampang Water Park',
+                p1: 'Sampang Water Park is a popular family destination featuring diverse swimming pools, thrilling water slides, wave pools, and dedicated kids’ splash zones.',
+                p2: 'Clean surroundings, complete facilities, and friendly staff make it an ideal weekend outing for families visiting Sampang.',
+                metas: ['Location: Sampang City', 'Rating: 4.3/5', 'Category: Family, Water Recreation', 'Entrance Fee: Rp 30,000'],
+                back: 'Back to Tourist Destinations'
+            },
+            'kuliner/bebeksinjay.html': {
+                h1: 'Bebek Sinjay',
+                sub: 'Spiced Madurese fried duck served with tangy and fiery young-mango sambal.',
+                h2: 'About Bebek Sinjay',
+                p1: 'Bebek Sinjay is a legendary Madurese dish widely loved in Sampang. Crispy on the outside and tender inside, the duck is marinated in rich spices and served with warm rice, toasted coconut flakes, and refreshing spicy young-mango sambal.',
+                p2: 'Its unforgettable savory-spicy balance draws travelers from across East Java. Be sure to taste this Madurese classic during your trip.',
+                metas: ['Location: Authentic Madura', 'Rating: 4.5/5', 'Category: Poultry, Spicy', 'Price: From Rp 25,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/kueladrang.html': {
+                h1: 'Kue Ladrang',
+                sub: 'Traditional crispy pastry sticks and sweet snacks from Sampang.',
+                h2: 'About Kue Ladrang',
+                p1: 'Kue Ladrang is a traditional crisp snack shaped like golden sticks, seasoned with savory garlic or palm sugar. Fried until crunchy and aromatic, it pairs wonderfully with tea or coffee at family gatherings.',
+                p2: 'Loved by both children and elders, Kue Ladrang is a favorite Sampang treat and popular souvenir to bring home.',
+                metas: ['Location: Authentic Sampang', 'Rating: 4.4/5', 'Category: Snack, Traditional', 'Price: From Rp 10,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/lenolen.html': {
+                h1: 'Len Olen',
+                sub: 'Sampang’s signature chewy, sweet traditional market delicacy.',
+                h2: 'About Len Olen',
+                p1: 'Len Olen is a traditional Sampang delicacy made from cassava or sweet potato dough, shaped and fried until pleasantly chewy, then topped with melted palm sugar or grated coconut.',
+                p2: 'Often found at traditional morning markets in Sampang, Len Olen offers a comforting taste of classic Madurese sweets.',
+                metas: ['Location: Authentic Sampang', 'Rating: 4.6/5', 'Category: Snack, Traditional', 'Price: From Rp 5,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/lontongcampur.html': {
+                h1: 'Lontong Campur',
+                sub: 'Compressed rice cakes with vegetables, egg, and tofu in creamy coconut peanut sauce.',
+                h2: 'About Lontong Campur',
+                p1: 'Lontong Campur is a beloved Sampang comfort meal combining sliced rice cakes, bean sprouts, fried tofu, and boiled egg, drenched in savory spiced coconut milk and peanut gravy.',
+                p2: 'Its rich harmony of creamy, nutty, and fresh flavors makes it a satisfying choice for lunch or dinner in Sampang.',
+                metas: ['Location: Authentic Sampang', 'Rating: 4.2/5', 'Category: Rice Cake, Traditional', 'Price: From Rp 15,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/nasikobel.html': {
+                h1: 'Nasi Kobel',
+                sub: 'Traditional Sampang fishermen meal of warm rice, salted fish, shrimp-paste sambal, and greens.',
+                h2: 'About Nasi Kobel',
+                p1: 'Nasi Kobel reflects the simple, hearty coastal life of Sampang fishermen. Steaming rice is paired with crispy salted fish, fiery terasi sambal, and fresh cucumber or basil leaves.',
+                p2: 'The bold blend of savory, salty, spicy, and fresh flavors makes Nasi Kobel an authentic must-try coastal specialty.',
+                metas: ['Location: Authentic Sampang', 'Rating: 4.4/5', 'Category: Rice, Fish, Traditional', 'Price: From Rp 15,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/nasiserpang.html': {
+                h1: 'Nasi Serpang',
+                sub: 'Coastal Sampang rice platter loaded with seasoned seafood sides and spicy sambal.',
+                h2: 'About Nasi Serpang',
+                p1: 'Nasi Serpang is a richly flavored coastal rice dish served with assorted Madurese-spiced seafood such as fried fish, squid, shrimp, and shellfish, paired with bold shrimp-paste sambal.',
+                p2: 'Every plate captures the maritime richness of Sampang’s coastline in one memorable meal.',
+                metas: ['Location: Authentic Sampang', 'Rating: 4.3/5', 'Category: Rice, Seafood, Spicy', 'Price: From Rp 25,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/satemadura.html': {
+                h1: 'Madura Satay',
+                sub: 'Charcoal-grilled skewers glazed in savory peanut sauce with rice cakes and shallots.',
+                h2: 'About Madura Satay',
+                p1: 'Madura Satay is one of Indonesia’s most iconic dishes, originating from Madura including Sampang. Tender chicken or mutton skewers are grilled over charcoal and smothered in rich, slightly sweet peanut sauce with fresh sliced shallots.',
+                p2: 'Every bite delivers smoky tenderness and deep spice—an essential culinary experience in Madura.',
+                metas: ['Location: Authentic Madura', 'Rating: 4.8/5', 'Category: Grilled Meat, Traditional', 'Price: From Rp 20,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'kuliner/sotomadura.html': {
+                h1: 'Soto Madura',
+                sub: 'Savory golden turmeric broth soup with tender meat, bean sprouts, vermicelli, and egg.',
+                h2: 'About Soto Madura',
+                p1: 'Soto Madura is renowned for its aromatic, clear golden broth rich with turmeric, galangal, and Madurese spices, served with tender chicken or beef, bean sprouts, glass noodles, boiled egg, and crispy shallots.',
+                p2: 'Warm, comforting, and flavorful at any hour of the day, it remains a favorite across Sampang.',
+                metas: ['Location: Authentic Madura', 'Rating: 4.7/5', 'Category: Soup, Meat, Traditional', 'Price: From Rp 18,000'],
+                back: 'Back to Traditional Culinary'
+            },
+            'sejarah/astatinggi.html': {
+                h1: 'Asta Tinggi',
+                sub: 'Royal burial complex of Madurese rulers from the Cakraningrat dynasty with grand stone architecture.',
+                h2: 'About Asta Tinggi',
+                p1: 'Asta Tinggi is an ancient royal cemetery complex reflecting the architectural artistry and royal heritage of Madura’s ruling dynasties. Carved stone gateways and ornate tombs showcase centuries of craftsmanship.',
+                p2: 'Beyond its historical significance, Asta Tinggi serves as a peaceful pilgrimage destination offering insight into Madura’s royal past.',
+                metas: ['Location: Madura', 'Period: 17th – 19th Century', 'Category: History, Royal Tomb, Culture', 'Entrance Fee: Free (voluntary donation)'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/makampangerantjakraningrat.html': {
+                h1: 'Prince Tjakraningrat Tomb',
+                sub: 'Historic tomb of a Madurese prince who played a vital role in spreading Islam and governance.',
+                h2: 'About Prince Tjakraningrat Tomb',
+                p1: 'The Tomb of Prince Tjakraningrat is a significant heritage site in Sampang honoring a respected noble leader remembered for his role in Islamic scholarship and regional development.',
+                p2: 'Its distinctive traditional architecture and historical narratives offer visitors a meaningful window into Sampang’s past.',
+                metas: ['Location: Sampang', 'Period: 17th Century', 'Category: History, Tomb, Heritage', 'Entrance Fee: Free (voluntary donation)'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/makamratuibu.html': {
+                h1: 'Ratu Ibu Tomb Sampang',
+                sub: 'A revered historical pilgrimage site rich in spiritual and cultural heritage.',
+                h2: 'About Ratu Ibu Tomb Sampang',
+                p1: 'The Tomb of Ratu Ibu (Syarifah Ambami) in Madegen, Sampang, is one of Madura’s most respected pilgrimage sites, honoring an influential figure in the spread of Islam and local culture.',
+                p2: 'With serene surroundings and classic Madurese tomb architecture, visitors come for reflection, prayer, and historical appreciation.',
+                metas: ['Location: Madegen, Sampang', 'Period: 17th Century', 'Category: History, Religion, Tomb', 'Entrance Fee: Free (voluntary donation)'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/masjidjamisampang.html': {
+                h1: "Jami' Mosque Sampang",
+                sub: 'Sampang’s oldest mosque, built in the 17th century with distinctive Madurese architecture.',
+                h2: "About Jami' Mosque Sampang",
+                p1: "Masjid Jami' Sampang is one of the oldest and most important religious landmarks in the regency. Built in the 17th century, it stands as a testament to the growth of Islam in Madura through classic Javanese-Madurese architecture.",
+                p2: 'Today it remains an active center of worship, community gatherings, and living cultural heritage in central Sampang.',
+                metas: ['Location: Central Sampang', 'Founded: 17th Century', 'Category: History, Religion', 'Entrance Fee: Free'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/monumenperjuangan.html': {
+                h1: 'Sampang Struggle Monument',
+                sub: 'A monument commemorating the bravery of Sampang’s people in defending Indonesian independence.',
+                h2: 'About Sampang Struggle Monument',
+                p1: 'The Sampang Struggle Monument symbolizes the courage and sacrifice of local patriots who fought against colonial forces. Its spear-like form with Islamic cultural motifs reflects strong Madurese identity.',
+                p2: 'Standing proudly in the city center, the monument serves as an educational landmark and hosts annual independence commemorations.',
+                metas: ['Location: Central Sampang', 'Built: Post-Independence (1950s)', 'Category: History, Monument', 'Entrance Fee: Free'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/rumahadatmadura.html': {
+                h1: 'Madurese Traditional House',
+                sub: 'Traditional Madurese architecture reflecting local wisdom and extended-family kinship.',
+                h2: 'About Madurese Traditional House',
+                p1: 'The Madurese Traditional House (Tanean Lanjhang) embodies local philosophy through wooden structures, pitched roofs, and intricate carvings, organized thoughtfully around daily life and communal traditions.',
+                p2: 'Preserved traditional houses around Sampang offer visitors an authentic look at how Madurese families live in close harmony.',
+                metas: ['Location: Sampang', 'Period: Traditional (18th Century – Present)', 'Category: Culture, Architecture', 'Entrance Fee: Free (voluntary guide)'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/situsbabarantrunojoyo.html': {
+                h1: 'Pababaran Trunojoyo Site',
+                sub: 'The historic birthplace site associated with Madurese national hero Raden Trunojoyo.',
+                h2: 'About Pababaran Trunojoyo Site',
+                p1: 'Located in Aeng Sareh, Sampang, Situs Pababaran Trunojoyo is linked to the birth and legacy of Prince Trunojoyo, the celebrated 17th-century Madurese hero who led resistance against colonial rule.',
+                p2: 'Preserving historic stones and commemorative grounds, the site stands as a proud symbol of Madurese courage.',
+                metas: ['Location: Aeng Sareh, Sampang', 'Period: 17th Century', 'Category: History, Archaeology, Hero', 'Entrance Fee: Free'],
+                back: 'Back to Historical Sites'
+            },
+            'sejarah/wamassampang.html': {
+                h1: 'Wamas Sampang Archive Museum',
+                sub: 'A public historical archive gallery preserving Sampang’s cultural and documentary heritage.',
+                h2: 'About Wamas Sampang',
+                p1: 'WAMAS (Wisata Arsip Masyarakat Sampang) features the E-GASS digital archive gallery located across from the Sampang Archives Office, presenting local historical records in an accessible modern format.',
+                p2: 'Visitors can explore vintage photographs, documents, and milestones that trace the social and cultural journey of Sampang.',
+                metas: ['Location: Central Sampang', 'Category: History, Culture, Education', 'Entrance Fee: Rp 5,000'],
+                back: 'Back to Historical Sites'
+            }
+        },
+        ar: {
+            'wisata/airterjuntoroan.html': {
+                h1: 'شلال توروآن',
+                sub: 'شلال فريد تصب مياهه العذبة مباشرة في البحر، ويمنح مشهداً طبيعياً خلاباً.',
+                h2: 'حول شلال توروآن',
+                p1: 'يُعد شلال توروآن إحدى العجائب الطبيعية في سامبانغ بجزيرة مادورا، إذ يتميز بموقعه المواجه للبحر مباشرة حيث تنحدر المياه العذبة من جرف بارتفاع 25 متراً لتلتقي بزرقة البحر في لوحة نادرة.',
+                p2: 'تحيط بالشلال نباتات خضراء كثيفة تضفي أجواء هادئة مثالية للاستجمام والتصوير الفوتوغرافي، ما يجعل زيارته تجربة لا تُنسى.',
+                metas: ['الموقع: بانيواتيس، سامبانغ', 'التقييم: 4.3/5', 'الفئة: طبيعة، مغامرة', 'رسوم الدخول: مجاني (قد توجد رسوم مواقف)'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/aluntrunjoyo.html': {
+                h1: 'ساحة ترونوجويو',
+                sub: 'حديقة مركزية خضراء تضم مرافق ترفيهية عائلية ومساحات جميلة للتنزه والتصوير.',
+                h2: 'حول ساحة ترونوجويو',
+                p1: 'تُعد ساحة ترونوجويو قلب الأنشطة الاجتماعية والترفيهية في مدينة سامبانغ، وتضم مساحات خضراء واسعة وملاعب للأطفال ومسارات للمشي وحدائق مزهرة.',
+                p2: 'وفي المساء تزداد الساحة حيوية بأكشاك المأكولات الشعبية والأضواء التزيينية، لتكون وجهة مفضلة للعائلات والزوار.',
+                metas: ['الموقع: مدينة سامبانغ', 'التقييم: 4.0/5', 'الفئة: عائلي، ترفيه', 'رسوم الدخول: مجاني'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/baharigiliketapang.html': {
+                h1: 'سياحة جيلي كيتابانغ البحرية',
+                sub: 'وجهة بحرية مميزة لأنشطة الغطس والغوص وصيد الأسماك.',
+                h2: 'حول جيلي كيتابانغ البحرية',
+                p1: 'تُعد منطقة جيلي كيتابانغ البحرية جنة لعشاق البحر بفضل مياهها الصافية وشعابها المرجانية الغنية بالكائنات البحرية المتنوعة المثالية للغطس والغوص.',
+                p2: 'كما يمكن للزوار الاستمتاع بصيد الأسماك أو الاسترخاء على الشاطئ مع توفر خدمات استئجار المعدات والقوارب السياحية.',
+                metas: ['الموقع: كيتابانغ، سامبانغ', 'التقييم: 4.2/5', 'الفئة: شواطئ، بحري، مغامرة', 'رسوم الدخول: 15,000 روبية'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/bukitjaddih.html': {
+                h1: 'تلال جاديه الجيرية',
+                sub: 'تضاريس جيرية بيضاء فريدة تتوسطها بحيرة فيروزية ساحرة.',
+                h2: 'حول تلال جاديه الجيرية',
+                p1: 'تلال جاديه هي محجر جيري سابق تحول إلى معلم سياحي مذهل في مادورا، حيث تشكّل الصخور البيضاء المنحوتة وبحيراتها الفيروزية مشهداً طبيعياً استثنائياً.',
+                p2: 'تجذب المنطقة المصورين وعشاق الطبيعة لاستكشاف الكهوف الصغيرة والاستمتاع بالإطلالات البانورامية الخلابة.',
+                metas: ['الموقع: جاديه، مادورا', 'التقييم: 4.7/5', 'الفئة: طبيعة، تصوير', 'رسوم الدخول: 5,000 روبية'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/goalebar.html': {
+                h1: 'كهف غوا ليبار',
+                sub: 'كهف طبيعي واسع بتشكيلات جيرية مدهشة وممرات رحبة للمغامرة.',
+                h2: 'حول كهف غوا ليبار',
+                p1: 'يشتهر كهف غوا ليبار بممراته الواسعة وتشكيلات الصواعد والهوابط الجيرية التي تشكلت طبيعياً على مدى آلاف السنين.',
+                p2: 'يخلق الضوء المتسلل عبر فتحات الكهف مشهداً درامياً ساحراً لمحبي الاستكشاف والتصوير.',
+                metas: ['الموقع: مادورا، جاوة الشرقية', 'التقييم: 4.3/5', 'الفئة: طبيعة، مغامرة', 'رسوم الدخول: 5,000 روبية'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/pantaicamplong.html': {
+                h1: 'شاطئ كامبلونغ',
+                sub: 'أحد أجمل شواطئ سامبانغ برمال بيضاء ناعمة وأجواء بحرية هادئة.',
+                h2: 'حول شاطئ كامبلونغ',
+                p1: 'يُعد شاطئ كامبلونغ وجهة شهيرة في سامبانغ برماله البيضاء ومياهه الصافية وأشجار الكازوارينا التي تمنح ظلالاً مريحة للعائلات والأصدقاء.',
+                p2: 'يمكن للزوار السباحة ومشاهدة غروب الشمس الساحر مع توفر المطاعم والمرافق ومواقف السيارات.',
+                metas: ['الموقع: كامبلونغ، سامبانغ', 'التقييم: 4.5/5', 'الفئة: شواطئ، عائلي', 'رسوم الدخول: 10,000 روبية'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/pulaumandangin.html': {
+                h1: 'جزيرة ماندانغين',
+                sub: 'جزيرة هادئة تعكس حياة صيادي مادورا التقليديين وشواطئها البكر.',
+                h2: 'حول جزيرة ماندانغين',
+                p1: 'تقع جزيرة ماندانغين قبالة ساحل سامبانغ وتتميز بحياة مجتمع الصيادين الأصيلة ومياهها الصافية وشواطئها الهادئة البعيدة عن صخب المدن.',
+                p2: 'يمكن للزوار التعرف على ثقافة السكان المحليين وتذوق المأكولات البحرية الطازجة مباشرة من الجزيرة.',
+                metas: ['الموقع: سامبانغ', 'التقييم: 4.6/5', 'الفئة: شواطئ، ثقافة، طبيعة', 'رسوم الدخول: مجاني (أجرة القارب)'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'wisata/sampangwaterpark.html': {
+                h1: 'حديقة سامبانغ المائية',
+                sub: 'أكبر حديقة مائية في سامبانغ بألعاب ومسابح ممتعة لجميع الأعمار.',
+                h2: 'حول حديقة سامبانغ المائية',
+                p1: 'تُعد حديقة سامبانغ المائية وجهة عائلية محبوبة تضم مسابح متنوعة ومنزلقات مائية ومناطق لعب مخصصة للأطفال.',
+                p2: 'المرافق النظيفة والخدمات المتكاملة تجعلها خياراً مثالياً لقضاء عطلة عائلية ممتعة في سامبانغ.',
+                metas: ['الموقع: مدينة سامبانغ', 'التقييم: 4.3/5', 'الفئة: عائلي، ألعاب مائية', 'رسوم الدخول: 30,000 روبية'],
+                back: 'العودة إلى الوجهات السياحية'
+            },
+            'kuliner/bebeksinjay.html': {
+                h1: 'بط سينجاي المقلي',
+                sub: 'بط مقلي بتوابل مادورا الأصيلة يُقدم مع صلصة المانجو الخضراء الحارة.',
+                h2: 'حول بط سينجاي',
+                p1: 'يُعد بط سينجاي من أشهر أطباق مادورا المحبوبة في سامبانغ، بقوامه المقرمش من الخارج والطري من الداخل مع تتبيلة التوابل الغنية وجوز الهند المبشور وصلصة المانجو الحارة.',
+                p2: 'يجذب مذاقه الفريد الزوار من مختلف المناطق، وهو طبق لا يُفوّت عند زيارة مادورا.',
+                metas: ['الموقع: خاص بمادورا', 'التقييم: 4.5/5', 'الفئة: لحوم، حار', 'السعر: يبدأ من 25,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/kueladrang.html': {
+                h1: 'كعكة لادرانغ',
+                sub: 'مقرمشات تقليدية شهية من سامبانغ بنكهة متبلة أو سكر النخيل.',
+                h2: 'حول كعكة لادرانغ',
+                p1: 'كعكة لادرانغ هي وجبة خفيفة تقليدية على شكل أصابع ذهبية مقرمشة تُقدّم مع الشاي أو القهوة في المناسبات العائلية.',
+                p2: 'تُعد من الهدايا التذكارية الغذائية المحبوبة التي يحرص الزوار على شرائها من سامبانغ.',
+                metas: ['الموقع: خاص بسامبانغ', 'التقييم: 4.4/5', 'الفئة: وجبة خفيفة، تقليدي', 'السعر: يبدأ من 10,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/lenolen.html': {
+                h1: 'لين أولين',
+                sub: 'حلوى تقليدية من سامبانغ بمذاق حلو وقوام طري متماسك.',
+                h2: 'حول لين أولين',
+                p1: 'لين أولين حلوى شعبية تُحضّر من الكسافا أو البطاطا الحلوة وتُقلى ثم تُقدّم مع شراب سكر النخيل أو جوز الهند المبشور.',
+                p2: 'تتوفر بكثرة في الأسواق التقليدية في سامبانغ لتمنح الزائر تجربة أصيلة للحلويات المادورية.',
+                metas: ['الموقع: خاص بسامبانغ', 'التقييم: 4.6/5', 'الفئة: حلوى، تقليدي', 'السعر: يبدأ من 5,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/lontongcampur.html': {
+                h1: 'لونتونغ شامبور',
+                sub: 'كعك الأرز مع الخضار والبيض والتوفو في مرق جوز الهند وصلصة الفول السوداني.',
+                h2: 'حول لونتونغ شامبور',
+                p1: 'يجمع لونتونغ شامبور بين شرائح كعك الأرز وبراعم الفول والتوفو المقلي والبيض المسلوق مغموراً بصلصة حليب جوز الهند والفول السوداني الغنية.',
+                p2: 'وجبة مشبعة ومتوازنة النكهات تناسب الغداء أو العشاء في سامبانغ.',
+                metas: ['الموقع: خاص بسامبانغ', 'التقييم: 4.2/5', 'الفئة: أرز، تقليدي', 'السعر: يبدأ من 15,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/nasikobel.html': {
+                h1: 'ناسي كوبيل',
+                sub: 'وجبة صيادي سامبانغ التقليدية من الأرز والسمك المملح وصلصة الروبيان الحارة.',
+                h2: 'حول ناسي كوبيل',
+                p1: 'يعكس ناسي كوبيل بساطة حياة الصيادين في سامبانغ وغنى خيرات البحر، حيث يُقدّم الأرز الدافئ مع السمك المقرمش والصلصة الحارة والخضار الطازجة.',
+                p2: 'توليفة لذيذة تجمع بين الملوحة والحرارة والانتعاش في طبق ساحلي أصيل.',
+                metas: ['الموقع: خاص بسامبانغ', 'التقييم: 4.4/5', 'الفئة: أرز، أسماك، تقليدي', 'السعر: يبدأ من 15,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/nasiserpang.html': {
+                h1: 'ناسي سيربانغ',
+                sub: 'طبق أرز ساحلي غني بتشكيلة مأكولات بحرية متبلة على طريقة مادورا.',
+                h2: 'حول ناسي سيربانغ',
+                p1: 'ناسي سيربانغ طبق أرز تقليدي غني بأطباق البحر مثل السمك المقلي والحبار والروبيان والمحار المتبلة بتوابل مادورا مع صلصة حارة.',
+                p2: 'يمثل هذا الطبق تنوع المطبخ الساحلي لسامبانغ لعشاق المأكولات البحرية.',
+                metas: ['الموقع: خاص بسامبانغ', 'التقييم: 4.3/5', 'الفئة: أرز، مأكولات بحرية، حار', 'السعر: يبدأ من 25,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/satemadura.html': {
+                h1: 'ساتي مادورا',
+                sub: 'أسياخ لحم مشوية على الفحم بصلصة الفول السوداني مع اللونتوج والبصل.',
+                h2: 'حول ساتي مادورا',
+                p1: 'يُعد ساتي مادورا أشهر أطباق الجزيرة وإندونيسيا، ويُحضّر من لحم الدجاج أو الضأن المشوي المغطى بصلصة الفول السوداني الغنية وشرائح البصل الأحمر.',
+                p2: 'كل قضمة تجمع بين طراوة اللحم وعبق الشواء والتوابل المادورية الأصيلة.',
+                metas: ['الموقع: خاص بمادورا', 'التقييم: 4.8/5', 'الفئة: مشويات، تقليدي', 'السعر: يبدأ من 20,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'kuliner/sotomadura.html': {
+                h1: 'سوتو مادورا',
+                sub: 'حساء كركم ذهبي غني بالتوابل مع اللحم والشعيرية والبيض المسلوق.',
+                h2: 'حول سوتو مادورا',
+                p1: 'يشتهر سوتو مادورا بمرقه الأصفر الصافي العطري الغني بالكركم والتوابل التقليدية مع قطع اللحم وبراعم الفول والشعيرية والبيض المسلوق والبصل المقلي.',
+                p2: 'طبق دافئ ومغذٍ يُعد من الأطباق المفضلة في جميع أوقات اليوم في سامبانغ.',
+                metas: ['الموقع: خاص بمادورا', 'التقييم: 4.7/5', 'الفئة: حساء، لحوم، تقليدي', 'السعر: يبدأ من 18,000 روبية'],
+                back: 'العودة إلى المأكولات التقليدية'
+            },
+            'sejarah/astatinggi.html': {
+                h1: 'أستا تينغي',
+                sub: 'مجمع أضرحة ملكية لحكام مادورا التاريخيين بطراز معماري حجري مهيب.',
+                h2: 'حول أستا تينغي',
+                p1: 'يُعد أستا تينغي مجمع مقابر ملكية تاريخياً يعكس عظمة الفنون المعمارية والنقوش الحجرية في تاريخ ممالك مادورا.',
+                p2: 'كما يشكل موقعاً هادئاً للزيارة والتعرف على التاريخ العريق والحضارة المادورية.',
+                metas: ['الموقع: مادورا', 'الحقبة: القرن 17 - 19', 'الفئة: تاريخ، أضرحة، ثقافة', 'رسوم الدخول: مجاني (تبرع طوعي)'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/makampangerantjakraningrat.html': {
+                h1: 'ضريح الأمير جاكرانينغرات',
+                sub: 'ضريح تاريخي لأحد أمراء مادورا البارزين في نشر الإسلام وبناء المنطقة.',
+                h2: 'حول ضريح الأمير جاكرانينغرات',
+                p1: 'يُعد ضريح الأمير جاكرانينغرات معلماً تاريخياً هاماً في سامبانغ يخلّد ذكرى شخصية قيادية أسهمت في نشر الإسلام وتطوير المنطقة.',
+                p2: 'تتيح زيارة الموقع التعرف على تاريخ القيادات المادورية وطراز العمارة التراثية.',
+                metas: ['الموقع: سامبانغ', 'الحقبة: القرن 17', 'الفئة: تاريخ، ضريح، شخصيات', 'رسوم الدخول: مجاني (تبرع طوعي)'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/makamratuibu.html': {
+                h1: 'ضريح راتو إيبو سامبانغ',
+                sub: 'مزار تاريخي عريق يحمل قيمة روحانية وثقافية كبيرة في مادورا.',
+                h2: 'حول ضريح راتو إيبو سامبانغ',
+                p1: 'يحظى ضريح راتو إيبو (الشريفة أمبامي) في منطقة ماديغين باحترام كبير لدى أهالي مادورا لدورها التاريخي والروحي في نشر الإسلام.',
+                p2: 'يتميز المجمع بأجوائه الهادئة وعمارته الكلاسيكية المناسبة للتأمل واستذكار التاريخ.',
+                metas: ['الموقع: ماديغين، سامبانغ', 'الحقبة: القرن 17', 'الفئة: تاريخ، ديني، ضريح', 'رسوم الدخول: مجاني (تبرع طوعي)'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/masjidjamisampang.html': {
+                h1: 'مسجد سامبانغ الجامع',
+                sub: 'أقدم مسجد في سامبانغ بُني في القرن السابع عشر بطراز معماري مادوري أصيل.',
+                h2: 'حول مسجد سامبانغ الجامع',
+                p1: 'يُعد المسجد الجامع من أهم المعالم الدينية والتاريخية في سامبانغ، وقد شُيّد في القرن السابع عشر ليكون شاهداً على تاريخ الإسلام في مادورا.',
+                p2: 'ولا يزال المسجد حتى اليوم مركزاً حيوياً للعبادة والأنشطة المجتمعية في قلب المدينة.',
+                metas: ['الموقع: وسط مدينة سامبانغ', 'التأسيس: القرن 17', 'الفئة: تاريخ، ديني', 'رسوم الدخول: مجاني'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/monumenperjuangan.html': {
+                h1: 'نصب كفاح سامبانغ',
+                sub: 'نصب تذكاري يخلّد بطولات أهالي سامبانغ في الدفاع عن استقلال إندونيسيا.',
+                h2: 'حول نصب كفاح سامبانغ',
+                p1: 'يرمز النصب التذكاري في وسط سامبانغ إلى شجاعة وتضحية الأبطال المحليين في مقاومة الاستعمار، بتصميم على شكل رمح يضم رموزاً إسلامية ومادورية.',
+                p2: 'يُعد معلماً تعليمياً مهماً للأجيال الشابة ومقراً للاحتفالات الوطنية السنوية.',
+                metas: ['الموقع: وسط مدينة سامبانغ', 'البناء: خمسينيات القرن الماضي', 'الفئة: تاريخ، نصب تذكاري', 'رسوم الدخول: مجاني'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/rumahadatmadura.html': {
+                h1: 'البيت المادوري التقليدي',
+                sub: 'عمارة تقليدية فريدة تجسد الحكمة المحلية والترابط الأسري في سامبانغ.',
+                h2: 'حول البيت المادوري التقليدي',
+                p1: 'يجسد البيت المادوري التقليدي (تانيان لانجانغ) القيم الاجتماعية لشعب مادورا عبر الهياكل الخشبية المنقوشة وتنظيم المساحات للأسرة والمناسبات.',
+                p2: 'تتيح زيارة هذه البيوت التراثية فهماً عميقاً لتقاليد الحياة اليومية في مادورا.',
+                metas: ['الموقع: سامبانغ', 'الحقبة: تقليدي (القرن 18 - الآن)', 'الفئة: ثقافة، عمارة، تراث', 'رسوم الدخول: مجاني'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/situsbabarantrunojoyo.html': {
+                h1: 'موقع باباباران ترونوجويو',
+                sub: 'موقع تاريخي يُعتقد أنه مسقط رأس البطل القومي المادوري رادين ترونوجويو.',
+                h2: 'حول موقع باباباران ترونوجويو',
+                p1: 'يرتبط هذا الموقع في أينغ ساري بسامبانغ بميلاد وكفاح الأمير ترونوجويو الذي قاد مقاومة شهيرة ضد الاستعمار في القرن السابع عشر.',
+                p2: 'يمثل المكان رمزاً بارزاً للشجاعة والفخر التاريخي لدى أبناء مادورا.',
+                metas: ['الموقع: أينغ ساري، سامبانغ', 'الحقبة: القرن 17', 'الفئة: تاريخ، آثار، أبطال', 'رسوم الدخول: مجاني'],
+                back: 'العودة إلى المواقع التاريخية'
+            },
+            'sejarah/wamassampang.html': {
+                h1: 'متحف وأرشيف واماس سامبانغ',
+                sub: 'معرض أرشيف رقمي وتاريخي يحفظ ذاكرة وثقافة مجتمع سامبانغ.',
+                h2: 'حول واماس سامبانغ',
+                p1: 'يقدم معرض واماس أمام مكتب الأرشيف في سامبانغ وثائق وصوراً تاريخية رقمية توثق مسيرة المنطقة وتراثها الثقافي بأسلوب حديث وسهل التصفح.',
+                p2: 'يمنح المعرض الزوار تجربة تعليمية ثرية للتعرف على تطور سامبانغ عبر العصور.',
+                metas: ['الموقع: وسط مدينة سامبانغ', 'الفئة: تاريخ، ثقافة، تعليم', 'رسوم الدخول: 5,000 روبية'],
+                back: 'العودة إلى المواقع التاريخية'
+            }
+        },
+        zh: {
+            'wisata/airterjuntoroan.html': {
+                h1: '托罗安瀑布',
+                sub: '罕见的直接奔流入海的海岸瀑布，展现令人惊叹的自然奇观。',
+                h2: '关于托罗安瀑布',
+                p1: '托罗安瀑布是马都拉岛桑邦最独特的自然奇观之一。其独特之处在于瀑布正对大海，约25米高的崖壁淡水飞泻而下，与蔚蓝海水交融，形成罕见而震撼的画面。',
+                p2: '瀑布周边绿树成荫、生态自然，是静享大自然与摄影打卡的理想去处。尽管前往路段略具挑战，但眼前的美景绝对不虚此行。',
+                metas: ['地点：桑邦巴纽阿特斯', '评分：4.3/5', '类别：自然、探险', '门票：免费（可能收取停车费）'],
+                back: '返回旅游景点'
+            },
+            'wisata/aluntrunjoyo.html': {
+                h1: '特鲁诺乔约广场',
+                sub: '绿意盎然的城市中心广场，配有亲子休闲设施与热门拍照景点。',
+                h2: '关于特鲁诺乔约广场',
+                p1: '特鲁诺乔约广场是桑邦市民休闲与社交的中心。宽阔整洁的公园内设有儿童游乐区、慢跑道与花卉绿地，是家庭出游和散步放松的热门场所。',
+                p2: '夜晚时分，广场周边汇聚地道美食摊位与绚丽灯光，成为桑邦最具烟火气与活力的城市地标。',
+                metas: ['地点：桑邦市区', '评分：4.0/5', '类别：亲子、休闲', '门票：免费'],
+                back: '返回旅游景点'
+            },
+            'wisata/baharigiliketapang.html': {
+                h1: '吉利克塔邦海洋区',
+                sub: '汇集浮潜、潜水与海钓等多种海上体验的滨海旅游区。',
+                h2: '关于吉利克塔邦海洋区',
+                p1: '吉利克塔邦海洋区拥有清澈的海水与丰富多彩的水下生态，保存完好的珊瑚礁与海洋生物使其成为浮潜和潜水的胜地。',
+                p2: '游客还可以体验海钓或在海边吹风休憩，当地亦提供潜水装备租赁与包船出海服务。',
+                metas: ['地点：桑邦克塔邦', '评分：4.2/5', '类别：海滩、海洋、探险', '门票：Rp 15,000'],
+                back: '返回旅游景点'
+            },
+            'wisata/bukitjaddih.html': {
+                h1: '贾迪石灰岩山丘',
+                sub: '白色石灰岩地貌与碧绿湖泊相映，常被称为“小卡帕多奇亚”。',
+                h2: '关于贾迪石灰岩山丘',
+                p1: '贾迪山由古代石灰岩采石场蜕变而来，自然风化与人工雕琢的白色岩壁环抱着碧绿清澈的湖水，构成宛如“小卡帕多奇亚”的震撼风景。',
+                p2: '这里是摄影师和自然爱好者的天堂，游客可以探访岩洞并在各处绝佳观景点拍照留念。',
+                metas: ['地点：马都拉贾迪', '评分：4.7/5', '类别：自然、摄影', '门票：Rp 5,000'],
+                back: '返回旅游景点'
+            },
+            'wisata/goalebar.html': {
+                h1: '勒巴尔天然溶洞',
+                sub: '拥有宏伟石灰岩钟乳石奇观与宽阔洞道的天然探险溶洞。',
+                h2: '关于勒巴尔天然溶洞',
+                p1: '勒巴尔溶洞以宽敞的洞穴通道和历经千年自然形成的壮观钟乳石、石笋闻名。',
+                p2: '从岩缝透入的自然光线在洞内营造出极具戏剧感的光影效果，非常适合喜爱探险与摄影的游客。',
+                metas: ['地点：东爪哇马都拉', '评分：4.3/5', '类别：自然、探险', '门票：Rp 5,000'],
+                back: '返回旅游景点'
+            },
+            'wisata/pantaicamplong.html': {
+                h1: '甘普隆海滩',
+                sub: '桑邦最美的海滩之一，兼具宁静海岸风光与多样海滨休闲体验。',
+                h2: '关于甘普隆海滩',
+                p1: '甘普隆海滩以细腻白沙与清澈海水闻名，岸边木麻黄树林荫蔽，带来凉爽宜人的海滨氛围，十分适合家庭出游。',
+                p2: '游客可以游泳、踏沙漫步或欣赏马都拉海峡的迷人日落，周边餐饮与停车等配套齐全。',
+                metas: ['地点：桑邦甘普隆', '评分：4.5/5', '类别：海滩、亲子', '门票：Rp 10,000'],
+                back: '返回旅游景点'
+            },
+            'wisata/pulaumandangin.html': {
+                h1: '曼丹金岛',
+                sub: '保留纯朴马都拉渔民生活风貌与原生态沙滩的宁静海岛。',
+                h2: '关于曼丹金岛',
+                p1: '曼丹金岛坐落于桑邦南部近海，岛上保留着传统的马都拉渔村文化与清澈原生态海滩，远离城市喧嚣。',
+                p2: '游客可以与当地渔民亲切交流、了解海岛风土人情，并品尝新鲜捕获的海味佳肴。',
+                metas: ['地点：桑邦', '评分：4.6/5', '类别：海滩、文化、自然', '门票：免费（需船费）'],
+                back: '返回旅游景点'
+            },
+            'wisata/sampangwaterpark.html': {
+                h1: '桑邦水上乐园',
+                sub: '桑邦规模最大的水上乐园，提供适合各年龄段的水上娱乐设施。',
+                h2: '关于桑邦水上乐园',
+                p1: '桑邦水上乐园是当地备受欢迎的亲子游乐胜地，拥有造浪池、刺激水滑梯以及专为儿童设计的安全戏水区。',
+                p2: '整洁的环境、完善的设施和友善的工作人员，使其成为家庭周末出游的理想选择。',
+                metas: ['地点：桑邦市区', '评分：4.3/5', '类别：亲子、水上乐园', '门票：Rp 30,000'],
+                back: '返回旅游景点'
+            },
+            'kuliner/bebeksinjay.html': {
+                h1: '辛杰脆皮鸭',
+                sub: '以马都拉传统香料炸制的脆皮鸭，搭配香辣青芒辣酱。',
+                h2: '关于辛杰脆皮鸭',
+                p1: '辛杰脆皮鸭是享誉马都拉及桑邦的经典名菜。鸭肉外酥里嫩、香料入味，配热米饭、炒椰丝碎和酸辣爽口的青芒辣酱，令人回味无穷。',
+                p2: '独特的咸香辛辣风味吸引了各地食客专程品尝，是到访桑邦不可错过的美食。',
+                metas: ['地点：马都拉风味', '评分：4.5/5', '类别：肉类、香辣', '价格：Rp 25,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/kueladrang.html': {
+                h1: '拉德朗脆饼',
+                sub: '桑邦传统酥脆点心，兼具咸香与棕榈糖甜味风味。',
+                h2: '关于拉德朗脆饼',
+                p1: '拉德朗脆饼外形呈金黄长条状，口感酥脆芳香，常作为配茶或咖啡的点心，也是节庆待客的传统佳品。',
+                p2: '无论是长辈还是孩子都非常喜爱，是桑邦极受欢迎的特色伴手礼。',
+                metas: ['地点：桑邦特色', '评分：4.4/5', '类别：点心、传统', '价格：Rp 10,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/lenolen.html': {
+                h1: 'Len Olen 甜糕',
+                sub: '桑邦特色传统糕点，口感软糯香甜。',
+                h2: '关于 Len Olen 甜糕',
+                p1: 'Len Olen 以木薯或红薯制成Q弹面团油炸后，淋上融化的棕榈糖浆或新鲜椰丝，入口甜润软糯并带椰香。',
+                p2: '常在桑邦传统早市看到，是体验马都拉地道甜点的绝佳选择。',
+                metas: ['地点：桑邦特色', '评分：4.6/5', '类别：点心、传统', '价格：Rp 5,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/lontongcampur.html': {
+                h1: '什锦米糕汤',
+                sub: '米糕搭配蔬菜、鸡蛋与豆腐，浇上浓郁椰浆花生酱汁。',
+                h2: '关于什锦米糕汤',
+                p1: '什锦米糕汤将切块米糕、豆芽、炸豆腐与水煮蛋组合在一起，淋上香浓微甜的椰奶花生酱汁，风味层次丰富。',
+                p2: '既有椰浆的醇厚又有蔬菜的清爽，是桑邦午餐或晚餐的经典饱腹美食。',
+                metas: ['地点：桑邦特色', '评分：4.2/5', '类别：米食、传统', '价格：Rp 15,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/nasikobel.html': {
+                h1: '科贝尔饭',
+                sub: '桑邦渔民传统餐食，热米饭配咸鱼、虾酱辣酱与新鲜蔬菜。',
+                h2: '关于科贝尔饭',
+                p1: '科贝尔饭体现了桑邦渔民质朴却丰盛的沿海饮食文化，热气腾腾的白米饭配上酥炸咸鱼、开胃虾酱辣酱与黄瓜罗勒等鲜蔬。',
+                p2: '咸、鲜、辣、爽完美融合，是感受桑邦渔港本味的首选菜肴。',
+                metas: ['地点：桑邦特色', '评分：4.4/5', '类别：米饭、海鱼、传统', '价格：Rp 15,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/nasiserpang.html': {
+                h1: '瑟庞海鲜饭',
+                sub: '桑邦沿海特色海鲜拼盘米饭，配以马都拉风味香辣酱。',
+                h2: '关于瑟庞海鲜饭',
+                p1: '瑟庞海鲜饭在热米饭旁搭配煎海鱼、鱿鱼、鲜虾与贝类等多样海味，以马都拉传统香料烹调并配香辣虾酱。',
+                p2: '每一口都充满海洋的鲜香与浓郁地方风味，深受海鲜爱好者喜爱。',
+                metas: ['地点：桑邦特色', '评分：4.3/5', '类别：米饭、海鲜、香辣', '价格：Rp 25,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/satemadura.html': {
+                h1: '马都拉沙爹',
+                sub: '炭烤肉串淋上浓郁咸香花生酱，搭配米糕与红葱头。',
+                h2: '关于马都拉沙爹',
+                p1: '马都拉沙爹是源自马都拉（包括桑邦）的代表性印尼名菜，炭烤鲜嫩鸡肉或羊肉串浇上醇厚微甜的花生酱汁，佐以生红葱片与米糕。',
+                p2: '炭火香气与浓香酱汁融为一体，是来到马都拉必尝的经典美味。',
+                metas: ['地点：马都拉风味', '评分：4.8/5', '类别：烤肉、传统', '价格：Rp 20,000 起'],
+                back: '返回特色美食'
+            },
+            'kuliner/sotomadura.html': {
+                h1: '马都拉索托汤',
+                sub: '姜黄香料金黄肉汤，搭配豆芽、粉丝与水煮蛋。',
+                h2: '关于马都拉索托汤',
+                p1: '马都拉索托汤以清澈浓郁的金黄香料高汤闻名，内含鸡肉或牛肉、豆芽、粉丝、水煮蛋及炸红葱酥，香气四溢。',
+                p2: '温暖鲜美、老少皆宜，全天任何时段都是桑邦人气极高的美食。',
+                metas: ['地点：马都拉风味', '评分：4.7/5', '类别：汤品、肉类、传统', '价格：Rp 18,000 起'],
+                back: '返回特色美食'
+            },
+            'sejarah/astatinggi.html': {
+                h1: '阿斯塔廷吉王陵',
+                sub: '马都拉历代王室家族陵寝群，拥有宏伟精致的石雕建筑。',
+                h2: '关于阿斯塔廷吉王陵',
+                p1: '阿斯塔廷吉王陵是马都拉古代王室贵族安息之地，宏伟的石雕拱门与庄严墓室展现出马都拉王朝时期的建筑艺术与辉煌历史。',
+                p2: '这里既是重要的历史遗址，也是静心瞻仰与了解马都拉王室文化的朝圣地。',
+                metas: ['地点：马都拉', '时期：17–19世纪', '类别：历史、陵墓、文化', '门票：免费（自愿捐献）'],
+                back: '返回历史古迹'
+            },
+            'sejarah/makampangerantjakraningrat.html': {
+                h1: '查克拉宁拉特王子墓',
+                sub: '纪念为马都拉传播伊斯兰教及地方建设作出重要贡献的王室先贤陵墓。',
+                h2: '关于查克拉宁拉特王子墓',
+                p1: '查克拉宁拉特王子墓是桑邦重要的历史遗迹，纪念这位在传播宗教文化与地方治理方面贡献卓著的马都拉贵族。',
+                p2: '古朴庄重的建筑风貌让访客得以深入了解桑邦与马都拉的历史传承。',
+                metas: ['地点：桑邦', '时期：17世纪', '类别：历史、陵墓、人物', '门票：免费（自愿捐献）'],
+                back: '返回历史古迹'
+            },
+            'sejarah/makamratuibu.html': {
+                h1: '桑邦拉图伊布陵墓',
+                sub: '桑邦著名的历史朝圣遗址，蕴含深厚的精神与马都拉文化价值。',
+                h2: '关于桑邦拉图伊布陵墓',
+                p1: '位于桑邦马德根的拉图伊布陵墓（Syarifah Ambami）是马都拉备受尊崇的历史文化圣地，纪念她在弘扬伊斯兰与地方文化中的重要影响。',
+                p2: '幽静典雅的陵园氛围十分适合静思追远与了解当地精神传统。',
+                metas: ['地点：桑邦马德根', '时期：17世纪', '类别：历史、宗教、陵墓', '门票：免费（自愿捐献）'],
+                back: '返回历史古迹'
+            },
+            'sejarah/masjidjamisampang.html': {
+                h1: '桑邦大清真寺',
+                sub: '始建于17世纪的桑邦最古老清真寺，展现经典马都拉建筑艺术。',
+                h2: '关于桑邦大清真寺',
+                p1: '桑邦大清真寺建于17世纪，是桑邦历史最悠久、最重要的宗教地标之一，融合了爪哇与马都拉古典清真寺建筑特色。',
+                p2: '至今它仍是桑邦市中心重要的礼拜场所与宗教文化交流中心。',
+                metas: ['地点：桑邦市中心', '始建：17世纪', '类别：历史、宗教', '门票：免费'],
+                back: '返回历史古迹'
+            },
+            'sejarah/monumenperjuangan.html': {
+                h1: '桑邦独立斗争纪念碑',
+                sub: '纪念桑邦人民英勇抗击殖民者、捍卫印度尼西亚独立的地标纪念碑。',
+                h2: '关于桑邦独立斗争纪念碑',
+                p1: '桑邦独立斗争纪念碑象征着桑邦人民的不屈勇气与爱国奉献，长矛造型与伊斯兰装饰元素彰显了鲜明的马都拉文化精神。',
+                p2: '这里不仅是青年一代的历史教育地标，也是每年举行独立纪念仪式的重要场所。',
+                metas: ['地点：桑邦市中心', '建于：独立后（1950年代）', '类别：历史、纪念碑', '门票：免费'],
+                back: '返回历史古迹'
+            },
+            'sejarah/rumahadatmadura.html': {
+                h1: '马都拉传统民居',
+                sub: '体现马都拉地方智慧与宗族和谐文化的传统木构建筑。',
+                h2: '关于马都拉传统民居',
+                p1: '马都拉传统民居（Tanean Lanjhang）通过精美的木雕构件、四坡屋顶以及围绕庭院与礼拜堂的空间布局，展现简朴而深邃的家族生活哲学。',
+                p2: '保存至今的传统民居让游客能够近距离感受马都拉先辈的生活方式与建筑美学。',
+                metas: ['地点：桑邦', '时期：传统建筑（18世纪至今）', '类别：文化、建筑、遗产', '门票：免费'],
+                back: '返回历史古迹'
+            },
+            'sejarah/situsbabarantrunojoyo.html': {
+                h1: '特鲁诺乔约诞生地遗址',
+                sub: '相传为马都拉民族英雄拉登·特鲁诺乔约出生地的历史遗址。',
+                h2: '关于特鲁诺乔约诞生地遗址',
+                p1: '位于桑邦阿恩萨雷的特鲁诺乔约遗址与17世纪领导反抗殖民统治的马都拉英雄特鲁诺乔约王子息息相关。',
+                p2: '遗址承载着马都拉人民勇敢抗争的历史记忆，是充满英雄气概的文化地标。',
+                metas: ['地点：桑邦阿恩萨雷', '时期：17世纪', '类别：历史、考古、英雄', '门票：免费'],
+                back: '返回历史古迹'
+            },
+            'sejarah/wamassampang.html': {
+                h1: '桑邦 WAMAS 档案博物馆',
+                sub: '保存并展示桑邦历史文献与社会记忆的数字化公共档案展馆。',
+                h2: '关于 WAMAS 桑邦',
+                p1: 'WAMAS（桑邦民众档案旅游馆）位于桑邦档案馆对面，通过 E-GASS 数字化档案展陈，以现代便捷的方式向公众呈现珍贵历史资料。',
+                p2: '访客可在此浏览老照片与重要文献，深入了解桑邦数百年来的文化变迁。',
+                metas: ['地点：桑邦市中心', '类别：历史、文化、教育', '门票：Rp 5,000'],
+                back: '返回历史古迹'
+            }
+        }
+    };
+
+    // Simpan teks asli (Bahasa Indonesia) dari kartu di index.html
     const ORIGINAL_CARDS = new Map();
     document.querySelectorAll('#wisata .grid-item, #kuliner .grid-item, #sejarah .grid-item').forEach(card => {
         const href = card.getAttribute('href');
@@ -617,6 +1317,35 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
+    // Simpan teks asli (Bahasa Indonesia) dari halaman detail saat ini
+    let currentDetailPath = '';
+    let ORIG_DETAIL = null;
+    if (isDetailPage) {
+        currentDetailPath = window.location.pathname.split('/').slice(-2).join('/').toLowerCase();
+        const h1El = document.querySelector('.detail-header h1');
+        const subEl = document.querySelector('.detail-header p');
+        const h2El = document.querySelector('.detail-info h2');
+        const pEls = document.querySelectorAll('.detail-info p');
+        const metaEls = document.querySelectorAll('.detail-meta-item');
+        const galH2 = document.querySelector('.detail-gallery h2');
+        const backEl = document.querySelector('.back-button');
+
+        ORIG_DETAIL = {
+            docTitle: document.title,
+            h1: h1El ? h1El.textContent : '',
+            sub: subEl ? subEl.textContent : '',
+            h2: h2El ? h2El.textContent : '',
+            p1: pEls[0] ? pEls[0].textContent : '',
+            p2: pEls[1] ? pEls[1].textContent : '',
+            metas: Array.from(metaEls).map(el => ({
+                iconClass: (el.querySelector('i') && el.querySelector('i').className) || 'fas fa-info-circle',
+                text: el.textContent.trim()
+            })),
+            galH2: galH2 ? galH2.textContent : 'Galeri Foto',
+            back: backEl ? backEl.textContent.trim() : 'Kembali'
+        };
+    }
+
     let currentLang = 'id';
     try {
         const savedLang = localStorage.getItem(LANG_KEY);
@@ -627,7 +1356,6 @@ document.addEventListener('DOMContentLoaded', function () {
     let currentDictTab = 'umum';
     let currentGuideTab = 'rute';
 
-    // Helper: penyimpanan Daftar Rencana Wisata
     function getSavedPlan() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
@@ -669,7 +1397,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 2. Pastikan kontrol header (Bahasa, Cari, Rencana) & Logo Peta Madura tampil konsisten di halaman detail
+    // 2. Pastikan header & logo halaman detail identik dengan index.html
     const navEl = document.querySelector('header nav');
     if (navEl && !document.getElementById('openSearchBtn')) {
         const actionsDiv = document.createElement('div');
@@ -702,12 +1430,11 @@ document.addEventListener('DOMContentLoaded', function () {
             logoIcon.innerHTML = MADURA_LOGO_SVG;
         }
         const logoText = document.querySelector('header .logo-text');
-        if (logoText && !logoText.querySelector('.logo-sub')) {
-            const sub = document.createElement('span');
-            sub.className = 'logo-sub';
-            sub.id = 'logoSubText';
-            sub.textContent = 'Pulau Madura • Jawa Timur';
-            logoText.appendChild(sub);
+        if (logoText) {
+            logoText.innerHTML = `
+                <span class="logo-brand">Wisata <span class="logo-accent">Sampang</span></span>
+                <span class="logo-sub" id="logoSubText">Pulau Madura<br>Jawa Timur</span>
+            `;
         }
         const logoBox = document.querySelector('header .logo');
         if (logoBox && logoBox.tagName !== 'A') {
@@ -898,7 +1625,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (distEl) distEl.innerHTML = `<i class="fas fa-road"></i> ${locData.dist}`;
         if (rateEl) rateEl.innerHTML = `<i class="fas fa-star" style="color:#c8961e;"></i> ${pin.rating}`;
         if (linkEl) {
-            linkEl.href = pin.href;
+            linkEl.href = pathPrefix + pin.href;
             linkEl.innerHTML = `${t.openDetail} <i class="fas fa-arrow-right"></i>`;
         }
     }
@@ -931,8 +1658,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 10. Fitur Halaman Detail: Breadcrumb, Simpan & Share, Baca Juga
     if (isDetailPage) {
-        const currentFile = window.location.pathname.split('/').slice(-2).join('/');
-        const currentItem = CATALOG.find(item => item.path === currentFile);
+        const currentItem = CATALOG.find(item => item.path === currentDetailPath);
         const detailContainer = document.querySelector('.detail-page .container');
         const detailHeader = document.querySelector('.detail-header');
 
@@ -1052,18 +1778,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 );
             });
 
+        const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
         if (matches.length === 0) {
-            const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
             globalSearchResults.innerHTML = `<p style="padding:18px 0;color:#666;text-align:center;">${t.emptySearch}</p>`;
             return;
         }
 
         globalSearchResults.innerHTML = matches.map(item => {
             const locText = getLocalizedCardText(item);
+            const grpLabel = (t.groups && t.groups[item.group]) || item.group;
             return `
                 <a href="${pathPrefix}${item.path}" class="search-result-item">
                     <div>
-                        <span class="search-result-tag">${item.group} • ${locText.cat}</span>
+                        <span class="search-result-tag">${grpLabel} • ${locText.cat}</span>
                         <h4>${locText.title}</h4>
                     </div>
                     <span class="search-result-loc"><i class="fas fa-map-marker-alt"></i> ${item.loc}</span>
@@ -1138,10 +1865,11 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             planDrawerBody.innerHTML = saved.map(item => {
                 const loc = getLocalizedCardText(item);
+                const grpLabel = (t.groups && t.groups[item.group]) || item.group;
                 return `
                     <div class="plan-item-row">
                         <div>
-                            <span class="plan-item-cat">${item.group} • ${item.loc}</span>
+                            <span class="plan-item-cat">${grpLabel} • ${item.loc}</span>
                             <a href="${pathPrefix}${item.path}">${loc.title}</a>
                         </div>
                         <button type="button" class="plan-remove-btn" data-remove="${item.path}" aria-label="Hapus ${loc.title}">
@@ -1194,7 +1922,7 @@ document.addEventListener('DOMContentLoaded', function () {
         clearPlanBtn.addEventListener('click', () => { savePlan([]); syncPlanUI(); });
     }
 
-    // 13. Terapkan Perubahan Bahasa (ID / EN / AR / ZH)
+    // 13. Terapkan Perubahan Bahasa (ID / EN / AR / ZH) di Halaman Utama & Seluruh 24 Halaman Detail
     function applyLanguage(lang) {
         if (!TRANSLATIONS[lang]) lang = 'id';
         currentLang = lang;
@@ -1208,7 +1936,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (langSelect) langSelect.value = lang;
 
         const logoSub = document.getElementById('logoSubText');
-        if (logoSub) logoSub.textContent = t.logoSub;
+        if (logoSub) logoSub.innerHTML = t.logoSubHtml;
 
         const searchBtnLbl = document.querySelector('#openSearchBtn .action-label');
         if (searchBtnLbl) searchBtnLbl.textContent = t.btnSearch;
@@ -1223,7 +1951,6 @@ document.addEventListener('DOMContentLoaded', function () {
             navLinks.forEach((a, i) => { if (detailNavMap[i]) a.textContent = detailNavMap[i]; });
         }
 
-        // Modal Search & Drawer
         if (globalSearchInput) globalSearchInput.placeholder = t.searchModalPh;
         const drawerTitle = document.getElementById('planDrawerTitle');
         if (drawerTitle) drawerTitle.textContent = t.planTitle;
@@ -1233,7 +1960,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!isDetailPage) {
             document.title = t.docTitle;
 
-            // Hero slides
             document.querySelectorAll('.hero-slider .slide').forEach((slide, i) => {
                 const s = t.heroSlides[i];
                 if (!s) return;
@@ -1247,7 +1973,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (b) b.innerHTML = `${s.cta} <i class="fas fa-arrow-right"></i>`;
             });
 
-            // Sidebar Pilihan Redaksi
             const sbHead = document.querySelector('.sidebar-heading');
             if (sbHead) sbHead.textContent = t.sidebarHeading;
             document.querySelectorAll('.sidebar-item').forEach((item, i) => {
@@ -1259,13 +1984,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (h3) h3.textContent = s.title;
             });
 
-            // Pita bawah hero
             const bLeft = document.querySelector('.madura-band strong');
             const bQuote = document.querySelector('.madura-band-quote');
             if (bLeft) bLeft.textContent = t.bandLeft;
             if (bQuote) bQuote.textContent = t.bandQuote;
 
-            // Section Headers
             ['wisata', 'kuliner', 'sejarah', 'budaya', 'peta', 'panduan'].forEach(secId => {
                 const sec = document.getElementById(secId);
                 const sData = t.sections[secId];
@@ -1283,12 +2006,10 @@ document.addEventListener('DOMContentLoaded', function () {
             const wEmpty = document.getElementById('wisataEmpty');
             if (wEmpty) wEmpty.textContent = t.emptySearch;
 
-            // Filter Buttons
             document.querySelectorAll('#wisata .filter-btn').forEach((btn, i) => { if (t.filters.wisata[i]) btn.textContent = t.filters.wisata[i]; });
             document.querySelectorAll('#kulinerFilters .filter-btn').forEach((btn, i) => { if (t.filters.kuliner[i]) btn.textContent = t.filters.kuliner[i]; });
             document.querySelectorAll('#sejarahFilters .filter-btn').forEach((btn, i) => { if (t.filters.sejarah[i]) btn.textContent = t.filters.sejarah[i]; });
 
-            // Semua 24 Kartu (Wisata, Kuliner, Sejarah)
             document.querySelectorAll('#wisata .grid-item, #kuliner .grid-item, #sejarah .grid-item').forEach(card => {
                 const href = card.getAttribute('href');
                 const orig = ORIGINAL_CARDS.get(href);
@@ -1313,7 +2034,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (rmEl) rmEl.innerHTML = `${t.readMore} <i class="fas fa-arrow-right"></i>`;
             });
 
-            // Budaya cards & quote & Kamus
             document.querySelectorAll('#budaya .culture-card').forEach((card, i) => {
                 const c = t.cultureCards[i];
                 if (!c) return;
@@ -1335,8 +2055,18 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('#kamusMadura .dict-tab').forEach((tab, i) => { if (t.dictTabs[i]) tab.textContent = t.dictTabs[i]; });
             renderDict(currentDictTab);
 
-            // Peta & Panduan
+            // Peta pills & legenda
+            document.querySelectorAll('#mapQuickPills .map-pill-btn').forEach((btn, i) => {
+                if (t.mapPills[i]) btn.textContent = t.mapPills[i];
+            });
+            document.querySelectorAll('.madura-map-legend .legend-dot').forEach((dot, i) => {
+                const sw = dot.querySelector('.legend-swatch');
+                if (sw && t.mapLegend[i]) {
+                    dot.innerHTML = `${sw.outerHTML} ${t.mapLegend[i]}`;
+                }
+            });
             selectMapPin(currentActivePin);
+
             document.querySelectorAll('#panduan .agenda-item').forEach((item, i) => {
                 const ag = t.agenda[i];
                 if (!ag) return;
@@ -1350,7 +2080,6 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('#panduan .guide-tab').forEach((tab, i) => { if (t.guideTabs[i]) tab.textContent = t.guideTabs[i]; });
             renderGuide(currentGuideTab);
 
-            // Tentang Sampang
             const aboutSec = document.getElementById('tentang');
             if (aboutSec) {
                 const abK = aboutSec.querySelector('.kicker');
@@ -1364,9 +2093,59 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (abBtn) abBtn.innerHTML = `${t.sections.tentang.backTop} <i class="fas fa-arrow-up"></i>`;
             }
         } else {
-            // Halaman detail: terjemahkan breadcrumb, tombol aksi, dan kartu terkait
+            // HALAMAN DETAIL: terjemahkan seluruh konten (judul, subjudul, paragraf, meta, galeri, tombol kembali, breadcrumb, baca juga)
+            const currentItem = CATALOG.find(item => item.path === currentDetailPath);
+            const detTrans = lang !== 'id' && DETAIL_TRANSLATIONS[lang] && DETAIL_TRANSLATIONS[lang][currentDetailPath];
+
+            const h1El = document.querySelector('.detail-header h1');
+            const subEl = document.querySelector('.detail-header p');
+            const h2El = document.querySelector('.detail-info h2');
+            const pEls = document.querySelectorAll('.detail-info p');
+            const metaEls = document.querySelectorAll('.detail-meta-item');
+            const galH2 = document.querySelector('.detail-gallery h2');
+            const backEl = document.querySelector('.back-button');
+
+            if (lang === 'id' && ORIG_DETAIL) {
+                document.title = ORIG_DETAIL.docTitle;
+                if (h1El) h1El.textContent = ORIG_DETAIL.h1;
+                if (subEl) subEl.textContent = ORIG_DETAIL.sub;
+                if (h2El) h2El.textContent = ORIG_DETAIL.h2;
+                if (pEls[0]) pEls[0].textContent = ORIG_DETAIL.p1;
+                if (pEls[1]) pEls[1].textContent = ORIG_DETAIL.p2;
+                metaEls.forEach((el, i) => {
+                    if (ORIG_DETAIL.metas[i]) {
+                        el.innerHTML = `<i class="${ORIG_DETAIL.metas[i].iconClass}"></i> ${ORIG_DETAIL.metas[i].text}`;
+                    }
+                });
+                if (galH2) galH2.textContent = ORIG_DETAIL.galH2;
+                if (backEl) backEl.innerHTML = `<i class="fas fa-arrow-left"></i> ${ORIG_DETAIL.back}`;
+            } else if (detTrans && ORIG_DETAIL) {
+                document.title = `${detTrans.h1} - ${t.footer.brandTitle}`;
+                if (h1El) h1El.textContent = detTrans.h1;
+                if (subEl) subEl.textContent = detTrans.sub;
+                if (h2El) h2El.textContent = detTrans.h2;
+                if (pEls[0]) pEls[0].textContent = detTrans.p1;
+                if (pEls[1]) pEls[1].textContent = detTrans.p2;
+                metaEls.forEach((el, i) => {
+                    if (detTrans.metas[i] && ORIG_DETAIL.metas[i]) {
+                        el.innerHTML = `<i class="${ORIG_DETAIL.metas[i].iconClass}"></i> ${detTrans.metas[i]}`;
+                    }
+                });
+                if (galH2) galH2.textContent = t.detailUI.gallery;
+                const arrowIcon = lang === 'ar' ? 'fa-arrow-right' : 'fa-arrow-left';
+                if (backEl) backEl.innerHTML = `<i class="fas ${arrowIcon}"></i> ${detTrans.back}`;
+            }
+
             const bcHome = document.getElementById('bcHome');
+            const bcGroup = document.getElementById('bcGroup');
+            const bcTitle = document.getElementById('bcTitle');
             if (bcHome) bcHome.textContent = t.detailUI.home;
+            if (bcGroup && currentItem) bcGroup.textContent = (t.groups && t.groups[currentItem.group]) || currentItem.group;
+            if (bcTitle) {
+                if (lang === 'id' && ORIG_DETAIL) bcTitle.textContent = ORIG_DETAIL.h1;
+                else if (detTrans) bcTitle.textContent = detTrans.h1;
+            }
+
             const waLbl = document.getElementById('waLabel');
             if (waLbl) waLbl.textContent = t.detailUI.shareWa;
             const cpLbl = document.getElementById('copyLinkLabel');
@@ -1388,17 +2167,30 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
-        // Footer
+        // Footer (berlaku di index.html & semua halaman detail)
         const fCols = document.querySelectorAll('footer .footer-column');
         if (fCols.length >= 4) {
+            const fH1 = fCols[0].querySelector('h3');
             const fDesc = fCols[0].querySelector('p');
+            if (fH1) fH1.textContent = t.footer.brandTitle;
             if (fDesc) fDesc.textContent = t.footer.desc;
+
             const fH2 = fCols[1].querySelector('h3');
-            const fH3 = fCols[2].querySelector('h3');
-            const fH4 = fCols[3].querySelector('h3');
             if (fH2) fH2.textContent = t.footer.col2;
+            fCols[1].querySelectorAll('ul li a').forEach((a, i) => {
+                if (t.footer.col2Links[i]) a.textContent = t.footer.col2Links[i];
+            });
+
+            const fH3 = fCols[2].querySelector('h3');
             if (fH3) fH3.textContent = t.footer.col3;
+
+            const fH4 = fCols[3].querySelector('h3');
             if (fH4) fH4.textContent = t.footer.col4;
+            fCols[3].querySelectorAll('ul li').forEach((li, i) => {
+                if (t.footer.hours[i]) {
+                    li.innerHTML = `<i class="far fa-clock"></i> ${t.footer.hours[i]}`;
+                }
+            });
         }
 
         syncPlanUI();
@@ -1481,7 +2273,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Inisialisasi bahasa & status awal
     applyLanguage(currentLang);
     toggleBackToTopButton();
 });
