@@ -3,38 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wisata Sampang - Pesona Alam &amp; Budaya Suku Madura</title>
+    <title>Wisata Sampang - Jelajah Alam, Kuliner &amp; Budaya Madura</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Header -->
+<!-- Header: Putih di atas, Merah solid di bawah -->
 <header id="header">
     <div class="container header-content">
         <a href="#home" class="logo">
-            <div class="logo-icon" aria-hidden="true">
-                <!-- Ornamen Tanduk & Mahkota Odheng Madura -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M4 10c1.5-4.5 5-6 8-6s6.5 1.5 8 6c-2.5-1.2-5-1.5-8-1.5S6.5 8.8 4 10z"/>
-                    <path d="M6.5 13.5L12 10l5.5 3.5L12 20l-5.5-6.5z"/>
-                    <circle cx="12" cy="13.5" r="1.4" fill="currentColor" stroke="none"/>
+            <div class="logo-map" aria-hidden="true">
+                <!-- Peta Pulau Madura (Bangkalan - Sampang - Pamekasan - Sumenep) -->
+                <svg viewBox="0 0 86 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Bangkalan -->
+                    <path d="M5 17c1-5 6-8 13-9l8 1-1 15-6 2c-5 0-11-2-14-9z" fill="#e6dfd3" stroke="#1a1716" stroke-width="1.2"/>
+                    <!-- Sampang (disorot Merah Madura) -->
+                    <path d="M26 9l18-1-2 17-7 2-10-3 1-15z" fill="#b91c1c" stroke="#1a1716" stroke-width="1.2"/>
+                    <!-- Pamekasan -->
+                    <path d="M44 8l14 1-1 18-7 2-8-4 2-17z" fill="#e6dfd3" stroke="#1a1716" stroke-width="1.2"/>
+                    <!-- Sumenep -->
+                    <path d="M58 9c7-2 16-2 22 3 2 2 2 5-1 7-4 2-9 2-13 5l-9 3 1-18z" fill="#e6dfd3" stroke="#1a1716" stroke-width="1.2"/>
+                    <!-- Pulau Mandangin & Kepulauan Timur -->
+                    <circle cx="34" cy="30" r="1.6" fill="#b91c1c"/>
+                    <ellipse cx="75" cy="24" rx="3.2" ry="1.3" fill="#e6dfd3" stroke="#1a1716" stroke-width="0.9"/>
+                    <!-- Titik Sampang -->
+                    <circle cx="35" cy="18" r="2.3" fill="#ffffff" stroke="#1a1716" stroke-width="1"/>
                 </svg>
             </div>
             <div class="logo-text">
-                Wisata<span>Sampang</span>
-                <span class="logo-sub">Bhumi Trunojoyo • Madura</span>
+                Wisata <span>Sampang</span>
+                <span class="logo-sub" id="logoSubText">Pulau Madura • Jawa Timur</span>
             </div>
         </a>
         <nav>
             <ul id="nav-menu">
-                <li><a href="#home" class="active"><i class="fas fa-home"></i> Beranda</a></li>
-                <li><a href="#wisata"><i class="fas fa-umbrella-beach"></i> Wisata</a></li>
-                <li><a href="#kuliner"><i class="fas fa-utensils"></i> Kuliner</a></li>
-                <li><a href="#sejarah"><i class="fas fa-landmark"></i> Sejarah</a></li>
-                <li><a href="#budaya"><i class="fas fa-theater-masks"></i> Budaya</a></li>
-                <li><a href="#tentang"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                <li><a href="#home" class="active">Beranda</a></li>
+                <li><a href="#wisata">Wisata</a></li>
+                <li><a href="#kuliner">Kuliner</a></li>
+                <li><a href="#sejarah">Sejarah</a></li>
+                <li><a href="#budaya">Budaya</a></li>
+                <li><a href="#peta">Peta</a></li>
+                <li><a href="#tentang">Tentang</a></li>
             </ul>
+            <div class="header-actions">
+                <select id="langSelect" class="lang-select" aria-label="Pilih bahasa">
+                    <option value="id">ID • Indonesia</option>
+                    <option value="en">EN • English</option>
+                    <option value="ar">AR • العربية</option>
+                    <option value="zh">ZH • 中文</option>
+                </select>
+                <button type="button" class="header-action-btn" id="openSearchBtn" aria-label="Cari seluruh konten">
+                    <i class="fas fa-search"></i>
+                    <span class="action-label">Cari</span>
+                </button>
+                <button type="button" class="header-action-btn" id="openPlanBtn" aria-label="Daftar rencana kunjungan">
+                    <i class="far fa-bookmark"></i>
+                    <span class="action-label">Rencana</span>
+                    <span class="plan-badge" id="planCount">0</span>
+                </button>
+            </div>
             <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Buka menu navigasi">
                 <i class="fas fa-bars"></i>
             </button>
@@ -42,407 +70,403 @@
     </div>
 </header>
 
-<!-- Hero Section -->
-<section class="hero" id="home">
-    <div class="hero-slider">
-        <div class="slide active" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfqxJyWqi3f4PW6_z7kOl72AtBum4JI3_iGLlmSnuzf9vccSNd6T0EHm2D&s=10');">
-            <div class="hero-content">
-                <div class="hero-badge"><i class="fas fa-crown"></i> Salam Settong Dhere • Kabupaten Sampang</div>
-                <h1>Menjelajahi Pesona <span class="gold-highlight">Sampang</span> Tanah Madura</h1>
-                <p>Destinasi bahari, kuliner otentik, situs keraton, dan kekayaan budaya Suku Madura yang penuh kehormatan dan keramahan</p>
-                <div class="hero-btns">
-                    <a href="#wisata" class="btn"><i class="fas fa-compass"></i> Jelajahi Wisata</a>
-                    <a href="#budaya" class="btn btn-gold"><i class="fas fa-drum"></i> Budaya Suku Madura</a>
+<!-- Hero Editorial ala Portal Majalah -->
+<section class="hero-editorial" id="home">
+    <div class="container">
+        <div class="hero-layout">
+            <!-- Fitur Utama Slider -->
+            <div class="hero-feature">
+                <div class="hero-slider">
+                    <div class="slide active" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfqxJyWqi3f4PW6_z7kOl72AtBum4JI3_iGLlmSnuzf9vccSNd6T0EHm2D&s=10');">
+                        <div class="hero-content">
+                            <span class="hero-kicker">Sorotan Utama • Sampang</span>
+                            <h1>Menjelajahi Keindahan Sampang di Tanah Madura</h1>
+                            <p>Potret destinasi pesisir, kuliner rempah otentik, dan jejak sejarah masyarakat Madura di Kota Garam.</p>
+                            <a href="#wisata" class="btn">Jelajahi Wisata <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg');">
+                        <div class="hero-content">
+                            <span class="hero-kicker">Pasèsèr Madura</span>
+                            <h1>Pantai Camplong dan Pesona Selat Madura</h1>
+                            <p>Hamparan pasir putih yang tenang dan kehidupan nelayan tradisional pesisir selatan Sampang.</p>
+                            <a href="wisata/pantaicamplong.html" class="btn">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="slide" style="background-image: url('https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p2/202/2024/11/25/Wisata-Bukit-Jaddih-Madura-doddy-firman-rahmadiJPG-3548707642.jpg');">
+                        <div class="hero-content">
+                            <span class="hero-kicker">Bentang Alam</span>
+                            <h1>Keunikan Bukit Kapur hingga Air Terjun Tepi Laut</h1>
+                            <p>Menyusuri keajaiban geologi dan bentang alam eksotis yang tersimpan di Pulau Madura.</p>
+                            <a href="#wisata" class="btn">Lihat Destinasi <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-nav">
+                    <button class="hero-nav-btn prev" id="prevSlide" aria-label="Slide sebelumnya"><i class="fas fa-chevron-left"></i></button>
+                    <button class="hero-nav-btn next" id="nextSlide" aria-label="Slide berikutnya"><i class="fas fa-chevron-right"></i></button>
+                </div>
+
+                <div class="hero-indicators" id="heroIndicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
                 </div>
             </div>
-        </div>
-        <div class="slide" style="background-image: url('https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg');">
-            <div class="hero-content">
-                <div class="hero-badge"><i class="fas fa-water"></i> Pasèsèr Sampang • Kota Garam</div>
-                <h1>Pantai Eksotis <span class="gold-highlight">Selat Madura</span></h1>
-                <p>Temukan pesona pesisir berpasir putih, perahu jukung nelayan, dan panorama senja yang memukau di tanah Sampang</p>
-                <div class="hero-btns">
-                    <a href="#wisata" class="btn"><i class="fas fa-umbrella-beach"></i> Lihat Pantai</a>
-                    <a href="#kuliner" class="btn btn-gold"><i class="fas fa-utensils"></i> Cicipi Kuliner</a>
+
+            <!-- Kolom Pilihan Redaksi -->
+            <aside class="hero-sidebar">
+                <span class="sidebar-heading">Pilihan Redaksi</span>
+                <div class="sidebar-list">
+                    <a href="wisata/airterjuntoroan.html" class="sidebar-item">
+                        <img src="https://img.inews.co.id/media/600/files/inews_new/2019/03/13/madura.jpg?1552467874268" alt="Air Terjun Toroan" class="sidebar-thumb">
+                        <div>
+                            <span class="sidebar-tag">Wisata Alam</span>
+                            <h3>Air Terjun Toroan, Air Tawar yang Jatuh Langsung ke Laut</h3>
+                        </div>
+                    </a>
+                    <a href="kuliner/nasikobel.html" class="sidebar-item">
+                        <img src="https://img.okezone.com/content/2022/09/29/301/2677274/mengenal-nasi-kobel-makanan-nelayan-khas-sampang-madura-yang-melegenda-MFFWhwCWBU.JPG" alt="Nasi Kobel" class="sidebar-thumb">
+                        <div>
+                            <span class="sidebar-tag">Kuliner Pesisir</span>
+                            <h3>Nasi Kobel, Bekal Legendaris Para Nelayan Sampang</h3>
+                        </div>
+                    </a>
+                    <a href="sejarah/situsbabarantrunojoyo.html" class="sidebar-item">
+                        <img src="https://www.tempatwisata.pro/users_media/3092/trunojoyo2.jpg" alt="Situs Pababaran Trunojoyo" class="sidebar-thumb">
+                        <div>
+                            <span class="sidebar-tag">Sejarah</span>
+                            <h3>Jejak Pahlawan Raden Trunojoyo di Situs Pababaran</h3>
+                        </div>
+                    </a>
+                    <a href="sejarah/rumahadatmadura.html" class="sidebar-item">
+                        <img src="https://beritalima.com/wp-content/uploads/2020/04/IMG_20200416_110716.jpg" alt="Rumah Adat Madura" class="sidebar-thumb">
+                        <div>
+                            <span class="sidebar-tag">Budaya Madura</span>
+                            <h3>Filosofi Tanean Lanjhang dalam Arsitektur Adat Madura</h3>
+                        </div>
+                    </a>
                 </div>
-            </div>
-        </div>
-        <div class="slide" style="background-image: url('https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p2/202/2024/11/25/Wisata-Bukit-Jaddih-Madura-doddy-firman-rahmadiJPG-3548707642.jpg');">
-            <div class="hero-content">
-                <div class="hero-badge"><i class="fas fa-mountain"></i> Bhumi Cakraningrat &amp; Trunojoyo</div>
-                <h1>Warisan Alam &amp; <span class="gold-highlight">Sejarah Luhur</span></h1>
-                <p>Dari perbukitan kapur dan air terjun bermuara ke laut hingga jejak perjuangan para leluhur Madura</p>
-                <div class="hero-btns">
-                    <a href="#sejarah" class="btn"><i class="fas fa-landmark"></i> Telusuri Sejarah</a>
-                    <a href="#tentang" class="btn btn-gold"><i class="fas fa-info-circle"></i> Tentang Sampang</a>
-                </div>
-            </div>
+            </aside>
         </div>
     </div>
 
-    <div class="hero-nav">
-        <button class="hero-nav-btn prev" id="prevSlide" aria-label="Slide sebelumnya"><i class="fas fa-chevron-left"></i></button>
-        <button class="hero-nav-btn next" id="nextSlide" aria-label="Slide berikutnya"><i class="fas fa-chevron-right"></i></button>
-    </div>
-
-    <div class="hero-indicators" id="heroIndicators">
-        <span class="indicator active" data-slide="0"></span>
-        <span class="indicator" data-slide="1"></span>
-        <span class="indicator" data-slide="2"></span>
-    </div>
-
-    <div class="hero-cultural-bar">
-        <div class="container">
-            <div class="hero-stats-grid">
-                <div class="hero-stat-item">
-                    <i class="fas fa-umbrella-beach"></i>
-                    <div>
-                        <strong>8 Destinasi Alam</strong>
-                        <span>Pantai, Air Terjun &amp; Goa</span>
-                    </div>
-                </div>
-                <div class="hero-stat-item">
-                    <i class="fas fa-fire-alt"></i>
-                    <div>
-                        <strong>8 Kuliner Otentik</strong>
-                        <span>Rempah &amp; Cita Rasa Khas</span>
-                    </div>
-                </div>
-                <div class="hero-stat-item">
-                    <i class="fas fa-landmark"></i>
-                    <div>
-                        <strong>8 Situs Bersejarah</strong>
-                        <span>Jejak Keraton &amp; Ulama</span>
-                    </div>
-                </div>
-                <div class="hero-stat-item">
-                    <i class="fas fa-award"></i>
-                    <div>
-                        <strong>Kota Garam</strong>
-                        <span>Identitas Budaya Madura</span>
-                    </div>
-                </div>
-            </div>
+    <!-- Pita Bawah Merah Solid (Putih di atas, Merah di bawah) -->
+    <div class="madura-band">
+        <div class="container madura-band-inner">
+            <strong>KABUPATEN SAMPANG — KOTA GARAM &amp; BHUMI TRUNOJOYO</strong>
+            <span class="madura-band-quote">“Bhuppa’ Bhâbhu’ Ghuru Rato” — Penghormatan Luhur Masyarakat Madura</span>
         </div>
     </div>
 </section>
 
-<div class="sakera-divider" aria-hidden="true"></div>
-
 <!-- Wisata Section -->
-<section id="wisata" class="cream-surface">
+<section id="wisata">
     <div class="container">
-        <div class="section-header">
-            <span class="section-kicker"><i class="fas fa-compass"></i> Pasèsèr &amp; Alam Sampang</span>
-            <div class="section-title">
+        <div class="section-header-editorial">
+            <div>
+                <span class="kicker">Rubrik Wisata</span>
                 <h2>Destinasi Wisata</h2>
             </div>
-            <p class="section-subtitle">Temukan keindahan alam, pesona pesisir, dan rekreasi keluarga terbaik di Kabupaten Sampang</p>
+            <p>Menjelajahi keindahan pantai, bukit kapur, air terjun, dan taman keluarga di Sampang dan sekitarnya.</p>
         </div>
 
         <div class="controls-bar">
             <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all"><i class="fas fa-th-large"></i> Semua</button>
-                <button class="filter-btn" data-filter="pantai"><i class="fas fa-water"></i> Pantai</button>
-                <button class="filter-btn" data-filter="alam"><i class="fas fa-mountain"></i> Alam</button>
-                <button class="filter-btn" data-filter="keluarga"><i class="fas fa-users"></i> Keluarga</button>
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="pantai">Pantai</button>
+                <button class="filter-btn" data-filter="alam">Alam</button>
+                <button class="filter-btn" data-filter="keluarga">Keluarga</button>
             </div>
             <div class="search-box">
                 <i class="fas fa-search"></i>
-                <input type="text" id="wisataSearch" placeholder="Cari destinasi wisata atau kecamatan (cth: Camplong, Toroan)..." aria-label="Cari destinasi wisata">
+                <input type="text" id="wisataSearch" placeholder="Cari wisata atau lokasi..." aria-label="Cari destinasi wisata">
             </div>
         </div>
 
-        <div class="grid-container" id="wisataGrid">
-            <!-- Item 1 -->
-            <a href="wisata/pantaicamplong.html" class="grid-item card-hover" data-category="pantai">
+        <div class="grid-container">
+            <a href="wisata/pantaicamplong.html" class="grid-item" data-category="pantai">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Pantai</span>
                     <img src="https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg" alt="Pantai Camplong" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Pantai</span>
                     <h3>Pantai Camplong</h3>
                     <p>Pantai dengan pasir putih dan pemandangan yang menakjubkan, cocok untuk bersantai dan berenang.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Camplong</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.5</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 2 -->
-            <a href="wisata/airterjuntoroan.html" class="grid-item card-hover" data-category="alam">
+            <a href="wisata/airterjuntoroan.html" class="grid-item" data-category="alam">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Alam</span>
                     <img src="https://img.inews.co.id/media/600/files/inews_new/2019/03/13/madura.jpg?1552467874268" alt="Air Terjun Toroan" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Alam</span>
                     <h3>Air Terjun Toroan</h3>
                     <p>Air terjun setinggi 25 meter yang dikelilingi hutan hijau dan langsung bermuara ke laut lepas.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Banyuates</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.3</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 3 -->
-            <a href="wisata/pulaumandangin.html" class="grid-item card-hover" data-category="pantai">
+            <a href="wisata/pulaumandangin.html" class="grid-item" data-category="pantai">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Bahari</span>
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTMBiGvWXoY97MQgtvWtf80V2rUDIPI7bMdvAuapAlvFO6kFG9UWu2FoIa&s=10" alt="Pulau Mandangin" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Pantai</span>
                     <h3>Pulau Mandangin</h3>
                     <p>Pulau kecil dengan kehidupan masyarakat nelayan Madura yang autentik dan pantai yang masih alami.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.6</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 4 -->
-            <a href="wisata/bukitjaddih.html" class="grid-item card-hover" data-category="alam">
+            <a href="wisata/bukitjaddih.html" class="grid-item" data-category="alam">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Alam</span>
                     <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/07/30/65/img-20170102-005423-658.jpg?w=1200&h=-1&s=1" alt="Bukit Jaddih" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Alam</span>
                     <h3>Bukit Jaddih</h3>
                     <p>Lanskap bukit kapur putih yang unik dengan danau berwarna hijau toska memukau di tanah Madura.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Jaddih</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.7</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 5 -->
-            <a href="wisata/goalebar.html" class="grid-item card-hover" data-category="alam">
+            <a href="wisata/goalebar.html" class="grid-item" data-category="alam">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Alam</span>
                     <img src="https://cdn.suaranetwork.com/images/2022/08/06/b7caddb6ea4d.jpg" alt="Goa Lebar Madura" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Alam</span>
                     <h3>Goa Lebar Madura</h3>
                     <p>Goa alami dengan formasi batu kapur yang menakjubkan dan lorong luas, menawarkan petualangan seru.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Madura</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.3</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 6 -->
-            <a href="wisata/baharigiliketapang.html" class="grid-item card-hover" data-category="pantai">
+            <a href="wisata/baharigiliketapang.html" class="grid-item" data-category="pantai">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Pantai</span>
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxV_cp4AVVWq1g8dNh994o6exsPjp6idAFzLAdjBrXbEXCk3m-teJuzf0&s=10" alt="Wisata Bahari Giliketapang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Pantai</span>
                     <h3>Bahari Giliketapang</h3>
                     <p>Destinasi wisata bahari dengan berbagai aktivitas air seperti snorkeling, diving, dan memancing.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Ketapang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.2</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 7 -->
-            <a href="wisata/aluntrunjoyo.html" class="grid-item card-hover" data-category="keluarga">
+            <a href="wisata/aluntrunjoyo.html" class="grid-item" data-category="keluarga">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Keluarga</span>
                     <img src="https://jatimnet.com/jinet/assets/media/news/news/image_front/IMG-20231018-WA0030.jpg.2000x1333_q85_crop.jpg" alt="Alun Alun Trunjoyo" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Keluarga</span>
                     <h3>Alun Alun Trunjoyo</h3>
                     <p>Taman kota yang asri di jantung Sampang, dilengkapi wahana rekreasi keluarga dan spot foto menarik.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Kota Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.0</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 8 -->
-            <a href="wisata/sampangwaterpark.html" class="grid-item card-hover" data-category="keluarga">
+            <a href="wisata/sampangwaterpark.html" class="grid-item" data-category="keluarga">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Keluarga</span>
                     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAkn8TcoSMTV5EBbdQADILLh1UFvuVa5yV-6TxkEJgBzMxaakc0QJBbXz7T2dVYLGtlF8QnXWM_lwbLuMGtfA5hYpFUny3_5HFmqBNM-3BZmqkRcDDGCHYSpt6WQNNLDNSf4XjWSIE1ZkUHq28t3BT_dh8PcBXQaDAhwbBldw13Votunqr9tDgfY-5ew/s450/RUTE%20DAN%20HTM%20SAMPANG%20WATERPARK,%20KOLAM%20RENANG%20TERBESAR%20DI%20MADURA2.png" alt="Sampang Water Park" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Keluarga</span>
                     <h3>Sampang Water Park</h3>
                     <p>Sampang Water Park menawarkan keseruan air untuk segala usia dengan berbagai wahana permainan keluarga.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Kota Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.3</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
             <div class="empty-filter-state" id="wisataEmpty">
-                <i class="fas fa-compass" style="font-size: 2rem; color: var(--primary); margin-bottom: 10px;"></i>
-                <p>Destinasi yang dicari belum ditemukan. Coba kata kunci lain atau pilih kategori <strong>Semua</strong>.</p>
+                Destinasi tidak ditemukan. Silakan ubah kata kunci atau pilih kategori <strong>Semua</strong>.
             </div>
         </div>
     </div>
 </section>
 
 <!-- Kuliner Section -->
-<section id="kuliner" class="batik-surface">
+<section id="kuliner" class="section-alt">
     <div class="container">
-        <div class="section-header">
-            <span class="section-kicker"><i class="fas fa-utensils"></i> Cita Rasa Khas Tanah Madura</span>
-            <div class="section-title">
+        <div class="section-header-editorial">
+            <div>
+                <span class="kicker">Rubrik Kuliner</span>
                 <h2>Kuliner Khas</h2>
             </div>
-            <p class="section-subtitle">Rasakan kelezatan kuliner otentik racikan bumbu rempah khas Sampang dan Madura yang menggugah selera</p>
+            <p>Cita rasa bumbu rempah kuat, hidangan laut pesisir, dan jajanan tradisional khas Sampang dan Madura.</p>
+        </div>
+
+        <div class="controls-bar">
+            <div class="filter-buttons" id="kulinerFilters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="utama">Hidangan Utama</button>
+                <button class="filter-btn" data-filter="pesisir">Khas Pesisir</button>
+                <button class="filter-btn" data-filter="jajanan">Jajanan &amp; Oleh-Oleh</button>
+            </div>
         </div>
 
         <div class="grid-container">
-            <!-- Item 1 -->
-            <a href="kuliner/satemadura.html" class="grid-item card-hover">
+            <a href="kuliner/satemadura.html" class="grid-item" data-category="utama">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Kuliner Ikonik</span>
                     <img src="https://cdn.suaranetwork.com/images/2025/01/17/851cdfcd7a5d.jpg" alt="Sate Madura" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Kuliner Ikonik</span>
                     <h3>Sate Madura</h3>
                     <p>Sate daging dengan bumbu kacang khas yang gurih, disajikan dengan lontong dan bawang merah.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Madura</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.8</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 2 -->
-            <a href="kuliner/bebeksinjay.html" class="grid-item card-hover">
+            <a href="kuliner/bebeksinjay.html" class="grid-item" data-category="utama">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Favorit Wisatawan</span>
                     <img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/2e51e3a8-b63e-458b-bebe-683bce27833a_restaurant-image_1623989121188.jpg" alt="Bebek Sinjay" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Daging &amp; Rempah</span>
                     <h3>Bebek Sinjay</h3>
                     <p>Bebek goreng dengan bumbu rempah khas Madura, disajikan dengan serundeng dan sambal pencit pedas.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Bangkalan</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.5</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 3 -->
-            <a href="kuliner/nasikobel.html" class="grid-item card-hover">
+            <a href="kuliner/nasikobel.html" class="grid-item" data-category="pesisir">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Kuliner Nelayan</span>
                     <img src="https://img.okezone.com/content/2022/09/29/301/2677274/mengenal-nasi-kobel-makanan-nelayan-khas-sampang-madura-yang-melegenda-MFFWhwCWBU.JPG" alt="Nasi Kobel" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Kuliner Nelayan</span>
                     <h3>Nasi Kobel</h3>
-                    <p>Nasi kobel adalah hidangan khas nelayan Sampang dengan lauk ikan laut, sambal terasi, dan lalapan.</p>
+                    <p>Nasi kobel adalah makanan khas nelayan Sampang dengan lauk ikan asin, sambal terasi, dan lalapan.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.4</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 4 -->
-            <a href="kuliner/lenolen.html" class="grid-item card-hover">
+            <a href="kuliner/lenolen.html" class="grid-item" data-category="jajanan">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Jajanan Tradisional</span>
                     <img src="https://awsimages.detik.net.id/community/media/visual/2021/03/30/lenjongan-yu-sum-2.jpeg?w=1280" alt="Len Olen" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Jajanan Tradisional</span>
                     <h3>Len Olen</h3>
                     <p>Len Olen khas Sampang, camilan tradisional bercita rasa manis, gurih kelapa, dan tekstur kenyal.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.6</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 5 -->
-            <a href="kuliner/nasiserpang.html" class="grid-item card-hover">
+            <a href="kuliner/nasiserpang.html" class="grid-item" data-category="pesisir">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Hidangan Pesisir</span>
                     <img src="https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/fab55ff0-22e8-4124-b9e7-0790065010bf_0b4322c3-7248-4eb0-99a7-4b688c38c765_Go-Biz_20190624_195649.jpeg" alt="Nasi Serpang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Hidangan Pesisir</span>
                     <h3>Nasi Serpang</h3>
-                    <p>Nasi dengan beragam lauk serba ikan laut khas pesisir Madura, disajikan dengan sambal terasi pedas.</p>
+                    <p>Nasi dengan lauk serba ikan laut khas pesisir Madura, disajikan dengan sambal terasi pedas.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.3</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 6 -->
-            <a href="kuliner/sotomadura.html" class="grid-item card-hover">
+            <a href="kuliner/sotomadura.html" class="grid-item" data-category="utama">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Kuah Rempah</span>
                     <img src="https://rajominang.id/blog/uploads/images/202502/image_750x_67bf5652c99c6.jpg" alt="Soto Madura" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Kuah Rempah</span>
                     <h3>Soto Madura</h3>
-                    <p>Soto dengan kuah kuning rempah yang gurih, dilengkapi potongan daging, tauge, soun, dan telur rebus.</p>
+                    <p>Soto dengan kuah kuning gurih yang kaya rempah, dilengkapi tauge, soun, dan telur rebus.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Madura</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.7</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 7 -->
-            <a href="kuliner/lontongcampur.html" class="grid-item card-hover">
+            <a href="kuliner/lontongcampur.html" class="grid-item" data-category="utama">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Kuliner Rakyat</span>
                     <img src="https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/sinergimadura/2021/10/IMG-20211024-WA0004.jpg" alt="Lontong Campur" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Kuliner Rakyat</span>
                     <h3>Lontong Campur</h3>
-                    <p>Lontong dengan campuran sayuran, telur, dan tahu dalam kuah santan berpadu bumbu kacang petis.</p>
+                    <p>Lontong dengan campuran sayuran, telur, dan tahu dalam kuah santan dengan bumbu kacang.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.2</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 8 -->
-            <a href="kuliner/kueladrang.html" class="grid-item card-hover">
+            <a href="kuliner/kueladrang.html" class="grid-item" data-category="jajanan">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Oleh-Oleh Khas</span>
                     <img src="https://pdbifiles.nos.jkt-1.neo.id/files/2018/12/13/azeee__184.jpg" alt="Kue Ladrang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Oleh-Oleh Khas</span>
                     <h3>Kue Ladrang</h3>
-                    <p>Kue tradisional berbahan dasar tepung dengan tekstur renyah dan cita rasa manis gurih khas Sampang.</p>
+                    <p>Kue tradisional berbahan dasar tepung beras dengan gula merah, bertekstur renyah dan manis.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Khas Sampang</span>
                         <span class="rating"><i class="fas fa-star"></i> 4.4</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
         </div>
@@ -450,150 +474,151 @@
 </section>
 
 <!-- Sejarah Section -->
-<section id="sejarah" class="cream-surface">
+<section id="sejarah">
     <div class="container">
-        <div class="section-header">
-            <span class="section-kicker"><i class="fas fa-landmark"></i> Jejak Leluhur &amp; Keraton</span>
-            <div class="section-title">
+        <div class="section-header-editorial">
+            <div>
+                <span class="kicker">Rubrik Sejarah &amp; Arkeologi</span>
                 <h2>Situs Bersejarah</h2>
             </div>
-            <p class="section-subtitle">Jelajahi warisan budaya, peninggalan kerajaan, dan sejarah yang menjadi jati diri masyarakat Sampang Madura</p>
+            <p>Menelusuri warisan kerajaan, perjuangan tokoh Madura, dan arsitektur tradisional yang menjadi jati diri Sampang.</p>
+        </div>
+
+        <div class="controls-bar">
+            <div class="filter-buttons" id="sejarahFilters">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="religi">Religi &amp; Ziarah</button>
+                <button class="filter-btn" data-filter="keraton">Keraton &amp; Tokoh</button>
+                <button class="filter-btn" data-filter="budaya">Budaya &amp; Arkeologi</button>
+            </div>
         </div>
 
         <div class="grid-container">
-            <!-- Item 1 -->
-            <a href="sejarah/masjidjamisampang.html" class="grid-item card-hover">
+            <a href="sejarah/masjidjamisampang.html" class="grid-item" data-category="religi">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Religi &amp; Sejarah</span>
                     <img src="https://nativeindonesia.com/foto/2024/03/Masjid-Agung-Sampang-1.jpg" alt="Masjid Jami' Sampang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Religi &amp; Sejarah</span>
                     <h3>Masjid Jami' Sampang</h3>
-                    <p>Masjid tertua di Sampang yang dibangun pada abad ke-17 dengan perpaduan arsitektur khas Madura.</p>
+                    <p>Masjid tertua di Sampang yang dibangun pada abad ke-17 dengan arsitektur khas Madura.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Pusat Kota</span>
                         <span class="rating"><i class="fas fa-history"></i> Sejarah</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 2 -->
-            <a href="sejarah/astatinggi.html" class="grid-item card-hover">
+            <a href="sejarah/astatinggi.html" class="grid-item" data-category="keraton">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Situs Keraton</span>
                     <img src="https://img.okezone.com/content/2023/06/11/519/2828822/asta-tinggi-kompleks-pemakaman-raja-raja-sumenep-punya-aura-mistis-0EOnRV2ngf.jpg" alt="Asta Tinggi" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Situs Keraton</span>
                     <h3>Asta Tinggi</h3>
-                    <p>Kompleks makam raja-raja dan bangsawan Madura dengan arsitektur ukir batu yang megah dan sakral.</p>
+                    <p>Kompleks makam raja-raja Madura dari dinasti Cakraningrat dengan arsitektur yang megah.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Madura</span>
                         <span class="rating"><i class="fas fa-history"></i> Sejarah</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 3 -->
-            <a href="sejarah/wamassampang.html" class="grid-item card-hover">
+            <a href="sejarah/wamassampang.html" class="grid-item" data-category="budaya">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Galeri Budaya</span>
                     <img src="https://assets.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/radarmadura/2019/09/wisata-arsip-masyarakat-wamas-satu-satunya-di-madura_m_155727.jpg" alt="Wamas Sampang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Arsip Budaya</span>
                     <h3>Wamas Sampang</h3>
-                    <p>WAMAS Sampang adalah galeri arsip sejarah masyarakat yang berlokasi di depan kantor Disarpus Sampang.</p>
+                    <p>WAMAS Sampang adalah galeri arsip sejarah masyarakat di depan kantor Disarpus Sampang.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Pusat Kota</span>
                         <span class="rating"><i class="fas fa-history"></i> Budaya</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 4 -->
-            <a href="sejarah/makamratuibu.html" class="grid-item card-hover">
+            <a href="sejarah/makamratuibu.html" class="grid-item" data-category="religi">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Ziarah Leluhur</span>
                     <img src="https://nativeindonesia.com/foto/2024/03/makam-ratu-ibu-1.jpg" alt="Makam Ratu Ibu Sampang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Ziarah Leluhur</span>
                     <h3>Makam Ratu Ibu Sampang</h3>
-                    <p>Makam Ratu Ibu (Syarifah Ambami) adalah destinasi ziarah bersejarah yang sarat nilai spiritual Madura.</p>
+                    <p>Makam Ratu Ibu Sampang adalah destinasi ziarah bersejarah yang sarat nilai spiritual.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Madegen</span>
                         <span class="rating"><i class="fas fa-history"></i> Sejarah</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 5 -->
-            <a href="sejarah/makampangerantjakraningrat.html" class="grid-item card-hover">
+            <a href="sejarah/makampangerantjakraningrat.html" class="grid-item" data-category="keraton">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Tokoh Sejarah</span>
                     <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9Mctj1gMPDD2sM0UWZ5kZY5-75rhNuQ6xuQFPKSwlF4Nv3BaZIjQ57vojPevUVrsz-hEbiiIXVJv6dWW4Hwm5jf5YsQGlMlWZgQGSSneZuw6YWfcqYpTnNDd2u7Y2O6h7sNyYZxNh8aY/s320/MAKAM+CAKRANINGRAT+IV.jpg" alt="Makam Pangeran Tjakraningrat" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Tokoh Sejarah</span>
                     <h3>Makam Pangeran Tjakraningrat</h3>
-                    <p>Makam bersejarah bangsawan Madura yang berjasa besar dalam syiar Islam dan tatanan pemerintahan.</p>
+                    <p>Makam bersejarah pangeran Madura yang berjasa besar dalam perkembangan Islam di wilayah ini.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Sampang</span>
                         <span class="rating"><i class="fas fa-history"></i> Sejarah</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 6 -->
-            <a href="sejarah/situsbabarantrunojoyo.html" class="grid-item card-hover">
+            <a href="sejarah/situsbabarantrunojoyo.html" class="grid-item" data-category="budaya">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Arkeologi</span>
                     <img src="https://www.tempatwisata.pro/users_media/3092/trunojoyo2.jpg" alt="Situs Pababaran Trunojoyo" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Arkeologi</span>
                     <h3>Situs Pababaran Trunojoyo</h3>
-                    <p>Situs bersejarah yang diyakini sebagai tempat kelahiran pahlawan besar Madura, Raden Trunojoyo.</p>
+                    <p>Tempat bersejarah yang diyakini sebagai lokasi kelahiran pahlawan besar Madura, Raden Trunojoyo.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Aeng Sareh</span>
                         <span class="rating"><i class="fas fa-history"></i> Arkeologi</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 7 -->
-            <a href="sejarah/rumahadatmadura.html" class="grid-item card-hover">
+            <a href="sejarah/rumahadatmadura.html" class="grid-item" data-category="budaya">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Arsitektur Adat</span>
                     <img src="https://beritalima.com/wp-content/uploads/2020/04/IMG_20200416_110716.jpg" alt="Rumah Adat Madura" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Arsitektur Adat</span>
                     <h3>Rumah Adat Madura</h3>
-                    <p>Tanean Lanjhang dan rumah tradisional khas Madura dengan arsitektur unik sarat filosofi kekerabatan.</p>
+                    <p>Rumah tradisional khas Madura dengan arsitektur unik yang mencerminkan kearifan lokal.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Sampang</span>
                         <span class="rating"><i class="fas fa-history"></i> Budaya</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
 
-            <!-- Item 8 -->
-            <a href="sejarah/monumenperjuangan.html" class="grid-item card-hover">
+            <a href="sejarah/monumenperjuangan.html" class="grid-item" data-category="keraton">
                 <div class="item-img-wrap">
-                    <span class="item-badge">Monumen</span>
                     <img src="https://media.zcreators.id/crop/0x0:0x0/750x500/photo/indizone/2023/02/22/jzs7l0j/unik-monumen-kota-ini-berbentuk-tombak-ada-3-unsur-islam-di-dalamnya61.jpg" alt="Monumen Perjuangan Sampang" class="item-img">
                 </div>
                 <div class="item-content">
+                    <span class="item-category">Monumen</span>
                     <h3>Monumen Perjuangan Sampang</h3>
-                    <p>Monumen ikonik yang dibangun untuk mengenang keberanian rakyat Sampang mempertahankan kemerdekaan.</p>
+                    <p>Monumen yang dibangun untuk mengenang perjuangan rakyat Sampang mempertahankan kemerdekaan.</p>
                     <div class="item-meta">
                         <span class="location"><i class="fas fa-map-marker-alt"></i> Pusat Kota</span>
                         <span class="rating"><i class="fas fa-history"></i> Sejarah</span>
                     </div>
-                    <div class="read-more-btn"><span>Lihat Selengkapnya</span> <i class="fas fa-arrow-right"></i></div>
+                    <div class="read-more-btn">Lihat Selengkapnya <i class="fas fa-arrow-right"></i></div>
                 </div>
             </a>
         </div>
@@ -601,68 +626,249 @@
 </section>
 
 <!-- Budaya Suku Madura Section -->
-<section id="budaya" class="madura-culture">
+<section id="budaya" class="section-alt culture-editorial">
     <div class="container">
-        <div class="section-header">
-            <span class="section-kicker"><i class="fas fa-crown"></i> Identitas &amp; Kearifan Lokal</span>
-            <div class="section-title">
-                <h2>Nuansa Budaya Suku Madura</h2>
+        <div class="section-header-editorial">
+            <div>
+                <span class="kicker">Antropologi &amp; Tradisi</span>
+                <h2>Warisan Budaya Suku Madura</h2>
             </div>
-            <p class="section-subtitle">Mengenal karakter luhur, busana tradisional, seni ukir, dan tradisi kebanggaan masyarakat Sampang &amp; Madura</p>
+            <p>Mengenal karakter, busana adat, kesenian, serta falsafah hidup yang mengakar kuat di tengah masyarakat Sampang.</p>
         </div>
 
         <div class="culture-grid">
-            <div class="culture-card">
-                <div class="culture-icon"><i class="fas fa-user-tie"></i></div>
+            <article class="culture-card">
+                <span>Busana Adat</span>
                 <h3>Pesa'an, Sakera &amp; Odheng</h3>
-                <p>Baju hitam longgar Pesa'an berpadu lurik merah-putih Sakera dan ikat kepala Odheng melambangkan ketegasan, kesederhanaan, dan keberanian menjaga kehormatan.</p>
-            </div>
-            <div class="culture-card">
-                <div class="culture-icon"><i class="fas fa-palette"></i></div>
+                <p>Pakaian serba hitam Pesa'an berpadu merah-putih dan ikat kepala Odheng menjadi simbol ketegasan, kesederhanaan, dan kehormatan masyarakat Madura.</p>
+            </article>
+            <article class="culture-card">
+                <span>Seni Kriya</span>
                 <h3>Batik Tulis Madura</h3>
-                <p>Dikenal dengan warna berani seperti merah marun, kuning emas, dan hijau pesisir dengan motif gentongan, sekar jagad, serta flora bahari penuh makna.</p>
-            </div>
-            <div class="culture-card">
-                <div class="culture-icon"><i class="fas fa-music"></i></div>
+                <p>Dikenal lewat corak berani berwarna merah marun, kuning keemasan, dan hijau pesisir dengan motif gentongan serta flora bahari.</p>
+            </article>
+            <article class="culture-card">
+                <span>Tradisi Rakyat</span>
                 <h3>Karapan Sapi &amp; Saronen</h3>
-                <p>Tradisi pacuan sapi kebanggaan masyarakat Madura yang diiringi tabuhan musik Saronen rancak, menyatukan semangat sportivitas dan keguyuban warga.</p>
-            </div>
-            <div class="culture-card">
-                <div class="culture-icon"><i class="fas fa-hands-helping"></i></div>
+                <p>Tradisi pacuan sapi yang diiringi musik Saronen rancak, mencerminkan semangat sportivitas dan keguyuban warga Madura.</p>
+            </article>
+            <article class="culture-card">
+                <span>Tata Ruang</span>
                 <h3>Tanean Lanjhang</h3>
-                <p>Pola permukiman tradisional keluarga besar Madura yang berpusat pada surau (langgar), memperkuat nilai kebersamaan, gotong royong, dan penghormatan orang tua.</p>
-            </div>
+                <p>Pola permukiman keluarga besar Madura yang memusat pada halaman panjang dan surau, menguatkan ikatan kekerabatan.</p>
+            </article>
         </div>
 
-        <div class="proverb-banner">
-            <div class="proverb-content">
-                <span class="proverb-label"><i class="fas fa-quote-left"></i> Falsafah &amp; Parèbhâsan Madura</span>
-                <p class="proverb-quote" id="proverbQuote">“Bhuppa’ Bhâbhu’ Ghuru Rato”</p>
-                <p class="proverb-meaning" id="proverbMeaning">Hierarki penghormatan utama masyarakat Madura: Ayah, Ibu, Guru (Ulama), dan Pemimpin pemerintahan.</p>
+        <div class="madura-quote-box">
+            <div>
+                <blockquote>“Abhântal Ombâ’, Asapo’ Angèn”</blockquote>
+                <p>Berbantal ombak, berselimut angin — falsafah ketangguhan pelaut dan perantau Suku Madura dalam menghadapi tantangan hidup.</p>
             </div>
-            <button type="button" class="proverb-btn" id="nextProverbBtn">
-                <i class="fas fa-sync-alt"></i> Falsafah Lainnya
-            </button>
+            <a href="sejarah/rumahadatmadura.html" class="btn btn-dark">Pelajari Budaya Lokal <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Kamus Mini Bahasa Madura -->
+        <div class="madura-dict-box" id="kamusMadura">
+            <div class="dict-header">
+                <h3>Kamus Mini Bahasa Madura untuk Wisatawan</h3>
+                <div class="dict-tabs">
+                    <button type="button" class="dict-tab active" data-dict="umum">Sapaan &amp; Umum</button>
+                    <button type="button" class="dict-tab" data-dict="kuliner">Kuliner &amp; Pasar</button>
+                    <button type="button" class="dict-tab" data-dict="adat">Sopan Santun</button>
+                </div>
+            </div>
+            <div class="dict-grid" id="dictGrid">
+                <div class="dict-card">
+                    <div class="dict-word">Sakalangkong</div>
+                    <div class="dict-phonetic">dibaca: sa-ka-lang-kong</div>
+                    <div class="dict-meaning">Terima kasih (bentuk halus / hormat)</div>
+                </div>
+                <div class="dict-card">
+                    <div class="dict-word">Taretan</div>
+                    <div class="dict-phonetic">dibaca: ta-rè-tan</div>
+                    <div class="dict-meaning">Saudara / kerabat / sesama</div>
+                </div>
+                <div class="dict-card">
+                    <div class="dict-word">Bhâghus</div>
+                    <div class="dict-phonetic">dibaca: bhâ-ghus</div>
+                    <div class="dict-meaning">Bagus, indah, baik</div>
+                </div>
+                <div class="dict-card">
+                    <div class="dict-word">Èntar ka...</div>
+                    <div class="dict-phonetic">dibaca: èn-tar ka</div>
+                    <div class="dict-meaning">Pergi menuju ke... (lokasi)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Peta Interaktif Pulau Madura & Sampang -->
+<section id="peta" class="madura-map-section">
+    <div class="container">
+        <div class="section-header-editorial">
+            <div>
+                <span class="kicker" id="mapKicker">Geografi Pulau Madura</span>
+                <h2 id="mapTitle">Peta Interaktif Pulau Madura &amp; Sampang</h2>
+            </div>
+            <p id="mapSubtitle">Klik titik destinasi pada peta Pulau Madura untuk melihat ringkasan lokasi, jarak tempuh, dan tautan halaman detail.</p>
+        </div>
+
+        <div class="madura-map-layout">
+            <div class="madura-map-canvas">
+                <div class="map-quick-pills" id="mapQuickPills">
+                    <button type="button" class="map-pill-btn active" data-pin="camplong">Pantai Camplong</button>
+                    <button type="button" class="map-pill-btn" data-pin="toroan">Air Terjun Toroan</button>
+                    <button type="button" class="map-pill-btn" data-pin="mandangin">Pulau Mandangin</button>
+                    <button type="button" class="map-pill-btn" data-pin="ketapang">Bahari Ketapang</button>
+                    <button type="button" class="map-pill-btn" data-pin="alun">Kota Sampang</button>
+                    <button type="button" class="map-pill-btn" data-pin="jaddih">Bukit Jaddih</button>
+                </div>
+
+                <svg viewBox="0 0 640 280" class="madura-svg-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta Interaktif Pulau Madura dan Sampang">
+                    <!-- Jawa Timur / Suramadu -->
+                    <path d="M0 205c38 5 72 22 96 75H0v-75z" fill="#d9d2c5" stroke="#b8afa0" stroke-width="1.2"/>
+                    <line x1="70" y1="226" x2="104" y2="178" stroke="#1a1716" stroke-width="2" stroke-dasharray="4 3"/>
+                    <text x="16" y="256" font-size="10" font-weight="700" fill="#5b534d">SURABAYA / SURAMADU</text>
+
+                    <!-- Wilayah Bangkalan -->
+                    <path class="map-region" d="M68 128c8-36 42-60 95-64l46 3-12 114-42 10c-36-2-76-14-87-63z" fill="#f3d6d6" stroke="#8a7f78" stroke-width="1.5"/>
+                    <text x="115" y="138" font-size="12" font-weight="700" fill="#5e3a3a">BANGKALAN</text>
+
+                    <!-- Wilayah Sampang (Fokus Utama) -->
+                    <path class="map-region" d="M209 67l114-4-14 128-46 14-66-24 12-114z" fill="#e5989b" stroke="#b91c1c" stroke-width="2.2"/>
+                    <text x="234" y="128" font-size="13" font-weight="800" fill="#7f1d1d">SAMPANG</text>
+
+                    <!-- Wilayah Pamekasan -->
+                    <path class="map-region" d="M323 63l96 6-12 134-54 14-44-26 14-128z" fill="#e4dff0" stroke="#8a7f78" stroke-width="1.5"/>
+                    <text x="333" y="144" font-size="11.5" font-weight="700" fill="#4e4663">PAMEKASAN</text>
+
+                    <!-- Wilayah Sumenep & Kepulauan -->
+                    <path class="map-region" d="M419 69c52-14 124-12 174 20 14 10 14 34-8 44-34 14-70 16-102 36l-76 34 12-134z" fill="#dcebd2" stroke="#8a7f78" stroke-width="1.5"/>
+                    <ellipse cx="552" cy="174" rx="22" ry="8" fill="#dcebd2" stroke="#8a7f78" stroke-width="1.2"/>
+                    <circle cx="606" cy="144" r="6" fill="#dcebd2" stroke="#8a7f78" stroke-width="1.2"/>
+                    <text x="478" y="118" font-size="12" font-weight="700" fill="#3a5232">SUMENEP</text>
+
+                    <!-- Pulau Mandangin (Sampang Selatan) -->
+                    <ellipse cx="268" cy="226" rx="14" ry="7" fill="#e5989b" stroke="#b91c1c" stroke-width="1.5"/>
+
+                    <!-- Titik Pin Interaktif -->
+                    <g class="map-pin" data-pin="jaddih" transform="translate(132, 160)">
+                        <circle class="pin-outer" r="8"/><circle class="pin-inner" r="3.5"/>
+                        <text x="12" y="4">Bukit Jaddih</text>
+                    </g>
+                    <g class="map-pin" data-pin="ketapang" transform="translate(242, 74)">
+                        <circle class="pin-outer" r="8"/><circle class="pin-inner" r="3.5"/>
+                        <text x="-38" y="-12">Bahari Ketapang</text>
+                    </g>
+                    <g class="map-pin" data-pin="toroan" transform="translate(298, 70)">
+                        <circle class="pin-outer" r="8"/><circle class="pin-inner" r="3.5"/>
+                        <text x="11" y="-4">Air Terjun Toroan</text>
+                    </g>
+                    <g class="map-pin" data-pin="alun" transform="translate(260, 162)">
+                        <circle class="pin-outer" r="8"/><circle class="pin-inner" r="3.5"/>
+                        <text x="-74" y="18">Kota Sampang</text>
+                    </g>
+                    <g class="map-pin active" data-pin="camplong" transform="translate(294, 186)">
+                        <circle class="pin-outer" r="8"/><circle class="pin-inner" r="3.5"/>
+                        <text x="12" y="6">Pantai Camplong</text>
+                    </g>
+                    <g class="map-pin" data-pin="mandangin" transform="translate(268, 226)">
+                        <circle class="pin-outer" r="8"/><circle class="pin-inner" r="3.5"/>
+                        <text x="14" y="4">Pulau Mandangin</text>
+                    </g>
+                </svg>
+
+                <div class="madura-map-legend">
+                    <span class="legend-dot"><span class="legend-swatch" style="background:#e5989b;border:1px solid #b91c1c;"></span> Wilayah Kabupaten Sampang</span>
+                    <span class="legend-dot"><span class="legend-swatch" style="background:#f3d6d6;border:1px solid #8a7f78;"></span> Bangkalan</span>
+                    <span class="legend-dot"><span class="legend-swatch" style="background:#e4dff0;border:1px solid #8a7f78;"></span> Pamekasan</span>
+                    <span class="legend-dot"><span class="legend-swatch" style="background:#dcebd2;border:1px solid #8a7f78;"></span> Sumenep</span>
+                </div>
+            </div>
+
+            <div class="map-info-card" id="mapInfoCard">
+                <img src="https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg" alt="Pantai Camplong" class="map-info-img" id="mapInfoImg">
+                <div class="map-info-body">
+                    <span class="map-info-tag" id="mapInfoTag">Pesisir Selatan Sampang</span>
+                    <h3 id="mapInfoTitle">Pantai Camplong</h3>
+                    <p id="mapInfoDesc">Pantai berpasir putih dengan ombak tenang di tepi jalur utama selatan Sampang, sekitar 15 menit dari pusat kota.</p>
+                    <div class="map-info-meta">
+                        <span id="mapInfoDistance"><i class="fas fa-road"></i> ± 10 km dari Kota Sampang</span>
+                        <span id="mapInfoRating"><i class="fas fa-star" style="color:#c8961e;"></i> 4.5</span>
+                    </div>
+                    <a href="wisata/pantaicamplong.html" class="btn" id="mapInfoLink">Buka Halaman Detail <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Agenda & Panduan Perjalanan Sampang -->
+<section id="panduan" class="section-alt">
+    <div class="container">
+        <div class="section-header-editorial">
+            <div>
+                <span class="kicker">Kalender &amp; Tips Lapangan</span>
+                <h2>Agenda Tradisi &amp; Panduan Berkunjung</h2>
+            </div>
+            <p>Informasi tradisi musiman masyarakat Madura serta panduan rute dan etika lokal sebelum berangkat ke Sampang.</p>
+        </div>
+
+        <div class="guide-split">
+            <div class="agenda-list">
+                <article class="agenda-item">
+                    <span class="agenda-time">Agustus – Oktober</span>
+                    <h3>Karapan Sapi Madura</h3>
+                    <p>Perlombaan pacuan sapi tradisional antarkabupaten di Madura yang penuh sorak dan iringan musik Saronen.</p>
+                </article>
+                <article class="agenda-item">
+                    <span class="agenda-time">Musiman Pesisir</span>
+                    <h3>Rokat Tase’ (Petik Laut)</h3>
+                    <p>Tradisi syukuran masyarakat nelayan pesisir Sampang dan Pulau Mandangin atas limpahan hasil laut.</p>
+                </article>
+                <article class="agenda-item">
+                    <span class="agenda-time">Tahunan Budaya</span>
+                    <h3>Kontes Sapi Sonok</h3>
+                    <p>Parade keindahan dan ketangkasan pasangan sapi hias berbusana ukir Madura yang berjalan serempak.</p>
+                </article>
+                <article class="agenda-item">
+                    <span class="agenda-time">Bulan Hijriah</span>
+                    <h3>Ziarah &amp; Haul Leluhur</h3>
+                    <p>Kunjungan ziarah ke Makam Ratu Ibu, Masjid Jami’ Sampang, dan situs tokoh ulama serta bangsawan Madura.</p>
+                </article>
+            </div>
+
+            <div class="guide-panel">
+                <div class="guide-tabs">
+                    <button type="button" class="guide-tab active" data-guide="rute">Rute &amp; Akses</button>
+                    <button type="button" class="guide-tab" data-guide="waktu">Waktu Terbaik</button>
+                    <button type="button" class="guide-tab" data-guide="etika">Etika Lokal</button>
+                </div>
+                <div class="guide-body" id="guideBody">
+                    <h4>Menuju Sampang via Jembatan Suramadu</h4>
+                    <p>Dari Surabaya, perjalanan darat melintasi Jembatan Suramadu ke Kota Sampang memakan waktu sekitar 2 hingga 2,5 jam.</p>
+                    <ul class="guide-points">
+                        <li><i class="fas fa-chevron-right"></i> Jalur utama melewati Bangkalan – Blega – Torjun – Kota Sampang.</li>
+                        <li><i class="fas fa-chevron-right"></i> Untuk pantai utara (Air Terjun Toroan), gunakan jalur Pantura Ketapang–Banyuates.</li>
+                        <li><i class="fas fa-chevron-right"></i> Penyeberangan ke Pulau Mandangin tersedia dari Pelabuhan Tanglok, Sampang.</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- About Section -->
-<section class="about batik-surface" id="tentang">
+<section id="tentang">
     <div class="container">
         <div class="about-content">
             <div class="about-text">
-                <span class="section-kicker"><i class="fas fa-map-marked-alt"></i> Mengenal Kota Garam</span>
-                <h2>Tentang Sampang Madura</h2>
-                <p>Sampang adalah sebuah kabupaten di Pulau Madura, Jawa Timur, yang menyimpan pesona wisata bahari, perbukitan eksotis, kuliner berbumbu rempah kuat, serta situs sejarah peninggalan kerajaan dan ulama besar.</p>
-                <p>Dikenal luas dengan julukan <strong>"Kota Garam"</strong>, Sampang memadukan ketangguhan pelaut pesisir, keramahan warga dalam semangat <em>Settong Dhere</em>, dan warisan seni Suku Madura yang lestari hingga kini.</p>
-                <div class="about-highlights">
-                    <div class="about-chip"><i class="fas fa-water"></i> Pesisir &amp; Pulau Alami</div>
-                    <div class="about-chip"><i class="fas fa-pepper-hot"></i> Kuliner Rempah Otentik</div>
-                    <div class="about-chip"><i class="fas fa-mosque"></i> Jejak Islam &amp; Keraton</div>
-                    <div class="about-chip"><i class="fas fa-heart"></i> Keramahan Suku Madura</div>
-                </div>
-                <a href="#home" class="btn"><i class="fas fa-arrow-up"></i> Kembali ke Atas</a>
+                <span class="kicker">Profil Daerah</span>
+                <h2>Tentang Kabupaten Sampang</h2>
+                <p>Sampang adalah sebuah kabupaten di Pulau Madura, Jawa Timur, yang kaya akan destinasi wisata bahari, kuliner otentik, dan situs bersejarah.</p>
+                <p>Dikenal dengan julukan <strong>"Kota Garam"</strong>, Sampang menawarkan pengalaman perjalanan yang khas: perpaduan pantai eksotis, jejak perjuangan Raden Trunojoyo, serta keramahan masyarakat Suku Madura yang menjunjung tinggi nilai persaudaraan (<em>Settong Dhere</em>).</p>
+                <a href="#home" class="btn">Kembali ke Atas <i class="fas fa-arrow-up"></i></a>
             </div>
             <div class="about-image">
                 <img src="https://www.tempatwisata.pro/users_media/3092/283458761_1079362166329077_8865913284375503508_n.jpg" alt="Pemandangan Sampang">
@@ -677,7 +883,7 @@
         <div class="footer-content">
             <div class="footer-column">
                 <h3>Wisata Sampang</h3>
-                <p>Portal informasi wisata, kuliner otentik, situs bersejarah, dan pesona budaya Suku Madura di Kabupaten Sampang.</p>
+                <p>Portal informasi wisata, kuliner otentik, situs bersejarah, dan budaya Suku Madura di Kabupaten Sampang.</p>
                 <div class="social-links">
                     <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                     <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -686,14 +892,13 @@
                 </div>
             </div>
             <div class="footer-column">
-                <h3>Link Cepat</h3>
+                <h3>Rubrik</h3>
                 <ul>
-                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Beranda</a></li>
-                    <li><a href="#wisata"><i class="fas fa-chevron-right"></i> Destinasi Wisata</a></li>
-                    <li><a href="#kuliner"><i class="fas fa-chevron-right"></i> Kuliner Khas</a></li>
-                    <li><a href="#sejarah"><i class="fas fa-chevron-right"></i> Situs Bersejarah</a></li>
-                    <li><a href="#budaya"><i class="fas fa-chevron-right"></i> Budaya Madura</a></li>
-                    <li><a href="#tentang"><i class="fas fa-chevron-right"></i> Tentang Kami</a></li>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#wisata">Destinasi Wisata</a></li>
+                    <li><a href="#kuliner">Kuliner Khas</a></li>
+                    <li><a href="#sejarah">Situs Bersejarah</a></li>
+                    <li><a href="#budaya">Budaya Madura</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -714,13 +919,7 @@
             </div>
         </div>
         <div class="copyright">
-            <p style="text-align: center; font-size: 14px; color: #f6efe4;">
-                &copy; 2025 <strong>Wisata Sampang</strong> | Dirancang dengan
-                <i class="fas fa-heart" style="color: #dc2626;"></i>
-                oleh <a href="https://mohamadalvinmakmun.github.io/" target="_blank" style="text-decoration: none; font-weight: 600; color: #f3c64f;">
-                    Mohamad Alvin Makmun
-                </a> untuk <strong>Sampang &amp; Madura</strong>
-            </p>
+            <p>&copy; 2025 <strong>Wisata Sampang</strong> | Dirancang dengan <i class="fas fa-heart" style="color: #dc2626;"></i> oleh <a href="https://mohamadalvinmakmun.github.io/" target="_blank" style="text-decoration: none; font-weight: 600; color: #ffffff;">Mohamad Alvin Makmun</a> untuk <strong>Sampang</strong></p>
         </div>
     </div>
 </footer>
