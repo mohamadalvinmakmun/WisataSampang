@@ -1355,6 +1355,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let currentActivePin = 'camplong';
     let currentDictTab = 'umum';
     let currentGuideTab = 'rute';
+    let planView = 'list'; // 'list' | 'itinerary'
 
     function getSavedPlan() {
         try {
@@ -1860,7 +1861,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 : `<i class="far fa-bookmark"></i> <span>${t.detailUI.save}</span>`;
         }
 
-        if (saved.length === 0) {
+        if (planView === 'itinerary' && saved.length > 0) {
+            planDrawerBody.innerHTML = renderItineraryHTML(saved, t);
+        } else if (saved.length === 0) {
             planDrawerBody.innerHTML = `<div class="plan-empty">${t.planEmpty}</div>`;
         } else {
             planDrawerBody.innerHTML = saved.map(item => {
@@ -1887,6 +1890,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             });
         }
+
+        refreshPlannerFromPlan();
     }
 
     function openPlanDrawer() {
@@ -1908,7 +1913,9 @@ document.addEventListener('DOMContentLoaded', function () {
         copyPlanBtn.addEventListener('click', () => {
             const saved = getSavedPlan();
             if (saved.length === 0) return;
-            const summary = saved.map((it, i) => `${i + 1}. ${getLocalizedCardText(it).title} (${it.loc})`).join('\n');
+            const summary = planView === 'itinerary'
+                ? buildItineraryText(saved)
+                : saved.map((it, i) => `${i + 1}. ${getLocalizedCardText(it).title} (${it.loc})`).join('\n');
             if (navigator.clipboard) navigator.clipboard.writeText(summary);
             const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
             copyPlanBtn.innerHTML = `<i class="fas fa-check"></i> <span>${t.detailUI.copied}</span>`;
@@ -1945,7 +1952,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const navLinks = document.querySelectorAll('#nav-menu li a');
         if (!isDetailPage && navLinks.length >= 7) {
-            navLinks.forEach((a, i) => { if (t.nav[i]) a.textContent = t.nav[i]; });
+            const NAV_INDEX = { '#home': 0, '#wisata': 1, '#kuliner': 2, '#sejarah': 3, '#budaya': 4, '#peta': 5, '#tentang': 6 };
+            navLinks.forEach(a => {
+                const k = NAV_INDEX[a.getAttribute('href')];
+                if (k !== undefined && t.nav[k]) a.textContent = t.nav[k];
+            });
         } else if (isDetailPage && navLinks.length >= 5) {
             const detailNavMap = [t.nav[0], t.nav[1], t.nav[2], t.nav[3], t.nav[6]];
             navLinks.forEach((a, i) => { if (detailNavMap[i]) a.textContent = detailNavMap[i]; });
@@ -2194,6 +2205,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         syncPlanUI();
+        applyExtraLanguage();
     }
 
     const langSelectEl = document.getElementById('langSelect');
@@ -2272,6 +2284,894 @@ document.addEventListener('DOMContentLoaded', function () {
             if (lb) lb.classList.remove('open');
         }
     });
+
+    // =====================================================================
+    // 17–23. FITUR TAMBAHAN
+    //   Dark Mode • Progress Bar • Reveal • Statistik Count-up
+    //   Cuaca Live • Kuis Rekomendasi • Kalkulator Biaya • Auto-Itinerary
+    // =====================================================================
+    const THEME_KEY = 'wisatasampang_theme_v1';
+    const BUDGET_KEY = 'wisatasampang_budget_v1';
+    const WEATHER_KEY = 'wisatasampang_weather_v1';
+    const LOCALES = { id: 'id-ID', en: 'en-US', ar: 'ar', zh: 'zh-CN' };
+
+    // ---- Teks antarmuka fitur tambahan (ID / EN / AR / ZH) ----
+    const X = {
+        id: {
+            themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap',
+            navPlanner: 'Perencana',
+            plannerKicker: 'Rencanakan Perjalanan', plannerTitle: 'Perencana Wisata Sampang',
+            plannerSub: 'Cek cuaca terkini, temukan destinasi yang cocok denganmu, dan hitung perkiraan biaya liburan dalam satu tempat.',
+            statsLabel: 'Statistik Wisata Sampang',
+            stats: { wisata: 'Destinasi Wisata', kuliner: 'Kuliner Khas', sejarah: 'Situs Sejarah', bahasa: 'Pilihan Bahasa' },
+            weather: {
+                title: 'Cuaca Sampang', loading: 'Memuat cuaca…', retry: 'Coba lagi',
+                error: 'Cuaca belum bisa dimuat. Periksa koneksi internet lalu coba lagi.',
+                humidity: 'Kelembapan', wind: 'Angin', rain: 'Peluang hujan',
+                today: 'Hari ini', tomorrow: 'Besok', source: 'Sumber data: Open-Meteo',
+                conds: { clear: 'Cerah', partly: 'Cerah berawan', cloudy: 'Berawan', fog: 'Berkabut', drizzle: 'Gerimis', rain: 'Hujan', storm: 'Badai petir' },
+                tipTitle: { good: 'Cuaca mendukung untuk jalan-jalan luar ruang', rainy: 'Berpotensi hujan — pilih tempat yang teduh', mixed: 'Cuaca teduh — enak buat keliling kota' },
+                tipText: {
+                    good: 'Waktu yang pas menikmati pantai dan bentang alam. Coba:',
+                    rainy: 'Siapkan jas hujan, atau pilih tempat berteduh dan kuliner hangat. Coba:',
+                    mixed: 'Langit teduh, cocok untuk santai di pusat kota. Coba:'
+                }
+            },
+            quiz: {
+                title: 'Kuis: Wisata Mana yang Cocok Buatmu?', intro: 'Jawab 3 pertanyaan singkat, dapatkan 3 rekomendasi destinasi.',
+                step: 'Pertanyaan {n} dari {m}',
+                qs: [
+                    { q: 'Suasana apa yang paling kamu cari?', opts: ['Pantai & laut', 'Alam & petualangan', 'Sejarah & budaya', 'Kuliner khas'] },
+                    { q: 'Gaya jalan-jalanmu seperti apa?', opts: ['Santai & menikmati', 'Aktif & penuh aktivitas', 'Belajar hal baru'] },
+                    { q: 'Kamu pergi bersama siapa?', opts: ['Keluarga', 'Teman / pasangan', 'Sendirian'] }
+                ],
+                resultTitle: 'Rekomendasi untukmu', restart: 'Ulangi kuis', add: 'Simpan', added: 'Tersimpan', open: 'Lihat'
+            },
+            budget: {
+                title: 'Kalkulator Biaya Liburan', intro: 'Perkiraan kasar untuk membantu menyusun anggaran. Harga sebenarnya bisa berbeda.',
+                people: 'Jumlah orang', days: 'Lama (hari)', transport: 'Transportasi', lodging: 'Penginapan', food: 'Gaya makan',
+                transportOpts: { motor: 'Sewa motor', mobil: 'Sewa mobil + BBM', sendiri: 'Kendaraan pribadi (BBM)' },
+                lodgingOpts: { none: 'Tanpa menginap', hemat: 'Hemat', standar: 'Standar', nyaman: 'Nyaman' },
+                foodOpts: { hemat: 'Hemat', standar: 'Standar', puas: 'Puas kulineran' },
+                rows: { transport: 'Transportasi', lodging: 'Penginapan', food: 'Makan & minum', tickets: 'Tiket & parkir ({n} destinasi)' },
+                total: 'Total perkiraan', perPerson: 'Per orang',
+                note: 'Asumsi: 1 motor per 2 orang, 1 mobil per 4 orang, 1 kamar per 2 orang. Jumlah destinasi mengikuti daftar Rencana-mu (minimal 2 per hari).',
+                dec: 'Kurangi', inc: 'Tambah'
+            },
+            plan: {
+                itinerary: 'Susun Itinerary', back: 'Kembali ke Daftar', day: 'Hari {n}', title: 'Itinerary Sampang',
+                slots: { morning: 'Pagi', lunch: 'Makan siang', afternoon: 'Sore', dinner: 'Makan malam' },
+                note: 'Disusun otomatis: destinasi berdekatan dikelompokkan dan kuliner ditaruh di jam makan. Silakan sesuaikan.'
+            }
+        },
+        en: {
+            themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
+            navPlanner: 'Planner',
+            plannerKicker: 'Plan Your Trip', plannerTitle: 'Sampang Trip Planner',
+            plannerSub: 'Check the latest weather, find destinations that suit you, and estimate your holiday budget in one place.',
+            statsLabel: 'Sampang tourism statistics',
+            stats: { wisata: 'Destinations', kuliner: 'Local Dishes', sejarah: 'Historic Sites', bahasa: 'Languages' },
+            weather: {
+                title: 'Sampang Weather', loading: 'Loading weather…', retry: 'Try again',
+                error: 'Weather could not be loaded. Check your internet connection and try again.',
+                humidity: 'Humidity', wind: 'Wind', rain: 'Chance of rain',
+                today: 'Today', tomorrow: 'Tomorrow', source: 'Data source: Open-Meteo',
+                conds: { clear: 'Clear', partly: 'Partly cloudy', cloudy: 'Cloudy', fog: 'Foggy', drizzle: 'Drizzle', rain: 'Rain', storm: 'Thunderstorm' },
+                tipTitle: { good: 'Great weather for outdoor sightseeing', rainy: 'Rain likely — pick a sheltered spot', mixed: 'Mild skies — a good day to explore town' },
+                tipText: {
+                    good: 'A perfect time for beaches and scenic landscapes. Try:',
+                    rainy: 'Bring a raincoat, or choose covered places and warm local food. Try:',
+                    mixed: 'Overcast and calm — ideal for a relaxed day in the city centre. Try:'
+                }
+            },
+            quiz: {
+                title: 'Quiz: Which Place Suits You?', intro: 'Answer 3 quick questions and get 3 destination picks.',
+                step: 'Question {n} of {m}',
+                qs: [
+                    { q: 'What kind of atmosphere are you after?', opts: ['Beach & sea', 'Nature & adventure', 'History & culture', 'Local food']},
+                    { q: 'What is your travel style?', opts: ['Relaxed & easygoing', 'Active & action-packed', 'Learning something new'] },
+                    { q: 'Who are you travelling with?', opts: ['Family', 'Friends / partner', 'Solo'] }
+                ],
+                resultTitle: 'Picked for you', restart: 'Retake quiz', add: 'Save', added: 'Saved', open: 'View'
+            },
+            budget: {
+                title: 'Trip Budget Calculator', intro: 'A rough estimate to help you plan. Actual prices may differ.',
+                people: 'Travellers', days: 'Duration (days)', transport: 'Transport', lodging: 'Lodging', food: 'Food style',
+                transportOpts: { motor: 'Rent a motorbike', mobil: 'Rent a car + fuel', sendiri: 'Own vehicle (fuel)' },
+                lodgingOpts: { none: 'No overnight stay', hemat: 'Budget', standar: 'Standard', nyaman: 'Comfort' },
+                foodOpts: { hemat: 'Budget', standar: 'Standard', puas: 'Foodie feast' },
+                rows: { transport: 'Transport', lodging: 'Lodging', food: 'Food & drinks', tickets: 'Tickets & parking ({n} places)' },
+                total: 'Estimated total', perPerson: 'Per person',
+                note: 'Assumes 1 motorbike per 2 people, 1 car per 4 people, 1 room per 2 people. The number of places follows your Plan list (at least 2 per day).',
+                dec: 'Decrease', inc: 'Increase'
+            },
+            plan: {
+                itinerary: 'Build Itinerary', back: 'Back to List', day: 'Day {n}', title: 'Sampang Itinerary',
+                slots: { morning: 'Morning', lunch: 'Lunch', afternoon: 'Afternoon', dinner: 'Dinner' },
+                note: 'Auto-arranged: nearby places are grouped and food stops are placed at mealtimes. Feel free to adjust.'
+            }
+        },
+        ar: {
+            themeToLight: 'التبديل إلى الوضع الفاتح', themeToDark: 'التبديل إلى الوضع الداكن',
+            navPlanner: 'المخطِّط',
+            plannerKicker: 'خطّط لرحلتك', plannerTitle: 'مخطِّط رحلات سامبانغ',
+            plannerSub: 'اطّلع على الطقس الحالي، واكتشف الوجهات المناسبة لك، واحسب التكلفة التقريبية لرحلتك في مكان واحد.',
+            statsLabel: 'إحصائيات السياحة في سامبانغ',
+            stats: { wisata: 'وجهة سياحية', kuliner: 'طبق محلي', sejarah: 'موقع تاريخي', bahasa: 'لغات متاحة' },
+            weather: {
+                title: 'طقس سامبانغ', loading: 'جارٍ تحميل الطقس…', retry: 'إعادة المحاولة',
+                error: 'تعذّر تحميل الطقس. تحقق من الاتصال بالإنترنت وحاول مجددًا.',
+                humidity: 'الرطوبة', wind: 'الرياح', rain: 'احتمال المطر',
+                today: 'اليوم', tomorrow: 'غدًا', source: 'مصدر البيانات: Open-Meteo',
+                conds: { clear: 'صافٍ', partly: 'غائم جزئيًا', cloudy: 'غائم', fog: 'ضبابي', drizzle: 'رذاذ', rain: 'مطر', storm: 'عاصفة رعدية' },
+                tipTitle: { good: 'الطقس مناسب للأنشطة الخارجية', rainy: 'احتمال هطول المطر — اختر مكانًا مسقوفًا', mixed: 'أجواء معتدلة — يوم مناسب لاستكشاف المدينة' },
+                tipText: {
+                    good: 'وقت مثالي للشواطئ والمناظر الطبيعية. جرّب:',
+                    rainy: 'احمل معطفًا واقيًا من المطر أو اختر أماكن مسقوفة وأطباقًا ساخنة. جرّب:',
+                    mixed: 'سماء ملبّدة تناسب التجوّل الهادئ في وسط المدينة. جرّب:'
+                }
+            },
+            quiz: {
+                title: 'اختبار: أي وجهة تناسبك؟', intro: 'أجب عن ٣ أسئلة قصيرة واحصل على ٣ ترشيحات.',
+                step: 'السؤال {n} من {m}',
+                qs: [
+                    { q: 'ما الأجواء التي تبحث عنها؟', opts: ['الشاطئ والبحر', 'الطبيعة والمغامرة', 'التاريخ والثقافة', 'المأكولات المحلية'] },
+                    { q: 'ما أسلوبك في السفر؟', opts: ['هادئ ومريح', 'نشيط ومليء بالأنشطة', 'تعلّم أشياء جديدة'] },
+                    { q: 'مع من تسافر؟', opts: ['العائلة', 'الأصدقاء / الشريك', 'بمفردي'] }
+                ],
+                resultTitle: 'ترشيحاتنا لك', restart: 'أعد الاختبار', add: 'حفظ', added: 'تم الحفظ', open: 'عرض'
+            },
+            budget: {
+                title: 'حاسبة تكلفة الرحلة', intro: 'تقدير تقريبي يساعدك على إعداد الميزانية. الأسعار الفعلية قد تختلف.',
+                people: 'عدد الأشخاص', days: 'المدة (أيام)', transport: 'المواصلات', lodging: 'الإقامة', food: 'نمط الطعام',
+                transportOpts: { motor: 'استئجار دراجة نارية', mobil: 'استئجار سيارة + وقود', sendiri: 'مركبة خاصة (وقود)' },
+                lodgingOpts: { none: 'بدون مبيت', hemat: 'اقتصادي', standar: 'عادي', nyaman: 'مريح' },
+                foodOpts: { hemat: 'اقتصادي', standar: 'عادي', puas: 'تجربة طعام كاملة' },
+                rows: { transport: 'المواصلات', lodging: 'الإقامة', food: 'الطعام والشراب', tickets: 'التذاكر ومواقف السيارات ({n} وجهات)' },
+                total: 'الإجمالي التقريبي', perPerson: 'للشخص الواحد',
+                note: 'الافتراضات: دراجة لكل شخصين، وسيارة لكل ٤ أشخاص، وغرفة لكل شخصين. عدد الوجهات يتبع قائمة خطتك (بحد أدنى وجهتان يوميًا).',
+                dec: 'إنقاص', inc: 'زيادة'
+            },
+            plan: {
+                itinerary: 'ترتيب البرنامج', back: 'العودة إلى القائمة', day: 'اليوم {n}', title: 'برنامج رحلة سامبانغ',
+                slots: { morning: 'صباحًا', lunch: 'الغداء', afternoon: 'بعد الظهر', dinner: 'العشاء' },
+                note: 'تم الترتيب تلقائيًا: تُجمع الوجهات القريبة وتوضع المأكولات في أوقات الوجبات. عدّله كما تشاء.'
+            }
+        },
+        zh: {
+            themeToLight: '切换到浅色模式', themeToDark: '切换到深色模式',
+            navPlanner: '行程规划',
+            plannerKicker: '规划旅程', plannerTitle: '三邦行程规划工具',
+            plannerSub: '一站查看实时天气、发现适合你的景点，并估算旅行预算。',
+            statsLabel: '三邦旅游统计',
+            stats: { wisata: '旅游景点', kuliner: '特色美食', sejarah: '历史遗迹', bahasa: '可选语言' },
+            weather: {
+                title: '三邦天气', loading: '正在加载天气…', retry: '重试',
+                error: '暂时无法加载天气，请检查网络后重试。',
+                humidity: '湿度', wind: '风速', rain: '降雨概率',
+                today: '今天', tomorrow: '明天', source: '数据来源：Open-Meteo',
+                conds: { clear: '晴', partly: '多云间晴', cloudy: '多云', fog: '有雾', drizzle: '毛毛雨', rain: '下雨', storm: '雷暴' },
+                tipTitle: { good: '天气适合户外游玩', rainy: '可能下雨——建议选择可避雨的地方', mixed: '天气阴凉——适合在市区漫步' },
+                tipText: {
+                    good: '正是游览海滩和自然风光的好时机。推荐：',
+                    rainy: '请备好雨具，或选择可避雨的景点和热腾腾的美食。推荐：',
+                    mixed: '天色阴凉，适合在市中心悠闲闲逛。推荐：'
+                }
+            },
+            quiz: {
+                title: '测一测：哪个景点最适合你？', intro: '回答3个小问题，获得3个推荐。',
+                step: '第 {n} 题 / 共 {m} 题',
+                qs: [
+                    { q: '你最想要什么氛围？', opts: ['海滩与大海', '自然与探险', '历史与文化', '特色美食'] },
+                    { q: '你的旅行风格是？', opts: ['悠闲享受', '活跃充实', '学习新知'] },
+                    { q: '和谁一起出发？', opts: ['家人', '朋友 / 伴侣', '独自一人'] }
+                ],
+                resultTitle: '为你推荐', restart: '重新测试', add: '收藏', added: '已收藏', open: '查看'
+            },
+            budget: {
+                title: '旅行预算计算器', intro: '粗略估算，帮助你规划预算，实际价格可能不同。',
+                people: '人数', days: '天数', transport: '交通', lodging: '住宿', food: '餐饮档次',
+                transportOpts: { motor: '租摩托车', mobil: '租车 + 油费', sendiri: '自驾（油费）' },
+                lodgingOpts: { none: '不住宿', hemat: '经济', standar: '标准', nyaman: '舒适' },
+                foodOpts: { hemat: '经济', standar: '标准', puas: '尽情品尝' },
+                rows: { transport: '交通', lodging: '住宿', food: '餐饮', tickets: '门票与停车（{n}个景点）' },
+                total: '预估总计', perPerson: '人均',
+                note: '假设：每2人1辆摩托车，每4人1辆车，每2人1间房。景点数量依据你的行程清单（每天至少2个）。',
+                dec: '减少', inc: '增加'
+            },
+            plan: {
+                itinerary: '生成行程', back: '返回清单', day: '第 {n} 天', title: '三邦行程',
+                slots: { morning: '上午', lunch: '午餐', afternoon: '下午', dinner: '晚餐' },
+                note: '行程为自动生成：相近景点排在一起，美食安排在用餐时间，可自行调整。'
+            }
+        }
+    };
+    const tx = () => X[currentLang] || X.id;
+    const fillTpl = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+    const byPath = (path) => CATALOG.find(i => i.path === path);
+
+    // ---------------------------------------------------------------
+    // 17. Dark Mode
+    // ---------------------------------------------------------------
+    function currentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function paintThemeButton() {
+        const btn = document.getElementById('themeToggleBtn');
+        if (!btn) return;
+        const dark = currentTheme() === 'dark';
+        const label = dark ? tx().themeToLight : tx().themeToDark;
+        btn.innerHTML = `<i class="fas ${dark ? 'fa-sun' : 'fa-moon'}"></i>`;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', String(dark));
+        btn.title = label;
+    }
+
+    function setTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (persist) {
+            try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* abaikan */ }
+        }
+        paintThemeButton();
+    }
+
+    (function initTheme() {
+        const actions = document.querySelector('.header-actions');
+        if (actions && !document.getElementById('themeToggleBtn')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'themeToggleBtn';
+            btn.className = 'header-action-btn theme-toggle';
+            btn.addEventListener('click', () => {
+                const root = document.documentElement;
+                root.classList.add('theme-anim');
+                setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+                setTimeout(() => root.classList.remove('theme-anim'), 400);
+            });
+            actions.appendChild(btn);
+        }
+        paintThemeButton();
+
+        // Ikuti setelan sistem selama pengguna belum memilih manual
+        if (window.matchMedia) {
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            const onChange = (e) => {
+                let stored = null;
+                try { stored = localStorage.getItem(THEME_KEY); } catch (err) { /* abaikan */ }
+                if (!stored) setTheme(e.matches ? 'dark' : 'light', false);
+            };
+            if (mq.addEventListener) mq.addEventListener('change', onChange);
+        }
+    })();
+
+    // ---------------------------------------------------------------
+    // 18. Scroll progress bar
+    // ---------------------------------------------------------------
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progressBar);
+
+    let progressQueued = false;
+    function updateProgress() {
+        progressQueued = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    window.addEventListener('scroll', () => {
+        if (!progressQueued) { progressQueued = true; requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    // ---------------------------------------------------------------
+    // 19. Reveal saat scroll (kartu muncul halus)
+    // ---------------------------------------------------------------
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDetailPage && 'IntersectionObserver' in window && !reduceMotion) {
+        const revealTargets = document.querySelectorAll('.grid-item, .agenda-item, .culture-card, .planner-card, .sidebar-item');
+        if (revealTargets.length) {
+            document.documentElement.classList.add('js-reveal');
+            const revealIO = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    el.classList.add('is-visible');
+                    revealIO.unobserve(el);
+                    // Lepas kelas setelah animasi selesai agar efek hover bawaan kartu tidak terganggu
+                    setTimeout(() => {
+                        el.classList.remove('reveal', 'is-visible');
+                        el.style.removeProperty('--reveal-delay');
+                    }, 1000);
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+            revealTargets.forEach((el, i) => {
+                el.classList.add('reveal');
+                el.style.setProperty('--reveal-delay', `${(i % 4) * 70}ms`);
+                revealIO.observe(el);
+            });
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // 20. Statistik (hitung otomatis dari katalog + animasi count-up)
+    // ---------------------------------------------------------------
+    const statsEl = document.getElementById('statsStrip');
+    let statsAnimated = !('IntersectionObserver' in window) || reduceMotion;
+
+    function renderStats() {
+        if (!statsEl) return;
+        const labels = tx().stats;
+        const counts = {
+            wisata: CATALOG.filter(i => i.group === 'Wisata').length,
+            kuliner: CATALOG.filter(i => i.group === 'Kuliner').length,
+            sejarah: CATALOG.filter(i => i.group === 'Sejarah').length,
+            bahasa: Object.keys(TRANSLATIONS).length
+        };
+        statsEl.setAttribute('aria-label', tx().statsLabel);
+        statsEl.innerHTML = Object.keys(counts).map(key => `
+            <div class="stat-item">
+                <span class="stat-num" data-count="${counts[key]}">${statsAnimated ? counts[key] : 0}</span>
+                <span class="stat-label">${labels[key]}</span>
+            </div>
+        `).join('');
+    }
+
+    function animateStats() {
+        statsAnimated = true;
+        statsEl.querySelectorAll('.stat-num').forEach(el => {
+            const target = Number(el.getAttribute('data-count')) || 0;
+            const start = performance.now();
+            const duration = 1100;
+            const step = (now) => {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = String(Math.round(target * eased));
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    }
+
+    if (statsEl && !statsAnimated) {
+        const statsIO = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+                statsIO.disconnect();
+                animateStats();
+            }
+        }, { threshold: 0.4 });
+        statsIO.observe(statsEl);
+    }
+
+    // ---------------------------------------------------------------
+    // 21. Cuaca Live Sampang (Open-Meteo, tanpa API key)
+    // ---------------------------------------------------------------
+    const weatherCard = document.getElementById('weatherCard');
+    const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-7.19&longitude=113.25'
+        + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+        + '&timezone=Asia%2FJakarta&forecast_days=4';
+    const WEATHER_ICONS = { clear: 'fa-sun', partly: 'fa-cloud-sun', cloudy: 'fa-cloud', fog: 'fa-smog', drizzle: 'fa-cloud-rain', rain: 'fa-cloud-showers-heavy', storm: 'fa-bolt' };
+    const WEATHER_TIPS = {
+        good: ['wisata/pantaicamplong.html', 'wisata/airterjuntoroan.html', 'wisata/bukitjaddih.html'],
+        rainy: ['sejarah/wamassampang.html', 'sejarah/masjidjamisampang.html', 'kuliner/sotomadura.html'],
+        mixed: ['wisata/aluntrunjoyo.html', 'sejarah/monumenperjuangan.html', 'kuliner/lontongcampur.html']
+    };
+    let weatherState = { status: 'idle', data: null };
+    let weatherRequested = false;
+
+    function weatherCategory(code) {
+        if (code === 0) return 'clear';
+        if (code === 1 || code === 2) return 'partly';
+        if (code === 3) return 'cloudy';
+        if (code === 45 || code === 48) return 'fog';
+        if (code >= 51 && code <= 57) return 'drizzle';
+        if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+        if (code >= 95) return 'storm';
+        return 'cloudy';
+    }
+
+    function weatherMood(cat, rainProb) {
+        if (['rain', 'drizzle', 'storm'].includes(cat) || rainProb >= 60) return 'rainy';
+        if (['clear', 'partly'].includes(cat) && rainProb < 40) return 'good';
+        return 'mixed';
+    }
+
+    function renderWeather() {
+        if (!weatherCard) return;
+        const w = tx().weather;
+        const head = `
+            <div class="weather-head">
+                <h3><i class="fas fa-cloud-sun"></i> ${w.title}</h3>
+                <span class="weather-source">${w.source}</span>
+            </div>`;
+
+        if (weatherState.status === 'idle' || weatherState.status === 'loading') {
+            weatherCard.innerHTML = `${head}
+                <div class="weather-state" role="status">${w.loading}</div>
+                <div class="skeleton-line" aria-hidden="true"></div>`;
+            return;
+        }
+        if (weatherState.status === 'error') {
+            weatherCard.innerHTML = `${head}
+                <div class="weather-state">
+                    <span><i class="fas fa-triangle-exclamation"></i> ${w.error}</span>
+                    <button type="button" class="mini-btn primary" id="weatherRetryBtn"><i class="fas fa-rotate-right"></i> ${w.retry}</button>
+                </div>`;
+            const retry = document.getElementById('weatherRetryBtn');
+            if (retry) retry.addEventListener('click', () => loadWeather(true));
+            return;
+        }
+
+        const d = weatherState.data;
+        const cat = weatherCategory(d.current.weather_code);
+        const rainToday = (d.daily.precipitation_probability_max && d.daily.precipitation_probability_max[0]) || 0;
+        const mood = weatherMood(cat, rainToday);
+        const dayFmt = new Intl.DateTimeFormat(LOCALES[currentLang] || 'id-ID', { weekday: 'short', timeZone: 'Asia/Jakarta' });
+
+        const days = d.daily.time.map((iso, i) => {
+            const dc = weatherCategory(d.daily.weather_code[i]);
+            const name = i === 0 ? w.today : (i === 1 ? w.tomorrow : dayFmt.format(new Date(`${iso}T12:00:00+07:00`)));
+            return `
+                <div class="weather-day">
+                    <span class="wd-name">${name}</span>
+                    <i class="fas ${WEATHER_ICONS[dc]}" title="${w.conds[dc]}"></i>
+                    <span class="wd-temp">${Math.round(d.daily.temperature_2m_max[i])}° / ${Math.round(d.daily.temperature_2m_min[i])}°</span>
+                    <span class="wd-rain"><i class="fas fa-droplet"></i> ${d.daily.precipitation_probability_max[i] ?? 0}%</span>
+                </div>`;
+        }).join('');
+
+        const tipLinks = WEATHER_TIPS[mood].map(byPath).filter(Boolean).map(item =>
+            `<a class="mini-btn" href="${pathPrefix}${item.path}">${getLocalizedCardText(item).title}</a>`
+        ).join('');
+
+        weatherCard.innerHTML = `${head}
+            <div class="weather-now">
+                <i class="fas ${WEATHER_ICONS[cat]} weather-icon-big" aria-hidden="true"></i>
+                <div>
+                    <span class="weather-temp">${Math.round(d.current.temperature_2m)}°C</span>
+                    <span class="weather-cond">${w.conds[cat]}</span>
+                </div>
+                <div class="weather-chips">
+                    <span class="weather-chip"><i class="fas fa-droplet"></i> ${w.humidity} ${Math.round(d.current.relative_humidity_2m)}%</span>
+                    <span class="weather-chip"><i class="fas fa-wind"></i> ${w.wind} ${Math.round(d.current.wind_speed_10m)} km/h</span>
+                    <span class="weather-chip"><i class="fas fa-umbrella"></i> ${w.rain} ${rainToday}%</span>
+                </div>
+            </div>
+            <div class="weather-days">${days}</div>
+            <div class="weather-tip">
+                <strong>${w.tipTitle[mood]}</strong>
+                <p>${w.tipText[mood]}</p>
+                <div class="tip-links">${tipLinks}</div>
+            </div>`;
+    }
+
+    async function loadWeather(force) {
+        weatherRequested = true;
+        if (!force) {
+            try {
+                const cached = JSON.parse(sessionStorage.getItem(WEATHER_KEY) || 'null');
+                if (cached && cached.data && Date.now() - cached.ts < 30 * 60 * 1000) {
+                    weatherState = { status: 'ok', data: cached.data };
+                    renderWeather();
+                    return;
+                }
+            } catch (e) { /* abaikan cache rusak */ }
+        }
+        weatherState = { status: 'loading', data: null };
+        renderWeather();
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 10000);
+            const res = await fetch(WEATHER_URL, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data.current || !data.daily || !data.daily.time) throw new Error('Format data tidak dikenali');
+            try { sessionStorage.setItem(WEATHER_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) { /* abaikan */ }
+            weatherState = { status: 'ok', data };
+        } catch (err) {
+            weatherState = { status: 'error', data: null };
+        }
+        renderWeather();
+    }
+
+    // Muat cuaca hanya ketika pengunjung mendekati bagian Perencana (hemat kuota)
+    if (weatherCard) {
+        if ('IntersectionObserver' in window) {
+            const weatherIO = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                    weatherIO.disconnect();
+                    loadWeather(false);
+                }
+            }, { rootMargin: '400px 0px' });
+            weatherIO.observe(weatherCard);
+        } else {
+            loadWeather(false);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // 22. Kuis Rekomendasi Destinasi
+    // ---------------------------------------------------------------
+    const quizCard = document.getElementById('quizCard');
+    // Pilihan tiap pertanyaan dipetakan ke "tag" karakter tempat
+    const QUIZ_TAGS = [
+        ['pantai', 'alam', 'sejarah', 'kuliner'],
+        ['santai', 'aktif', 'edukatif'],
+        ['keluarga', 'foto', 'tenang']
+    ];
+    const QUIZ_WEIGHTS = [3, 2, 1];
+    const QUIZ_ICONS = [
+        ['fa-umbrella-beach', 'fa-mountain-sun', 'fa-landmark', 'fa-utensils'],
+        ['fa-couch', 'fa-person-hiking', 'fa-book-open'],
+        ['fa-people-roof', 'fa-camera', 'fa-user']
+    ];
+    const PLACE_TAGS = {
+        'wisata/pantaicamplong.html': ['pantai', 'santai', 'keluarga', 'foto'],
+        'wisata/airterjuntoroan.html': ['alam', 'aktif', 'foto'],
+        'wisata/pulaumandangin.html': ['pantai', 'aktif', 'foto'],
+        'wisata/bukitjaddih.html': ['alam', 'aktif', 'foto'],
+        'wisata/goalebar.html': ['alam', 'aktif', 'edukatif'],
+        'wisata/baharigiliketapang.html': ['pantai', 'santai', 'foto', 'tenang'],
+        'wisata/aluntrunjoyo.html': ['santai', 'keluarga'],
+        'wisata/sampangwaterpark.html': ['aktif', 'keluarga'],
+        'kuliner/satemadura.html': ['kuliner', 'santai', 'keluarga'],
+        'kuliner/bebeksinjay.html': ['kuliner', 'santai', 'keluarga'],
+        'kuliner/nasikobel.html': ['kuliner', 'edukatif'],
+        'kuliner/lenolen.html': ['kuliner', 'santai'],
+        'kuliner/nasiserpang.html': ['kuliner', 'tenang'],
+        'kuliner/sotomadura.html': ['kuliner', 'santai', 'keluarga'],
+        'kuliner/lontongcampur.html': ['kuliner', 'santai', 'tenang'],
+        'kuliner/kueladrang.html': ['kuliner', 'edukatif', 'keluarga'],
+        'sejarah/masjidjamisampang.html': ['sejarah', 'tenang', 'edukatif'],
+        'sejarah/astatinggi.html': ['sejarah', 'edukatif', 'tenang'],
+        'sejarah/wamassampang.html': ['sejarah', 'edukatif', 'keluarga'],
+        'sejarah/makamratuibu.html': ['sejarah', 'tenang'],
+        'sejarah/makampangerantjakraningrat.html': ['sejarah', 'tenang', 'edukatif'],
+        'sejarah/situsbabarantrunojoyo.html': ['sejarah', 'edukatif', 'aktif'],
+        'sejarah/rumahadatmadura.html': ['sejarah', 'edukatif', 'foto'],
+        'sejarah/monumenperjuangan.html': ['sejarah', 'foto', 'keluarga']
+    };
+    let quizState = { step: 0, answers: [] };
+
+    function quizPicks() {
+        const chosen = quizState.answers.map((a, qi) => QUIZ_TAGS[qi][a]);
+        return CATALOG
+            .map((item, idx) => {
+                const tags = PLACE_TAGS[item.path] || [];
+                const score = chosen.reduce((sum, tag, qi) => sum + (tags.includes(tag) ? QUIZ_WEIGHTS[qi] : 0), 0);
+                return { item, score, idx };
+            })
+            .sort((a, b) => b.score - a.score || a.idx - b.idx)
+            .slice(0, 3)
+            .map(x => x.item);
+    }
+
+    function renderQuiz() {
+        if (!quizCard) return;
+        const q = tx().quiz;
+        const total = q.qs.length;
+
+        if (quizState.step < total) {
+            const cur = q.qs[quizState.step];
+            const pct = Math.round((quizState.step / total) * 100);
+            quizCard.innerHTML = `
+                <h3><i class="fas fa-compass"></i> ${q.title}</h3>
+                <p class="planner-intro">${q.intro}</p>
+                <div class="quiz-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
+                <span class="quiz-step">${fillTpl(q.step, { n: quizState.step + 1, m: total })}</span>
+                <p class="quiz-q">${cur.q}</p>
+                <div class="quiz-opts">
+                    ${cur.opts.map((label, i) => `
+                        <button type="button" class="quiz-opt" data-opt="${i}">
+                            <i class="fas ${QUIZ_ICONS[quizState.step][i]}"></i> <span>${label}</span>
+                        </button>`).join('')}
+                </div>`;
+            quizCard.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    quizState.answers[quizState.step] = Number(btn.getAttribute('data-opt'));
+                    quizState.step += 1;
+                    renderQuiz();
+                });
+            });
+            return;
+        }
+
+        const picks = quizPicks();
+        quizCard.innerHTML = `
+            <h3><i class="fas fa-award"></i> ${q.resultTitle}</h3>
+            <div class="quiz-progress" aria-hidden="true"><span style="width:100%"></span></div>
+            ${picks.map((item, i) => {
+                const loc = getLocalizedCardText(item);
+                const saved = isSaved(item.path);
+                return `
+                    <div class="quiz-result-item">
+                        <span class="quiz-result-rank">${i + 1}</span>
+                        <img src="${item.img}" alt="${loc.title}" loading="lazy" referrerpolicy="no-referrer">
+                        <div class="quiz-result-body">
+                            <span>${loc.cat}</span>
+                            <h4>${loc.title}</h4>
+                            <div class="quiz-result-actions">
+                                <a class="mini-btn" href="${pathPrefix}${item.path}"><i class="fas fa-arrow-right"></i> ${q.open}</a>
+                                <button type="button" class="mini-btn quiz-save-btn ${saved ? 'saved' : ''}" data-path="${item.path}">
+                                    <i class="${saved ? 'fas' : 'far'} fa-bookmark"></i> ${saved ? q.added : q.add}
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('')}
+            <div class="quiz-footer">
+                <button type="button" class="mini-btn" id="quizRestartBtn"><i class="fas fa-rotate-left"></i> ${q.restart}</button>
+            </div>`;
+        quizCard.querySelectorAll('.quiz-save-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = byPath(btn.getAttribute('data-path'));
+                if (item) togglePlanItem(item); // syncPlanUI -> refreshPlannerFromPlan akan menggambar ulang tombol
+            });
+        });
+        const restart = document.getElementById('quizRestartBtn');
+        if (restart) restart.addEventListener('click', () => { quizState = { step: 0, answers: [] }; renderQuiz(); });
+    }
+
+    // ---------------------------------------------------------------
+    // 23. Kalkulator Biaya Liburan
+    // ---------------------------------------------------------------
+    const budgetCard = document.getElementById('budgetCard');
+    // Tarif perkiraan (Rupiah) — ubah angka di sini bila ingin menyesuaikan
+    const BUDGET_RATES = {
+        motor: 90000,    // sewa motor per unit per hari
+        mobil: 550000,   // sewa mobil + BBM per unit per hari
+        sendiri: 150000, // BBM kendaraan pribadi per unit per hari
+        room: { none: 0, hemat: 200000, standar: 350000, nyaman: 600000 }, // per kamar per malam
+        food: { hemat: 50000, standar: 90000, puas: 150000 },              // per orang per hari
+        ticket: 10000    // rata-rata tiket + parkir per orang per destinasi
+    };
+
+    function loadBudgetState() {
+        const state = { people: 2, days: 2, transport: 'motor', lodging: 'hemat', food: 'standar' };
+        try {
+            const raw = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null');
+            if (raw && typeof raw === 'object') {
+                if (Number.isFinite(raw.people)) state.people = Math.min(30, Math.max(1, Math.round(raw.people)));
+                if (Number.isFinite(raw.days)) state.days = Math.min(14, Math.max(1, Math.round(raw.days)));
+                if (['motor', 'mobil', 'sendiri'].includes(raw.transport)) state.transport = raw.transport;
+                if (['none', 'hemat', 'standar', 'nyaman'].includes(raw.lodging)) state.lodging = raw.lodging;
+                if (['hemat', 'standar', 'puas'].includes(raw.food)) state.food = raw.food;
+            }
+        } catch (e) { /* pakai bawaan */ }
+        return state;
+    }
+    let budgetState = loadBudgetState();
+
+    function calcBudget(s) {
+        const vehicles = Math.ceil(s.people / (s.transport === 'motor' ? 2 : 4));
+        const transport = vehicles * BUDGET_RATES[s.transport] * s.days;
+        const rooms = Math.ceil(s.people / 2);
+        const nights = Math.max(s.days - 1, 0);
+        const lodging = rooms * BUDGET_RATES.room[s.lodging] * nights;
+        const food = s.people * s.days * BUDGET_RATES.food[s.food];
+        const planPlaces = getSavedPlan().filter(i => i.group !== 'Kuliner').length;
+        const destinations = Math.max(planPlaces, s.days * 2);
+        const tickets = s.people * destinations * BUDGET_RATES.ticket;
+        const total = transport + lodging + food + tickets;
+        return { transport, lodging, food, tickets, destinations, total, perPerson: Math.round(total / s.people) };
+    }
+
+    function formatRupiah(n) {
+        try {
+            return new Intl.NumberFormat(LOCALES[currentLang] || 'id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+        } catch (e) {
+            return `Rp ${Math.round(n).toLocaleString('id-ID')}`;
+        }
+    }
+
+    function updateBudgetResult() {
+        const box = document.getElementById('budgetResult');
+        if (!box) return;
+        const b = tx().budget;
+        const r = calcBudget(budgetState);
+        box.innerHTML = `
+            <div class="budget-row"><span>${b.rows.transport}</span><strong>${formatRupiah(r.transport)}</strong></div>
+            <div class="budget-row"><span>${b.rows.lodging}</span><strong>${formatRupiah(r.lodging)}</strong></div>
+            <div class="budget-row"><span>${b.rows.food}</span><strong>${formatRupiah(r.food)}</strong></div>
+            <div class="budget-row"><span>${fillTpl(b.rows.tickets, { n: r.destinations })}</span><strong>${formatRupiah(r.tickets)}</strong></div>
+            <div class="budget-total">
+                <span class="bt-label">${b.total}</span>
+                <span class="bt-value">${formatRupiah(r.total)}</span>
+                <span class="bt-per">${b.perPerson}: ${formatRupiah(r.perPerson)}</span>
+            </div>
+            <p class="budget-note">${b.note}</p>`;
+    }
+
+    function saveBudgetState() {
+        try { localStorage.setItem(BUDGET_KEY, JSON.stringify(budgetState)); } catch (e) { /* abaikan */ }
+    }
+
+    function renderBudget() {
+        if (!budgetCard) return;
+        const b = tx().budget;
+        const opts = (map, current) => Object.keys(map).map(k => `<option value="${k}" ${k === current ? 'selected' : ''}>${map[k]}</option>`).join('');
+        const stepper = (id, label, min, max, val) => `
+            <div class="field">
+                <label for="${id}">${label}</label>
+                <div class="stepper">
+                    <button type="button" data-step="${id}" data-delta="-1" aria-label="${b.dec}: ${label}">−</button>
+                    <input type="number" id="${id}" min="${min}" max="${max}" inputmode="numeric" value="${val}">
+                    <button type="button" data-step="${id}" data-delta="1" aria-label="${b.inc}: ${label}">+</button>
+                </div>
+            </div>`;
+
+        budgetCard.innerHTML = `
+            <h3><i class="fas fa-calculator"></i> ${b.title}</h3>
+            <p class="planner-intro">${b.intro}</p>
+            <div class="budget-form">
+                ${stepper('budgetPeople', b.people, 1, 30, budgetState.people)}
+                ${stepper('budgetDays', b.days, 1, 14, budgetState.days)}
+                <div class="field full">
+                    <label for="budgetTransport">${b.transport}</label>
+                    <select id="budgetTransport">${opts(b.transportOpts, budgetState.transport)}</select>
+                </div>
+                <div class="field">
+                    <label for="budgetLodging">${b.lodging}</label>
+                    <select id="budgetLodging">${opts(b.lodgingOpts, budgetState.lodging)}</select>
+                </div>
+                <div class="field">
+                    <label for="budgetFood">${b.food}</label>
+                    <select id="budgetFood">${opts(b.foodOpts, budgetState.food)}</select>
+                </div>
+            </div>
+            <div class="budget-result" id="budgetResult" aria-live="polite"></div>`;
+
+        const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? Math.round(v) : lo));
+        const bind = (id, key, lo, hi) => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', () => {
+                const v = parseInt(el.value, 10);
+                if (Number.isFinite(v)) { budgetState[key] = clamp(v, lo, hi); saveBudgetState(); updateBudgetResult(); }
+            });
+            el.addEventListener('change', () => { el.value = budgetState[key]; });
+        };
+        bind('budgetPeople', 'people', 1, 30);
+        bind('budgetDays', 'days', 1, 14);
+
+        budgetCard.querySelectorAll('.stepper button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-step');
+                const key = id === 'budgetPeople' ? 'people' : 'days';
+                const [lo, hi] = key === 'people' ? [1, 30] : [1, 14];
+                budgetState[key] = clamp(budgetState[key] + Number(btn.getAttribute('data-delta')), lo, hi);
+                document.getElementById(id).value = budgetState[key];
+                saveBudgetState();
+                updateBudgetResult();
+            });
+        });
+        [['budgetTransport', 'transport'], ['budgetLodging', 'lodging'], ['budgetFood', 'food']].forEach(([id, key]) => {
+            document.getElementById(id).addEventListener('change', (e) => {
+                budgetState[key] = e.target.value;
+                saveBudgetState();
+                updateBudgetResult();
+            });
+        });
+        updateBudgetResult();
+    }
+
+    // ---------------------------------------------------------------
+    // 24. Auto-Itinerary di drawer Rencana
+    // ---------------------------------------------------------------
+    // Hanya dipakai untuk mengurutkan agar lokasi yang berdekatan berurutan (tidak ditampilkan ke pengunjung)
+    const PLACE_ZONE = {
+        'wisata/pantaicamplong.html': 1, 'wisata/pulaumandangin.html': 1,
+        'wisata/bukitjaddih.html': 2,
+        'wisata/airterjuntoroan.html': 3, 'wisata/baharigiliketapang.html': 3
+    };
+    const SLOT_ORDER = ['morning', 'lunch', 'afternoon', 'dinner'];
+
+    function buildItinerary(saved) {
+        const places = saved.filter(i => i.group !== 'Kuliner')
+            .map((item, idx) => ({ item, idx, zone: PLACE_ZONE[item.path] || 0 }))
+            .sort((a, b) => a.zone - b.zone || a.idx - b.idx)
+            .map(x => x.item);
+        const foods = saved.filter(i => i.group === 'Kuliner');
+        const dayCount = Math.max(1, Math.ceil((places.length || foods.length) / 2));
+        const days = Array.from({ length: dayCount }, () => ({ slots: [] }));
+
+        const perDay = Math.ceil(places.length / dayCount) || 0;
+        places.forEach((item, i) => {
+            const d = Math.min(dayCount - 1, Math.floor(i / perDay));
+            const used = days[d].slots.filter(s => s.slot === 'morning' || s.slot === 'afternoon').length;
+            days[d].slots.push({ slot: used === 0 ? 'morning' : 'afternoon', item });
+        });
+        foods.forEach((item, i) => {
+            const d = i % dayCount;
+            const usedFood = days[d].slots.filter(s => s.slot === 'lunch' || s.slot === 'dinner').length;
+            days[d].slots.push({ slot: usedFood === 0 ? 'lunch' : 'dinner', item });
+        });
+        days.forEach(day => day.slots.sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)));
+        return days.filter(day => day.slots.length > 0);
+    }
+
+    function renderItineraryHTML(saved, t) {
+        const p = tx().plan;
+        const days = buildItinerary(saved);
+        return `
+            <p class="itin-note">${p.note}</p>
+            ${days.map((day, i) => `
+                <div class="itin-day">
+                    <h4>${fillTpl(p.day, { n: i + 1 })}</h4>
+                    ${day.slots.map(s => {
+                        const loc = getLocalizedCardText(s.item);
+                        return `
+                            <div class="itin-slot">
+                                <span class="itin-time">${p.slots[s.slot]}</span>
+                                <div><a href="${pathPrefix}${s.item.path}">${loc.title}</a><small>${s.item.loc}</small></div>
+                            </div>`;
+                    }).join('')}
+                </div>`).join('')}`;
+    }
+
+    function buildItineraryText(saved) {
+        const p = tx().plan;
+        const lines = [p.title, ''];
+        buildItinerary(saved).forEach((day, i) => {
+            lines.push(fillTpl(p.day, { n: i + 1 }));
+            day.slots.forEach(s => lines.push(`  • ${p.slots[s.slot]}: ${getLocalizedCardText(s.item).title} (${s.item.loc})`));
+            lines.push('');
+        });
+        return lines.join('\n').trim();
+    }
+
+    const itineraryBtn = document.createElement('button');
+    itineraryBtn.type = 'button';
+    itineraryBtn.className = 'btn btn-itinerary';
+    itineraryBtn.id = 'itineraryBtn';
+    (function mountItineraryBtn() {
+        const footer = planDrawer.querySelector('.plan-drawer-footer');
+        if (footer) footer.insertBefore(itineraryBtn, footer.firstChild);
+    })();
+    itineraryBtn.addEventListener('click', () => {
+        planView = planView === 'itinerary' ? 'list' : 'itinerary';
+        syncPlanUI();
+    });
+
+    function paintItineraryBtn() {
+        const p = tx().plan;
+        const hasItems = getSavedPlan().length > 0;
+        if (!hasItems) planView = 'list';
+        itineraryBtn.style.display = hasItems ? '' : 'none';
+        itineraryBtn.innerHTML = planView === 'itinerary'
+            ? `<i class="fas fa-list-ul"></i> <span>${p.back}</span>`
+            : `<i class="fas fa-route"></i> <span>${p.itinerary}</span>`;
+    }
+
+    // Dipanggil setiap kali daftar Rencana berubah (dari syncPlanUI)
+    function refreshPlannerFromPlan() {
+        paintItineraryBtn();
+        if (budgetCard && document.getElementById('budgetResult')) updateBudgetResult();
+        if (quizCard && quizState.step >= QUIZ_TAGS.length) renderQuiz();
+    }
+
+    // Dipanggil setiap kali bahasa berganti (dari applyLanguage)
+    function applyExtraLanguage() {
+        const t = tx();
+        paintThemeButton();
+        paintItineraryBtn();
+
+        const navPlanner = document.querySelector('#nav-menu a[href="#perencana"]');
+        if (navPlanner) navPlanner.textContent = t.navPlanner;
+        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        setText('plannerKicker', t.plannerKicker);
+        setText('plannerTitle', t.plannerTitle);
+        setText('plannerSubtitle', t.plannerSub);
+
+        renderStats();
+        if (statsEl && statsAnimated) statsEl.querySelectorAll('.stat-num').forEach(el => { el.textContent = el.getAttribute('data-count'); });
+        renderWeather();
+        renderQuiz();
+        renderBudget();
+    }
 
     applyLanguage(currentLang);
     toggleBackToTopButton();
