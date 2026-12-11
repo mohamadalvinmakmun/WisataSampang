@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sedang Offline — Wisata Sampang</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b91c1c">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#ffffff;--ink:#1a1716;--muted:#68605c;--red:#b91c1c;--border:#e6e2da;--card:#f9f7f2}
+@media (prefers-color-scheme:dark){:root{--bg:#141111;--ink:#f4efea;--muted:#a69d97;--red:#d63a3a;--border:#3b3431;--card:#201b1a}}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:24px;line-height:1.6}
+main{max-width:520px;width:100%;text-align:center;border:1px solid var(--border);border-top:5px solid var(--red);background:var(--card);padding:36px 28px;border-radius:6px}
+img{width:84px;height:84px;border-radius:18px;margin-bottom:18px}
+h1{font-family:Georgia,serif;font-size:1.6rem;margin-bottom:8px}
+p{color:var(--muted);margin-bottom:20px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a,button{font:inherit;font-weight:700;font-size:.9rem;padding:11px 20px;border-radius:4px;border:1px solid var(--red);cursor:pointer;text-decoration:none}
+button{background:var(--red);color:#fff}
+a{background:transparent;color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+  <img src="assets/icons/icon-192.png" alt="Wisata Sampang">
+  <h1>Kamu sedang offline</h1>
+  <p>Koneksi internet tidak tersedia. Halaman yang pernah kamu buka tetap bisa diakses, dan daftar Rencana Kunjunganmu tersimpan di perangkat ini.</p>
+  <div class="row">
+    <button type="button" onclick="location.reload()">Coba Lagi</button>
+    <a href="index.html">Ke Beranda</a>
+  </div>
+</main>
+</body>
+</html>

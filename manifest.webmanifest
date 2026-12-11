@@ -1,0 +1,25 @@
+{
+  "name": "Wisata Sampang — Jelajah Alam, Kuliner & Budaya Madura",
+  "short_name": "Wisata Sampang",
+  "description": "Portal wisata Kabupaten Sampang, Madura: destinasi, kuliner khas, situs sejarah, dan perencana perjalanan.",
+  "lang": "id",
+  "dir": "auto",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#b91c1c",
+  "categories": ["travel", "lifestyle", "navigation"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Destinasi Wisata", "url": "./index.html#wisata", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kuliner Khas", "url": "./index.html#kuliner", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Perencana Trip", "url": "./index.html#perencana", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
