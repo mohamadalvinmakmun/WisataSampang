@@ -6,7 +6,7 @@
    - Gambar luar   : hanya disimpan bila respons "ok" (CORS); gambar opaque TIDAK disimpan
                      (menghindari pembengkakan kuota penyimpanan)
    Naikkan VERSION setiap kali ada perubahan besar agar cache lama dibersihkan. */
-const VERSION = 'v3.2.0';
+const VERSION = 'v3.3.0';
 const CORE = `ws-core-${VERSION}`;
 const PAGES = `ws-pages-${VERSION}`;
 const ASSETS = `ws-assets-${VERSION}`;

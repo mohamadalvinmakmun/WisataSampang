@@ -45,6 +45,18 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
 
     const MAP_PINS = {
+        suramadu: {
+            img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2IjjTml_ZoWKzXZ3fz09dGkM1MUKn0QmDYz0_as1478cvph4hSRjlD34&s=10',
+            href: '#suramadu',
+            rating: '4.8',
+            i18n: {
+                id: { tag: 'Penghubung Jawa – Madura', title: 'Jembatan Suramadu', desc: 'Jembatan sepanjang 5.438 meter yang menghubungkan Surabaya dan Pulau Madura sejak 2009, menggantikan antrean feri Ujung–Kamal.', dist: 'Gerbang Utama Pulau Madura' },
+                en: { tag: 'Java – Madura Link', title: 'Suramadu Bridge', desc: 'A 5,438-meter bridge connecting Surabaya and Madura Island since 2009, replacing the Ujung–Kamal ferry queues.', dist: 'Main Gateway to Madura' },
+                ar: { tag: 'جسر جاوة – مادورا', title: 'جسر سورامادو', desc: 'جسر بطول 5,438 مترًا يربط سورابايا بجزيرة مادورا منذ عام 2009.', dist: 'البوابة الرئيسية لمادورا' },
+                zh: { tag: '爪哇—马都拉跨海大桥', title: '马都拉跨海大桥', desc: '全长5,438米，自2009年起连接泗水与马都拉岛。', dist: '马都拉岛主门户' },
+                mad: { tag: 'Panyambhung Jhâbâ – Madhurâ', title: 'Jembatan Suramadu', desc: 'Jembatan lanjhângnga 5.438 mèter sè nyambhung Sorbhâjâ bân Polo Madhurâ molaè 2009.', dist: 'Labâng Otama Polo Madhurâ' }
+            }
+        },
         camplong: {
             img: 'https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg',
             href: 'wisata/pantaicamplong.html',
@@ -53,7 +65,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 id: { tag: 'Pesisir Selatan Sampang', title: 'Pantai Camplong', desc: 'Pantai berpasir putih dengan ombak tenang di tepi jalur utama selatan Sampang, sekitar 15 menit dari pusat kota.', dist: '± 10 km dari Kota Sampang' },
                 en: { tag: 'South Coast of Sampang', title: 'Camplong Beach', desc: 'White sandy beach with calm waves along Sampang’s southern coastal road, about 15 minutes from downtown.', dist: '± 10 km from Sampang City' },
                 ar: { tag: 'الساحل الجنوبي لسامبانغ', title: 'شاطئ كامبلونغ', desc: 'شاطئ رملي أبيض بأمواج هادئة على الطريق الساحلي الجنوبي، يبعد حوالي 15 دقيقة عن وسط المدينة.', dist: '± 10 كم من مدينة سامبانغ' },
-                zh: { tag: '桑邦南部海岸', title: '甘普隆海滩', desc: '位于桑邦南部主干道旁的白沙滩，风平浪静，距市中心约15分钟车程。', dist: '距桑邦市区约 10 公里' }
+                zh: { tag: '桑邦南部海岸', title: '甘普隆海滩', desc: '位于桑邦南部主干道旁的白沙滩，风平浪静，距市中心约15分钟车程。', dist: '距桑邦市区约 10 公里' },
+                mad: { tag: 'Pasèsèr Lao’ Sampang', title: 'Pantai Camplong', desc: 'Pasèsèr beddhi potè kalabân ombâ’ tennang è pengghir jhâlân otama lao’ Sampang, ra-kèra 15 mènit dâri pusat kotta.', dist: '± 10 km dâri Kotta Sampang' }
             }
         },
         toroan: {
@@ -64,7 +77,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 id: { tag: 'Pesisir Utara • Banyuates', title: 'Air Terjun Toroan', desc: 'Air terjun setinggi 25 meter di pesisir utara Sampang yang mengalir langsung ke Laut Jawa.', dist: '± 42 km ke arah utara' },
                 en: { tag: 'North Coast • Banyuates', title: 'Toroan Waterfall', desc: 'A 25-meter coastal waterfall on northern Sampang whose freshwater flows straight into the Java Sea.', dist: '± 42 km north of Sampang' },
                 ar: { tag: 'الساحل الشمالي • بانيواتيس', title: 'شلال توروآن', desc: 'شلال ساحلي بارتفاع 25 متراً في شمال سامبانغ تصب مياهه العذبة مباشرة في بحر جاوة.', dist: '± 42 كم شمالاً' },
-                zh: { tag: '北海岸 • 巴纽阿特斯', title: '托罗安瀑布', desc: '位于桑邦北海岸的25米高海岸瀑布，淡水直入爪哇海。', dist: '桑邦市以北约 42 公里' }
+                zh: { tag: '北海岸 • 巴纽阿特斯', title: '托罗安瀑布', desc: '位于桑邦北海岸的25米高海岸瀑布，淡水直入爪哇海。', dist: '桑邦市以北约 42 公里' },
+                mad: { tag: 'Pasèsèr Dâjâ • Banyuates', title: 'Air Terjun Toroan', desc: 'Aèng terjun tèngghina 25 mèter è pasèsèr dâjâ Sampang sè ngalèr langsung ka Tasè’ Jhâbâ.', dist: '± 42 km ka arah dâjâ' }
             }
         },
         mandangin: {
@@ -75,7 +89,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 id: { tag: 'Kepulauan Selatan Sampang', title: 'Pulau Mandangin', desc: 'Pulau kecil berpenghuni nelayan tradisional Madura, dapat dijangkau perahu dari Pelabuhan Tanglok.', dist: '± 30 menit perahu dari Tanglok' },
                 en: { tag: 'Southern Island • Sampang', title: 'Mandangin Island', desc: 'A tranquil island of traditional Madurese fishermen, reachable by boat from Tanglok Harbor.', dist: '± 30 mins by boat from Tanglok' },
                 ar: { tag: 'جزيرة جنوب سامبانغ', title: 'جزيرة ماندانغين', desc: 'جزيرة هادئة يسكنها صيادو مادورا التقليديون، يمكن الوصول إليها بالقارب من ميناء تانغلوك.', dist: '± 30 دقيقة بالقارب' },
-                zh: { tag: '桑邦南部海岛', title: '曼丹金岛', desc: '充满马都拉传统渔民风情的小岛，可从坦格洛克港乘船抵达。', dist: '乘船约 30 分钟' }
+                zh: { tag: '桑邦南部海岛', title: '曼丹金岛', desc: '充满马都拉传统渔民风情的小岛，可从坦格洛克港乘船抵达。', dist: '乘船约 30 分钟' },
+                mad: { tag: 'Kapoloan Lao’ Sampang', title: 'Polo Mandangin', desc: 'Polo kènè’ kennengnganna para majâng tradisional Madhurâ, bisa ètapa’è lèbât parao dâri Palabbhuwân Tanglok.', dist: '± 30 mènit parao dâri Tanglok' }
             }
         },
         ketapang: {
@@ -86,7 +101,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 id: { tag: 'Pesisir Utara • Ketapang', title: 'Bahari Giliketapang', desc: 'Kawasan wisata bahari dengan aktivitas memancing, panorama perahu nelayan, dan menikmati laut utara.', dist: '± 38 km dari Kota Sampang' },
                 en: { tag: 'North Coast • Ketapang', title: 'Giliketapang Marine', desc: 'Coastal marine spot featuring fishing activities, traditional boats, and northern sea views.', dist: '± 38 km from Sampang City' },
                 ar: { tag: 'الساحل الشمالي • كيتابانغ', title: 'سياحة جيلي كيتابانغ البحرية', desc: 'وجهة بحرية تضم أنشطة الصيد ومشاهدة القوارب التقليدية على الساحل الشمالي.', dist: '± 38 كم من وسط سامبانغ' },
-                zh: { tag: '北海岸 • 克塔邦', title: '吉利克塔邦海洋区', desc: '集海钓、传统渔船景观与北海岸风光于一体的滨海旅游区。', dist: '距桑邦市区约 38 公里' }
+                zh: { tag: '北海岸 • 克塔邦', title: '吉利克塔邦海洋区', desc: '集海钓、传统渔船景观与北海岸风光于一体的滨海旅游区。', dist: '距桑邦市区约 38 公里' },
+                mad: { tag: 'Pasèsèr Dâjâ • Ketapang', title: 'Bahari Giliketapang', desc: 'Kawasan wisata tasè’ kalabân kegiatan mancing, pamandhângan parao majâng, bân nikmati tasè’ dâjâ.', dist: '± 38 km dâri Kotta Sampang' }
             }
         },
         alun: {
@@ -97,7 +113,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 id: { tag: 'Jantung Kota Sampang', title: 'Alun-Alun Trunjoyo & Masjid Jami’', desc: 'Pusat kota Sampang yang dikelilingi taman kota asri, Masjid Jami’ bersejarah, dan kuliner malam.', dist: '0 km (Pusat Kota Sampang)' },
                 en: { tag: 'Heart of Sampang City', title: 'Trunjoyo Square & Grand Mosque', desc: 'City center surrounded by green park space, historic Jami’ Mosque, and evening Madurese street food.', dist: '0 km (City Center)' },
                 ar: { tag: 'قلب مدينة سامبانغ', title: 'ساحة ترونوجويو والجامع الكبير', desc: 'مركز المدينة المحاط بالحدائق الخضراء والمسجد الجامع التاريخي وأسواق الطعام المسائية.', dist: '0 كم (وسط المدينة)' },
-                zh: { tag: '桑邦市中心', title: '特鲁诺乔约广场与大清真寺', desc: '桑邦市中心地标，周边绿树成荫，毗邻历史悠久的清真大寺与夜市美食。', dist: '0 公里（市中心）' }
+                zh: { tag: '桑邦市中心', title: '特鲁诺乔约广场与大清真寺', desc: '桑邦市中心地标，周边绿树成荫，毗邻历史悠久的清真大寺与夜市美食。', dist: '0 公里（市中心）' },
+                mad: { tag: 'Pusat Kotta Sampang', title: 'Alun-Alun Trunjoyo & Masjid Jami’', desc: 'Pusat kotta Sampang sè èkalèlèngè taman kotta asri, Masjid Jami’ asajhârâ, bân kulinèr malem.', dist: '0 km (Pusat Kotta Sampang)' }
             }
         },
         jaddih: {
@@ -108,7 +125,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 id: { tag: 'Madura Barat • Jalur Suramadu', title: 'Bukit Kapur Jaddih', desc: 'Bukit kapur putih dramatis dan danau toska di sisi barat Pulau Madura, populer dilewati dari Suramadu.', dist: '± 55 km barat Kota Sampang' },
                 en: { tag: 'West Madura • Suramadu Route', title: 'Jaddih Limestone Hills', desc: 'Dramatic white limestone cliffs and turquoise lagoon in western Madura along the Suramadu route.', dist: '± 55 km west of Sampang' },
                 ar: { tag: 'غرب مادورا • طريق سورامادو', title: 'تلال جاديه الجيرية', desc: 'منحدرات جيرية بيضاء وبحيرة فيروزية في غرب جزيرة مادورا على طريق جسر سورامادو.', dist: '± 55 كم غرب سامبانغ' },
-                zh: { tag: '马都拉西部 • 苏拉马都路线', title: '贾迪石灰岩山丘', desc: '马都拉岛西部的白色石灰岩峭壁与碧绿湖泊，靠近苏拉马都大桥路线。', dist: '桑邦市以西约 55 公里' }
+                zh: { tag: '马都拉西部 • 苏拉马都路线', title: '贾迪石灰岩山丘', desc: '马都拉岛西部的白色石灰岩峭壁与碧绿湖泊，靠近苏拉马都大桥路线。', dist: '桑邦市以西约 55 公里' },
+                mad: { tag: 'Madhurâ Bârâ’ • Jhâlân Suramadu', title: 'Ghunong Kapur Jaddih', desc: 'Ghunong kapur potè sè èndhâ bân danau bhbiru toska è bâgiyân bârâ’ Polo Madhurâ, rammè èlèbadhi dâri Suramadu.', dist: '± 55 km bârâ’ Kotta Sampang' }
             }
         }
     };
@@ -148,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['Semua', 'Hidangan Utama', 'Khas Pesisir', 'Jajanan & Oleh-Oleh'],
                 sejarah: ['Semua', 'Religi & Ziarah', 'Keraton & Tokoh', 'Budaya & Arkeologi']
             },
-            mapPills: ['Pantai Camplong', 'Air Terjun Toroan', 'Pulau Mandangin', 'Bahari Ketapang', 'Kota Sampang', 'Bukit Jaddih'],
+            mapPills: ['Pantai Camplong', 'Air Terjun Toroan', 'Pulau Mandangin', 'Bahari Ketapang', 'Kota Sampang', 'Bukit Jaddih', 'Jembatan Suramadu'],
             mapLegend: ['Wilayah Kabupaten Sampang', 'Bangkalan', 'Pamekasan', 'Sumenep'],
             readMore: 'Lihat Selengkapnya',
             openDetail: 'Buka Halaman Detail',
@@ -221,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['All', 'Main Dishes', 'Coastal Food', 'Snacks & Gifts'],
                 sejarah: ['All', 'Religion & Pilgrimage', 'Royal & Figures', 'Culture & Archaeology']
             },
-            mapPills: ['Camplong Beach', 'Toroan Waterfall', 'Mandangin Island', 'Ketapang Marine', 'Sampang City', 'Jaddih Hills'],
+            mapPills: ['Camplong Beach', 'Toroan Waterfall', 'Mandangin Island', 'Ketapang Marine', 'Sampang City', 'Jaddih Hills', 'Suramadu Bridge'],
             mapLegend: ['Sampang Regency', 'Bangkalan', 'Pamekasan', 'Sumenep'],
             readMore: 'Read More',
             openDetail: 'Open Full Page',
@@ -294,7 +312,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['الكل', 'أطباق رئيسية', 'مأكولات ساحلية', 'حلويات وهدايا'],
                 sejarah: ['الكل', 'ديني وزيارة', 'ملكي وشخصيات', 'ثقافة وآثار']
             },
-            mapPills: ['شاطئ كامبلونغ', 'شلال توروآن', 'جزيرة ماندانغين', 'سياحة كيتابانغ', 'مدينة سامبانغ', 'تلال جاديه'],
+            mapPills: ['شاطئ كامبلونغ', 'شلال توروآن', 'جزيرة ماندانغين', 'سياحة كيتابانغ', 'مدينة سامبانغ', 'تلال جاديه', 'جسر سورامادو'],
             mapLegend: ['مقاطعة سامبانغ', 'بانغالان', 'باميكاسان', 'سومينيب'],
             readMore: 'اقرأ المزيد',
             openDetail: 'فتح صفحة التفاصيل',
@@ -367,7 +385,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 kuliner: ['全部', '主食风味', '海鲜特色', '糕点伴手礼'],
                 sejarah: ['全部', '宗教朝圣', '王室与人物', '文化与考古']
             },
-            mapPills: ['甘普隆海滩', '托罗安瀑布', '曼丹金岛', '克塔邦海洋区', '桑邦市区', '贾迪山丘'],
+            mapPills: ['甘普隆海滩', '托罗安瀑布', '曼丹金岛', '克塔邦海洋区', '桑邦市区', '贾迪山丘', '苏拉马都大桥'],
             mapLegend: ['桑邦县区域', '邦加兰', '巴米加三', '苏梅内普'],
             readMore: '查看详情',
             openDetail: '打开详情页',
@@ -406,6 +424,87 @@ document.addEventListener('DOMContentLoaded', function () {
             groups: { Wisata: '景点', Kuliner: '美食', Sejarah: '历史' },
             detailUI: { home: '首页', save: '加入行程单', saved: '已加入行程', shareWa: '分享到 WhatsApp', copy: '复制链接', copied: '链接已复制', gallery: '照片画廊', related: '桑邦相关推荐', read: '阅读' }
         }
+    };
+
+    TRANSLATIONS.mad = {
+        ...TRANSLATIONS.id,
+        docTitle: 'Wisata Sampang - Njelajâh Alam, Kulinèr & Bhudhâjâ Madhurâ',
+        logoSubHtml: 'Polo Madhurâ<br>Jhâbâ Tèmor',
+        nav: ['Beranda', 'Wisata', 'Kulinèr', 'Sajhârâ', 'Bhudhâjâ', 'Pèta', 'Parkara'],
+        btnSearch: 'Sarè',
+        btnPlan: 'Rencana',
+        heroSlides: [
+            { kicker: 'Sorotan Otama • Sampang', title: 'Njelajâh Èndhâna Sampang è Tana Madhurâ', desc: 'Potrèt wisata pasèsèr, kulinèr rempah otèntik, bân jhâjhâk sajhârâ masyarakat Madhurâ è Kotta Bujâ.', cta: 'Jelajâh Wisata' },
+            { kicker: 'Pasèsèr Madhurâ', title: 'Pantai Camplong bân Pesona Selat Madhurâ', desc: 'Hamparan beddhi potè sè tennang bân kaoḍi’ân para majâng tradisional pasèsèr lao’ Sampang.', cta: 'Bâca Salanjhângnga' },
+            { kicker: 'Bèntang Alam', title: 'Kaunikan Ghunong Kapur kantos Aèng Terjun Pengghir Tasè’', desc: 'Nyusuri kaajâibân alam sè èndhâ sè tasèmpen è Polo Madhurâ.', cta: 'Oladhi Destinasi' }
+        ],
+        sidebarHeading: 'Pèlèyan Redaksi',
+        sidebarItems: [
+            { tag: 'Wisata Alam', title: 'Air Terjun Toroan, Aèng Tabâr sè Ghâgghâr Langsung ka Tasè’' },
+            { tag: 'Kulinèr Pasèsèr', title: 'Nasi Kobel, Bhâkal Legendaris Para Majâng Sampang' },
+            { tag: 'Sajhârâ', title: 'Jhâjhâk Pahlawan Raden Trunojoyo è Situs Pababaran' },
+            { tag: 'Bhudhâjâ Madhurâ', title: 'Filosofi Tanean Lanjhang dâlem Arsitèktur Adhât Madhurâ' }
+        ],
+        bandLeft: 'KABUPATÈN SAMPANG — KOTTA BUJÂ & BHUMI TRUNOJOYO',
+        bandQuote: '“Bhuppa’ Bhâbhu’ Ghuru Rato” — Kahormadhân Luhur Masyarakat Madhurâ',
+        sections: {
+            wisata: { kicker: 'Rubrik Wisata', title: 'Kennengngan Wisata', desc: 'Njelajâh èndhâna pasèsèr, ghunong kapur, aèng terjun, bân taman kalowarga è Sampang.', searchPh: 'Sarè wisata otabâ kennengngan...' },
+            kuliner: { kicker: 'Rubrik Kulinèr', title: 'Kulinèr Khas', desc: 'Rassa bumbhu rempah sè kowat, kakanan tasè’, bân jhâjhân tradisional khas Sampang bân Madhurâ.' },
+            sejarah: { kicker: 'Rubrik Sajhârâ & Arkeologi', title: 'Situs Sajhârâ', desc: 'Nalèktèghi warisân karaton, parjuwângan tokoh Madhurâ, bân arsitèktur tradisional Sampang.' },
+            budaya: { kicker: 'Antropologi & Tradisi', title: 'Warisân Bhudhâjâ Soko Madhurâ', desc: 'Ngennal bâtek, kalambhi adhât, kasèniyân, bân falsafah odhi’ masyarakat Sampang.' },
+            peta: { kicker: 'Geografi Polo Madhurâ', title: 'Pèta Interaktif Polo Madhurâ & Sampang', desc: 'Klik titik kennengngan è pèta Polo Madhurâ kaangghuy ngoladhi ringkesanna.' },
+            panduan: { kicker: 'Kalènder & Tips', title: 'Agenda Tradisi & Panduan Èntar', desc: 'Informasi tradisi masyarakat Madhurâ bân panduan jhâlân sabellunna èntar ka Sampang.' },
+            tentang: {
+                kicker: 'Profil Daèrah',
+                title: 'Parkara Kabupatèn Sampang',
+                p1: 'Sampang panèka kabupatèn è Polo Madhurâ, Jhâbâ Tèmor, sè soghi wisata tasè’, kulinèr otèntik, bân situs sajhârâ.',
+                p2: 'Èkennal kalabân jhulughân "Kotta Bujâ", Sampang nyadiyaaghi pengalaman parjhâlânan sè khas: pasèsèr èndhâ, jhâjhâk Raden Trunojoyo, bân karamahan masyarakat Madhurâ (Sèttong Dhèrè).',
+                backTop: 'Abâli ka Attas'
+            }
+        },
+        filters: {
+            wisata: ['Sadhâjâ', 'Pasèsèr', 'Alam', 'Kalowarga'],
+            kuliner: ['Sadhâjâ', 'Kakanan Otama', 'Khas Pasèsèr', 'Jhâjhân & Olè-Olè'],
+            sejarah: ['Sadhâjâ', 'Religi & Ziarah', 'Karaton & Tokoh', 'Bhudhâjâ & Arkeologi']
+        },
+        mapPills: ['Pantai Camplong', 'Air Terjun Toroan', 'Polo Mandangin', 'Bahari Ketapang', 'Kotta Sampang', 'Ghunong Jaddih', 'Jembatan Suramadu'],
+        mapLegend: ['Wilayah Kabupatèn Sampang', 'Bhângkalan', 'Pamekasan', 'Songennep'],
+        readMore: 'Oladhi Salanjhângnga',
+        openDetail: 'Bukka’ Halaman Detail',
+        emptySearch: 'Kennengngan ta’ ètemmo. Obâ oca’ sarè otabâ pèlè Sadhâjâ.',
+        cultureCards: [
+            { tag: 'Kalambhi Adhât', title: "Pesa'an, Sakera & Odheng", desc: "Kalambhi celleng Pesa'an ècampor mèra-potè bân odheng dhâddhi lambhâng kategasan bân kahormadhân masyarakat Madhurâ." },
+            { tag: 'Seni Kriya', title: 'Bhâthèk Tolès Madhurâ', desc: 'Èkennal lèbât bârna mèra marun, konèng emmas, bân bhiru pasèsèr kalabân motif gentongan.' },
+            { tag: 'Tradisi Rakyat', title: 'Karapan Sapè & Saronen', desc: 'Tradisi balap sapè sè èirèngi musik Saronen, nandhâaghi semangat bân kaguyubân warga Madhurâ.' },
+            { tag: 'Tata Ruang', title: 'Tanean Lanjhang', desc: 'Pola pamukiman kalowarga rajâ Madhurâ sè mapolongan è tanèyan lanjhâng bân langghâr.' }
+        ],
+        quoteMeaning: 'Abhântal ombâ’, asapok angèn — falsafah kategguwân para majâng bân parantau Soko Madhurâ dâlem ngadhebbi kaoḍi’ân.',
+        quoteBtn: 'Ajhâr Bhudhâjâ Lokal',
+        dictTitle: 'Kamus Kènè’ Bhâsa Madhurâ kaangghuy Wisatawan',
+        dictTabs: ['Sapaan & Umum', 'Kulinèr & Pasar', 'Sopan Santon'],
+        agenda: [
+            { time: 'Agustus – Oktober', title: 'Karapan Sapè Madhurâ', desc: 'Lomba balap sapè tradisional antarkabupatèn è Madhurâ kalabân irèngan musik Saronen.' },
+            { time: 'Mosèm Pasèsèr', title: 'Rokat Tasè’ (Petik Laut)', desc: 'Tradisi sokoran para majâng pasèsèr Sampang bân Polo Mandangin attas hasèl tasè’.' },
+            { time: 'Taonan Bhudhâjâ', title: 'Kontes Sapè Sonok', desc: 'Parade kaèndhâan pasangan sapè hias kalabân busana okèr Madhurâ sè ajhâlân sareng-sareng.' },
+            { time: 'Bulân Hijriah', title: 'Ziarah & Haul Lèluhur', desc: 'Ziarah ka Makam Rato Èbhu, Masjid Jami’ Sampang, bân situs para ulama sarta bhângsawan Madhurâ.' }
+        ],
+        guideTabs: ['Jhâlân & Aksès', 'Bâkto Palèng Bhâghus', 'Etika Lokal'],
+        footer: {
+            brandTitle: 'Wisata Sampang',
+            desc: 'Portal informasi wisata, kulinèr otèntik, situs sajhârâ, bân bhudhâjâ Soko Madhurâ è Kabupatèn Sampang.',
+            col2: 'Rubrik',
+            col2Links: ['Beranda', 'Kennengngan Wisata', 'Kulinèr Khas', 'Situs Sajhârâ', 'Bhudhâjâ Madhurâ'],
+            col3: 'Kontak',
+            col4: 'Jhâm Buka’',
+            hours: ['Sennèn - Juma’at: 9:00 - 17:00', 'Sabtu: 9:00 - 15:00', 'Minggu: Totop']
+        },
+        searchModalPh: 'Sarè wisata, kulinèr, otabâ situs sajhârâ Sampang...',
+        planTitle: 'Rencana Kunjungan Sampang',
+        planEmpty: 'Ghita’ bâdâ kennengngan sè èsèmpen. Klik ikon bookmark kaangghuy nyoson dhaftar kunjungan.',
+        planCopy: 'Salin Dhaftar',
+        planClear: 'Kosongaghi',
+        groups: { Wisata: 'Wisata', Kuliner: 'Kulinèr', Sejarah: 'Sajhârâ' },
+        detailUI: { home: 'Beranda', save: 'Sèmpen ka Rencana', saved: 'Tarsèmpen è Rencana', shareWa: 'Bâgi ka WhatsApp', copy: 'Salin Tautan', copied: 'Tautan Èsalin', gallery: 'Galeri Foto', related: 'Bâca Jhughân è Sampang', read: 'Bâca' }
     };
 
     const DICT_DATA = {
@@ -488,6 +587,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 { word: 'Abhâktè', phonetic: '读音: a-bhâk-tè', meaning: '孝敬父母与尊师重道' },
                 { word: 'Samporna', phonetic: '读音: sam-por-na', meaning: '圆满、完善' }
             ]
+        },
+        mad: {
+            umum: [
+                { word: 'Sakalangkong', phonetic: 'èbâca: sa-ka-lang-kong', meaning: 'Matorkasowon / Tarèma kasè (bhâsa alos)' },
+                { word: 'Taretan', phonetic: 'èbâca: ta-rè-tan', meaning: 'Sadulur / karabat / sasama' },
+                { word: 'Bhâghus', phonetic: 'èbâca: bhâ-ghus', meaning: 'Bhâghus, èndhâ, saè' },
+                { word: 'Èntar ka...', phonetic: 'èbâca: èn-tar ka', meaning: 'Mèyos / mangkat nojjhu ka...' }
+            ],
+            kuliner: [
+                { word: 'Nèka bârâmpa?', phonetic: 'èbâca: nè-ka bâ-râm-pa', meaning: 'Ka’dinto arghâna saponapa?' },
+                { word: 'Nyaman', phonetic: 'èbâca: nya-man', meaning: 'Ènna’, lèzzhât (kakanan / suasana)' },
+                { word: 'Peddhis', phonetic: 'èbâca: ped-dhis', meaning: 'Peddhis (serreng èangghuy kaangghuy sambhâl)' },
+                { word: 'Ngèrèng ngakan', phonetic: 'èbâca: ngè-rèng nga-kan', meaning: 'Marè ngèrèng adhâ’âr areng-sareng' }
+            ],
+            adat: [
+                { word: 'Engghi / Bhunten', phonetic: 'èbâca: eng-ghi / bhun-ten', meaning: 'Engghi / Bhunten (bhâsa alos èngghi-bhunten)' },
+                { word: 'Sèttong Dhèrè', phonetic: 'èbâca: sèt-tong dhè-rè', meaning: 'Sèttong dhârâ, talè pasadulurân kowat' },
+                { word: 'Abhâktè', phonetic: 'èbâca: a-bhâk-tè', meaning: 'Abhâktè & ngormati orèng towa/ghuru' },
+                { word: 'Samporna', phonetic: 'èbâca: sam-por-na', meaning: 'Samporna, lastarè kalabân saè' }
+            ]
         }
     };
 
@@ -558,6 +677,23 @@ document.addEventListener('DOMContentLoaded', function () {
                 title: '当地礼仪与马都拉风俗',
                 desc: '只要尊重当地习俗并保持礼貌，热情好客的桑邦民众都会把访客当作亲人（Taretan）。',
                 points: ['参观桑邦大清真寺、拉图伊布陵墓及历史陵园时请着装得体。', '微笑问候或说一句“Sakalangkong”（谢谢）会非常受欢迎。', '爱护海滩与文物古迹环境，尊重当地渔民传统习俗。']
+            }
+        },
+        mad: {
+            rute: {
+                title: 'Nojjhu ka Sampang lèbât Jembatan Suramadu',
+                desc: 'Dâri Sorbhâjâ, parjhâlânan darat lèbât Jembatan Suramadu ka Kotta Sampang ra-kèra 2 kantos 2,5 jhâm.',
+                points: ['Jhâlân otama lèbât Bhângkalan – Blega – Torjun – Kotta Sampang.', 'Kaangghuy pasèsèr dâjâ (Air Terjun Toroan), lèbât jhâlân Pantura Ketapang–Banyuates.', 'Panyebbrângan ka Polo Mandangin bâdâ dâri Palabbhuwân Tanglok, Sampang.']
+            },
+            waktu: {
+                title: 'Bâkto Palèng Bhâghus Èntar ka Sampang',
+                desc: 'Mosèm nèmor (Mèi–Sèptèmber) cè’ cocokka kaangghuy wisata tasè’, ghunong kapur, bân ngoladhi tambhâk bujâ.',
+                points: ['Lagghu otabâ sorè cocok kaangghuy Pantai Camplong bân Polo Mandangin.', 'Agustus–Oktober biasana rammè kalabân agenda Karapan Sapè bân Sapè Sonok.', 'Bâkto mosèm ojhân, aèng Air Terjun Toroan lebbi deres bân bhiru èndhâ.']
+            },
+            etika: {
+                title: 'Adhâb & Kearifan Lokal Masyarakat Madhurâ',
+                desc: 'Masyarakat Sampang sanget rammah ka tamoy (taretan) asal pengunjung ajâgâ kasopanan bân ngormati adhât.',
+                points: ['Angghuy kalambhi sopan otamana bâkto ziarah ka Masjid Jami’, Makam Rato Èbhu, bân Asta Tinggi.', 'Nyapa warga kalabân mèsèm otabâ oca’ "Sakalangkong" bhâkal sanget èhargai.', 'Jâgâ kabersèyan pasèsèr, situs sajhârâ, bân hormati tradisi para majâng.']
             }
         }
     };
@@ -640,6 +776,32 @@ document.addEventListener('DOMContentLoaded', function () {
             'sejarah/situsbabarantrunojoyo.html': { cat: '考古遗址', title: '特鲁诺乔约诞生地遗址', desc: '相传为马都拉民族英雄拉登·特鲁诺乔约出生地的历史遗址。' },
             'sejarah/rumahadatmadura.html': { cat: '传统建筑', title: '马都拉传统民居', desc: '展现马都拉家族聚居智慧与地方建筑美学的传统院落。' },
             'sejarah/monumenperjuangan.html': { cat: '纪念碑', title: '桑邦独立斗争纪念碑', desc: '纪念桑邦人民保卫国家独立英勇事迹的城市地标纪念碑。' }
+        },
+        mad: {
+            'wisata/pantaicamplong.html': { cat: 'Pasèsèr', title: 'Pantai Camplong', desc: 'Pasèsèr beddhi potè kalabân pamandhângan tasè’ sè èndhâ, cocok kaangghuy alangngoy bân santai.' },
+            'wisata/airterjuntoroan.html': { cat: 'Alam', title: 'Air Terjun Toroan', desc: 'Aèng terjun tèngghina 25 mèter èkelèlèngè ka’-bhungka’an sè langsung ngalèr ka tasè’.' },
+            'wisata/pulaumandangin.html': { cat: 'Pasèsèr', title: 'Polo Mandangin', desc: 'Polo kènè’ kalabân kaoḍi’ân para majâng asli Madhurâ bân pasèsèr sè ghi’ alami.' },
+            'wisata/bukitjaddih.html': { cat: 'Alam', title: 'Ghunong Jaddih', desc: 'Bèntang alam ghunong kapur potè kalabân danau bhbiru toska sè unik è Madhurâ bârâ’.' },
+            'wisata/goalebar.html': { cat: 'Alam', title: 'Goa Lebar Madhurâ', desc: 'Guwâ kapur alami kalabân bâto stalaktit sè èndhâ bân ruang dâlem sè lèbâr.' },
+            'wisata/baharigiliketapang.html': { cat: 'Pasèsèr', title: 'Bahari Giliketapang', desc: 'Wisata tasè’ sè nyadiyaaghi snorkeling, nyellem, bân mancing è pasèsèr dâjâ.' },
+            'wisata/aluntrunjoyo.html': { cat: 'Kalowarga', title: 'Alun-Alun Trunjoyo', desc: 'Taman kotta sè sejjuk è pusat Sampang kalabân wahana kalowarga bân kennengngan foto.' },
+            'wisata/sampangwaterpark.html': { cat: 'Kalowarga', title: 'Sampang Water Park', desc: 'Taman wisata aèng kalowarga kalabân kolam bân seluncuran kaangghuy sadhâjâ omor.' },
+            'kuliner/satemadura.html': { cat: 'Kulinèr Ikonik', title: 'Satè Madhurâ', desc: 'Satè bhâkar kalabân bumbhu kacang sè ghurih, lontong, bân èrèsan bhâbâng mèra.' },
+            'kuliner/bebeksinjay.html': { cat: 'Dhâghing & Rempah', title: 'Bebek Sinjay', desc: 'Ètèk ghurèng rènnyah kalabân serundeng nyior bân sambhâl pencit (pao ngodâ) sè peddhis.' },
+            'kuliner/nasikobel.html': { cat: 'Kakanan Majâng', title: 'Nasi Kobel', desc: 'Kakanan tradisional para majâng Sampang kalabân jhuko’ asin bân sambhâl trasi.' },
+            'kuliner/lenolen.html': { cat: 'Jhâjhân Tradisional', title: 'Len Olen', desc: 'Jhâjhân khas Sampang sè kenyal bân manès kalabân nyior parod bân ghulâ mèra.' },
+            'kuliner/nasiserpang.html': { cat: 'Kakanan Pasèsèr', title: 'Nasi Serpang', desc: 'Nasè’ pasèsèr Madhurâ kalabân macem-macem laok tasè’ bân sambhâl peddhis.' },
+            'kuliner/sotomadura.html': { cat: 'Kowa Rempah', title: 'Soto Madhurâ', desc: 'Soto kowa konèng sè wângi rempah kalabân dhâghing sapè, toge, so’on, bân tellor.' },
+            'kuliner/lontongcampur.html': { cat: 'Kakanan Rakyat', title: 'Lontong Campor', desc: 'Lontong kalabân ghângan, tellor, bân tahu èsiram kowa santan bumbhu kacang.' },
+            'kuliner/kueladrang.html': { cat: 'Olè-Olè Khas', title: 'Kue Ladrang', desc: 'Jhâjhân ghurèng rènnyah khas Sampang dâri teppong bherrâs bân ghulâ mèra.' },
+            'sejarah/masjidjamisampang.html': { cat: 'Religi & Sajhârâ', title: "Masjid Jami' Sampang", desc: 'Masjid palèng towa è Sampang dâri abad ka-17 kalabân arsitèktur khas Madhurâ.' },
+            'sejarah/astatinggi.html': { cat: 'Situs Karaton', title: 'Asta Tinggi', desc: 'Kompleks makam karaton para rato Madhurâ kalabân okèran bâto sè megah.' },
+            'sejarah/wamassampang.html': { cat: 'Arsip Bhudhâjâ', title: 'Wamas Sampang', desc: 'Galeri wisata arsip masyarakat sè nyèmpen dokumèn bân foto sajhârâ Sampang.' },
+            'sejarah/makamratuibu.html': { cat: 'Ziarah Lèluhur', title: 'Makam Rato Èbhu Sampang', desc: 'Kennengngan ziarah sajhârâ Syarifah Ambami sè èhormati è Madegen, Sampang.' },
+            'sejarah/makampangerantjakraningrat.html': { cat: 'Tokoh Sajhârâ', title: 'Makam Pangeran Tjakraningrat', desc: 'Makam bhângsawan Madhurâ sè ajhâsa rajâ dâlem panyebârân Islam bân pamarènta’an.' },
+            'sejarah/situsbabarantrunojoyo.html': { cat: 'Arkeologi', title: 'Situs Pababaran Trunojoyo', desc: 'Situs sajhârâ kennengngan lahèrra pahlawan Madhurâ Raden Trunojoyo.' },
+            'sejarah/rumahadatmadura.html': { cat: 'Arsitèktur Adhât', title: 'Roma Adhât Madhurâ', desc: 'Roma adhât Tanean Lanjhang sè ncerminaghi kalowarga bân karukunan Madhurâ.' },
+            'sejarah/monumenperjuangan.html': { cat: 'Monumen', title: 'Monumen Perjuangan Sampang', desc: 'Monumen ikonik kaangghuy maènga’ kabanèyan masyarakat Sampang abèla kamardhika’an.' }
         }
     };
 
@@ -1298,6 +1460,224 @@ document.addEventListener('DOMContentLoaded', function () {
                 metas: ['地点：桑邦市中心', '类别：历史、文化、教育', '门票：Rp 5,000'],
                 back: '返回历史古迹'
             }
+        },
+        mad: {
+            'wisata/airterjuntoroan.html': {
+                h1: 'Air Terjun Toroan',
+                sub: 'Aèng terjun unik sè langsung ngalèr ka tasè’, nyadiyaaghi pamandhângan pasèsèr sè cè’ èndhâna.',
+                h2: 'Parkara Air Terjun Toroan',
+                p1: 'Air Terjun Toroan panèka sala sèttong kaèndhâan alam è Sampang, Madhurâ. Kaunikanna bâdâ è kennengnganna sè langsung adhep-adhebbhân kalabân tasè’. Aèng tabâr sè ghâgghâr dâri tebing tèngghina 25 mèter nyampor kalabân aèng tasè’ bhbiru.',
+                p2: 'Daèra sakètarra ghi’ asri kalabân ka’-bhungka’an ijo, cocok kaangghuy santai bân motrèt alam. Maskè jhâlânna parlo usaha, kaèndhâanna è pengghir tasè’ cè’ makasennengnga.',
+                metas: ['Kennengngan: Banyuates, Sampang', 'Rating: 4.3/5', 'Kategori: Alam, Patualangan', 'Tiket Maso’: Gratis (bâjâr parkir)'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/aluntrunjoyo.html': {
+                h1: 'Alun-Alun Trunjoyo',
+                sub: 'Taman kotta sè sejjuk èlengkabi kennengngan rèkrèasi kalowarga bân spot foto sè èndhâ.',
+                h2: 'Parkara Alun-Alun Trunjoyo',
+                p1: 'Alun-Alun Trunjoyo panèka pusat rèkrèasi bân kegiatan masyarakat è Kotta Sampang. Taman sè lèbâr bân bhersè ka’dinto rammè èèntari kaangghuy santai, olahraga, otabâ abhâreng kalowarga.',
+                p2: 'Bâkto malem, alun-alun sajân rammè sareng bârung kulinèr lokal bân lampu hias sè èndhâ kaangghuy sadhâjâ omor.',
+                metas: ['Kennengngan: Kotta Sampang', 'Rating: 4.0/5', 'Kategori: Kalowarga, Rèkrèasi', 'Tiket Maso’: Gratis'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/baharigiliketapang.html': {
+                h1: 'Bahari Giliketapang',
+                sub: 'Wisata tasè’ kalabân kegiatan aèng akadhi snorkeling, nyellem, bân mancing.',
+                h2: 'Parkara Bahari Giliketapang',
+                p1: 'Bahari Giliketapang panèka kennengngan sè cocok kaangghuy orèng sè lèbur tasè’ è Madhurâ. Aèngnga bhersè bân terumbu karangnga ghi’ asri, sanget pas kaangghuy snorkeling bân nyellem.',
+                p2: 'Pengunjung jhughân bisa mancing otabâ santai è pengghir tasè’ sambi ngarassaaghi angèn tasè’ dâjâ.',
+                metas: ['Kennengngan: Ketapang, Sampang', 'Rating: 4.2/5', 'Kategori: Pasèsèr, Tasè’, Patualangan', 'Tiket Maso’: Rp 15.000'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/bukitjaddih.html': {
+                h1: 'Ghunong Kapur Jaddih',
+                sub: 'Bèntang alam ghunong kapur potè kalabân danau bhbiru toska sè segghut èsebbhut "Cappadocia Kènè’".',
+                h2: 'Parkara Ghunong Kapur Jaddih',
+                p1: 'Ghunong Jaddih panèka bekas tambhâng kapur sè aobâ dhâddhi wisata alam unik è Madhurâ. Okèran bân tebing bâto kapur potè abhânto pamandhângan sè megah kalabân danau bhbiru toska è tengngana.',
+                p2: 'Cè’ èkalèburi sareng fotografer bân wisatawan alam sè terro ngoladhi guwâ kènè’ bân pamandhângan dâri attas tebing.',
+                metas: ['Kennengngan: Jaddih, Madhurâ', 'Rating: 4.7/5', 'Kategori: Alam, Fotografi', 'Tiket Maso’: Rp 5.000'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/goalebar.html': {
+                h1: 'Goa Lebar Madhurâ',
+                sub: 'Guwâ kapur alami kalabân bâto stalaktit bân ruang dâlem sè lèbâr.',
+                h2: 'Parkara Goa Lebar Madhurâ',
+                p1: 'Goa Lebar panèka wisata alam sè narèk atè kalabân lorong kapur sè lèbâr sarta stalaktit bân stalagmit sè kabhânto èbuwân taon.',
+                p2: 'Cahya mataarè sè maso’ lèbât celah-celah ghunong aghâbây suasana è dâlem guwâ cè’ èndhâna kaangghuy èpotrèt.',
+                metas: ['Kennengngan: Madhurâ, Jhâbâ Tèmor', 'Rating: 4.3/5', 'Kategori: Alam, Patualangan', 'Tiket Maso’: Rp 5.000'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/pantaicamplong.html': {
+                h1: 'Pantai Camplong',
+                sub: 'Sala sèttong pasèsèr palèng èndhâ è Sampang, nyadiyaaghi alam sè tennang bân kegiatan seru.',
+                h2: 'Parkara Pantai Camplong',
+                p1: 'Pantai Camplong panèka kennengngan wisata populer è Sampang, Madhurâ, sè èkennal kalabân beddhi potè sè alos bân aèng tasè’ sè bhersè. Èkelèlèngè ka’-bhungka’an cemara sè rambun, pasèsèr ka’dinto sejjuk bân nyaman.',
+                p2: 'Pengunjung bisa alangngoy, amain beddhi, otabâ toju’ ngoladhi mataarè terbenam è Selat Madhurâ. Fasilitas bârung, toilet, bân parkir cokop lengkap.',
+                metas: ['Kennengngan: Camplong, Sampang', 'Rating: 4.5/5', 'Kategori: Pasèsèr, Kalowarga', 'Tiket Maso’: Rp 10.000'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/pulaumandangin.html': {
+                h1: 'Polo Mandangin',
+                sub: 'Polo kènè’ sè tennang kalabân kaoḍi’ân para majâng asli Madhurâ bân pasèsèr sè ghi’ alami.',
+                h2: 'Parkara Polo Mandangin',
+                p1: 'Polo Mandangin bâdâ è lao’na Sampang, nyadiyaaghi pengalaman langsung kaoḍi’ân masyarakat majâng Madhurâ. Aèng tasè’na bhersè bân pasèsèrra tennang, jhâu dâri rammèna kotta.',
+                p2: 'Pengunjung bisa akanca kalabân para majâng lokal bân nyicipi kakanan tasè’ sè ghi’ segger langsung dâri polo.',
+                metas: ['Kennengngan: Sampang', 'Rating: 4.6/5', 'Kategori: Pasèsèr, Bhudhâjâ, Alam', 'Tiket Maso’: Gratis (ongkos parao)'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'wisata/sampangwaterpark.html': {
+                h1: 'Sampang Water Park',
+                sub: 'Taman wisata aèng palèng rajâ è Sampang kalabân kolam bân wahana kaangghuy sadhâjâ omor.',
+                h2: 'Parkara Sampang Water Park',
+                p1: 'Sampang Water Park panèka destinasi favorit kalowarga sè nyadiyaaghi bânnya’ kolam renang, seluncuran aèng, kolam ombâ’, bân kennengngan amain na’-kana’.',
+                p2: 'Kennengngan sè bhersè bân fasilitas lengkap aghâbây taman ka’dinto cocok kaangghuy liburan ahèr pekan kalowarga.',
+                metas: ['Kennengngan: Kotta Sampang', 'Rating: 4.3/5', 'Kategori: Kalowarga, Wisata Aèng', 'Tiket Maso’: Rp 30.000'],
+                back: 'Abâli ka Kennengngan Wisata'
+            },
+            'kuliner/bebeksinjay.html': {
+                h1: 'Bebek Sinjay',
+                sub: 'Ètèk ghurèng kalabân bumbhu rempah khas Madhurâ, èsajiyaghi kalabân sambhâl pencit sè peddhis.',
+                h2: 'Parkara Bebek Sinjay',
+                p1: 'Bebek Sinjay panèka sala sèttong kulinèr legendaris dâri Madhurâ sè cè’ èkalèburi, tamaso’ è Sampang. Ètèk ghurèng panèka rènnyah è lowar tapè empo’ è dâlem, kalabân bumbhu rempah sè nyerep, nasè’ anga’, serundeng nyior, bân sambhâl pao ngodâ.',
+                p2: 'Rassana sè ghurih bân peddhis segger narèk bânnya’ pengunjung dâri man-dimman daèrah. Jhâ’ kaloppaè nyicipi bâkto bâdâ è Sampang.',
+                metas: ['Kennengngan: Khas Madhurâ', 'Rating: 4.5/5', 'Kategori: Dhâghing, Peddhis', 'Arghâ: Molaè Rp 25.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/kueladrang.html': {
+                h1: 'Kue Ladrang',
+                sub: 'Jhâjhân ghurèng rènnyah khas Sampang sè cocok kaangghuy camilan bân olè-olè.',
+                h2: 'Parkara Kue Ladrang',
+                p1: 'Kue Ladrang panèka jhâjhân tradisional abhânto’ stik ghurèng sè èbumbhui bhâbâng potè ghurih otabâ ghulâ mèra. Rènnyah bân wângi, pas èdhâ’âr sareng tè otabâ kopi.',
+                p2: 'Èkalèburi na’-kana’ kantos orèng towa, Kue Ladrang segghut èghibâ molè dhâddhi olè-olè khas Sampang.',
+                metas: ['Kennengngan: Khas Sampang', 'Rating: 4.4/5', 'Kategori: Jhâjhân, Tradisional', 'Arghâ: Molaè Rp 10.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/lenolen.html': {
+                h1: 'Len Olen',
+                sub: 'Jhâjhân pasar khas Sampang sè kenyal, manès, bân ngangghuy nyior parod.',
+                h2: 'Parkara Len Olen',
+                p1: 'Len Olen panèka kakanan tradisional khas Sampang dâri adonan sabbhreng otabâ tèla sè èghurèng kantos kenyal, lajhu èberri’ ghulâ mèra cair bân nyior parod.',
+                p2: 'Segghut ètemmo è pasar tradisional bâkto lagghu, Len Olen nyadiyaaghi rassa tradisional Madhurâ sè èkerrongè.',
+                metas: ['Kennengngan: Khas Sampang', 'Rating: 4.6/5', 'Kategori: Jhâjhân, Tradisional', 'Arghâ: Molaè Rp 5.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/lontongcampur.html': {
+                h1: 'Lontong Campor',
+                sub: 'Lontong kalabân ghângan, tellor, bân tahu dâlem kowa santan bumbhu kacang sè ghurih.',
+                h2: 'Parkara Lontong Campor',
+                p1: 'Lontong Campor panèka kakanan rakyat khas Sampang sè nyampor èrèsan lontong, toge, tahu ghurèng, bân tellor rebus, èsiram kowa santan bân bumbhu kacang.',
+                p2: 'Perpaduan rassa ghurih bân segger aghâbây hidangan ka’dinto pas kaangghuy ngakan sèyang otabâ malem.',
+                metas: ['Kennengngan: Khas Sampang', 'Rating: 4.2/5', 'Kategori: Lontong, Tradisional', 'Arghâ: Molaè Rp 15.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/nasikobel.html': {
+                h1: 'Nasi Kobel',
+                sub: 'Kakanan tradisional para majâng Sampang kalabân jhuko’ asin, sambhâl trasi, bân lalapan.',
+                h2: 'Parkara Nasi Kobel',
+                p1: 'Nasi Kobel ncerminaghi kaoḍi’ân pasèsèr para majâng Sampang. Nasè’ anga’ èsajiyaghi kalabân jhuko’ asin rènnyah, sambhâl trasi sè peddhis, bân tèmon otabâ kemangi.',
+                p2: 'Camporan rassa ghurih, accèn, peddhis, bân segger dhâddhiaghi Nasi Kobel kulinèr pasèsèr sè wâjib ècicipi.',
+                metas: ['Kennengngan: Khas Sampang', 'Rating: 4.4/5', 'Kategori: Nasè’, Jhuko’, Tradisional', 'Arghâ: Molaè Rp 15.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/nasiserpang.html': {
+                h1: 'Nasi Serpang',
+                sub: 'Nasè’ pasèsèr Sampang kalabân bânnya’ laok hasèl tasè’ bumbhu rempah bân sambhâl peddhis.',
+                h2: 'Parkara Nasi Serpang',
+                p1: 'Nasi Serpang panèka hidangan pasèsèr sè soghi rassa, èsajiyaghi kalabân macem-macem hasèl tasè’ akadhi jhuko’, cumi, odâng, bân kerang bumbhu Madhurâ sarta sambhâl trasi.',
+                p2: 'Sabbhân piring ngambhâraghi kasoghiyân tasè’ Sampang dâlem sèttong sajhian.',
+                metas: ['Kennengngan: Khas Sampang', 'Rating: 4.3/5', 'Kategori: Nasè’, Hasèl Tasè’, Peddhis', 'Arghâ: Molaè Rp 25.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/satemadura.html': {
+                h1: 'Satè Madhurâ',
+                sub: 'Satè bhâkar kalabân bumbhu kacang sè ghurih, lontong, bân èrèsan bhâbâng mèra.',
+                h2: 'Parkara Satè Madhurâ',
+                p1: 'Satè Madhurâ panèka sala sèttong kulinèr palèng terkenal dâri Madhurâ tamaso’ Sampang. Dhâghing ajâm otabâ embè’ èbhâkar è attas areng bân èsiram bumbhu kacang sè kental bân kecap manès.',
+                p2: 'Aroma bhâkar bân rempahna aghâbây Satè Madhurâ dhâddhi pangalaman kulinèr sè ta’ bisa èkaloppaè.',
+                metas: ['Kennengngan: Khas Madhurâ', 'Rating: 4.8/5', 'Kategori: Dhâghing Bhâkar, Tradisional', 'Arghâ: Molaè Rp 20.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'kuliner/sotomadura.html': {
+                h1: 'Soto Madhurâ',
+                sub: 'Soto kowa konèng sè wângi rempah kalabân dhâghing empo’, toge, so’on, bân tellor.',
+                h2: 'Parkara Soto Madhurâ',
+                p1: 'Soto Madhurâ èkennal kalabân kowa konèng sè benning bân wângi konnyè’, laos, sarta rempah Madhurâ, èsajiyaghi kalabân dhâghing sapè otabâ ajâm, toge, so’on, bân bhâbâng ghurèng.',
+                p2: 'Anga’ bân nyegeraghi è bhân-sabbhân bâkto, pas èdhâ’âr lagghu kantos malem.',
+                metas: ['Kennengngan: Khas Madhurâ', 'Rating: 4.7/5', 'Kategori: Soto, Dhâghing, Tradisional', 'Arghâ: Molaè Rp 18.000'],
+                back: 'Abâli ka Kulinèr Khas'
+            },
+            'sejarah/astatinggi.html': {
+                h1: 'Asta Tinggi',
+                sub: 'Kompleks makam karaton para rato Madhurâ dâri dinasti Cakraningrat kalabân arsitèktur bâto sè megah.',
+                h2: 'Parkara Asta Tinggi',
+                p1: 'Asta Tinggi panèka kompleks pemakaman karaton kona sè ncerminaghi kasèniyân arsitèktur bân warisân karajaan Madhurâ. Gapura okèr bâto bân makam megah noddhuaghi kaahlian jhaman lambâ’.',
+                p2: 'Salaèn nilai sajhârâna, Asta Tinggi jhughân dhâddhi kennengngan ziarah sè tennang kaangghuy ngennal sajhârâ karaton Madhurâ.',
+                metas: ['Kennengngan: Madhurâ', 'Periode: Abad ka-17 – ka-19', 'Kategori: Sajhârâ, Makam Karaton, Bhudhâjâ', 'Tiket Maso’: Gratis (infak sukarela)'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/makampangerantjakraningrat.html': {
+                h1: 'Makam Pangeran Tjakraningrat',
+                sub: 'Makam asajhârâ pangeran Madhurâ sè ajhâsa rajâ dâlem panyebârân Islam bân pamarènta’an.',
+                h2: 'Parkara Makam Pangeran Tjakraningrat',
+                p1: 'Makam Pangeran Tjakraningrat panèka situs warisân penting è Sampang kaangghuy ngormati tokoh bhângsawan sè berjasa dâlem dakwah Islam bân pamajhuân daèrah.',
+                p2: 'Arsitèktur khas bân carèta sajhârâna aberri’ pangataoan berharga parkara masa lambâ’ Sampang.',
+                metas: ['Kennengngan: Sampang', 'Periode: Abad ka-17', 'Kategori: Sajhârâ, Makam, Warisân', 'Tiket Maso’: Gratis (infak sukarela)'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/makamratuibu.html': {
+                h1: 'Makam Rato Èbhu Sampang',
+                sub: 'Kennengngan ziarah sajhârâ sè èhormati bân soghi nilai spiritual sarta bhudhâjâ.',
+                h2: 'Parkara Makam Rato Èbhu Sampang',
+                p1: 'Makam Rato Èbhu (Syarifah Ambami) è Madegen, Sampang, panèka sala sèttong kennengngan ziarah palèng èhormati è Madhurâ, ngormati tokoh sè berpengaruh dâlem panyebârân Islam.',
+                p2: 'Suasana sè tennang bân arsitèktur makam khas Madhurâ aghâbây peziarah dâteng kaangghuy adu’a bân ngormati lèluhur.',
+                metas: ['Kennengngan: Madegen, Sampang', 'Periode: Abad ka-17', 'Kategori: Sajhârâ, Religi, Makam', 'Tiket Maso’: Gratis (infak sukarela)'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/masjidjamisampang.html': {
+                h1: "Masjid Jami' Sampang",
+                sub: 'Masjid palèng towa è Sampang sè èbangun abad ka-17 kalabân arsitèktur khas Madhurâ.',
+                h2: "Parkara Masjid Jami' Sampang",
+                p1: "Masjid Jami' Sampang panèka sala sèttong bangunan religi palèng towa bân penting è kabupatèn ka’dinto. Èbangun abad ka-17, masjid panèka dhâddhi bukte perkembangan Islam è Madhurâ.",
+                p2: 'Samangkèn pagghun dhâddhi pusat ibâdhâ, kompolan warga, bân warisân bhudhâjâ odhi’ è tengah Kotta Sampang.',
+                metas: ['Kennengngan: Pusat Sampang', 'Èpaddhek: Abad ka-17', 'Kategori: Sajhârâ, Religi', 'Tiket Maso’: Gratis'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/monumenperjuangan.html': {
+                h1: 'Monumen Perjuangan Sampang',
+                sub: 'Monumen kaangghuy maènga’ kabanèyan masyarakat Sampang dâlem abèla kamardhika’an Indonesia.',
+                h2: 'Parkara Monumen Perjuangan Sampang',
+                p1: 'Monumen Perjuangan Sampang ngambhâraghi semangat bân pengorbanan para pahlawan lokal ngalawan penjajah. Bhânto’ tombâk kalabân unsur Islam noddhuaghi jati diri masyarakat Madhurâ.',
+                p2: 'Manjheng è pusat kotta, monumen ka’dinto dhâddhi sarana èdukasi sajhârâ bân kennengngan upacara kamardhika’an.',
+                metas: ['Kennengngan: Pusat Sampang', 'Èbangun: Saellana Mardhika (1950-an)', 'Kategori: Sajhârâ, Monumen', 'Tiket Maso’: Gratis'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/rumahadatmadura.html': {
+                h1: 'Roma Adhât Madhurâ',
+                sub: 'Arsitèktur tradisional Madhurâ sè ncerminaghi kearifan lokal bân kakraban kalowarga rajâ.',
+                h2: 'Parkara Roma Adhât Madhurâ',
+                p1: 'Roma Adhât Madhurâ (Tanean Lanjhang) nunjhuaghi falsafah lokal lèbât struktur kaju, atap tradisional, bân okèran khas sè èsoson ngalèlèngè tanèyan lanjhâng bân langghâr.',
+                p2: 'Roma adhât sè ghi’ tajâgâ è Sampang aberri’ ghâmbhâran nyata cara odhi’ kalowarga Madhurâ sè rukun.',
+                metas: ['Kennengngan: Sampang', 'Periode: Tradisional (Abad ka-18 – Samangkèn)', 'Kategori: Bhudhâjâ, Arsitèktur', 'Tiket Maso’: Gratis'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/situsbabarantrunojoyo.html': {
+                h1: 'Situs Pababaran Trunojoyo',
+                sub: 'Situs asajhârâ kennengngan lahèrra pahlawan nasional Madhurâ Raden Trunojoyo.',
+                h2: 'Parkara Situs Pababaran Trunojoyo',
+                p1: 'Bâdâ è Aeng Sareh, Sampang, Situs Pababaran Trunojoyo kaèthè’aghi kalabân kalahèran bân parjuwângan Pangeran Trunojoyo è abad ka-17 ngalawan penjajahan.',
+                p2: 'Kalabân bâto-bâto sajhârâ sè èjâgâ, situs ka’dinto dhâddhi lambhâng kabanèyan orèng Madhurâ.',
+                metas: ['Kennengngan: Aeng Sareh, Sampang', 'Periode: Abad ka-17', 'Kategori: Sajhârâ, Arkeologi, Pahlawan', 'Tiket Maso’: Gratis'],
+                back: 'Abâli ka Situs Sajhârâ'
+            },
+            'sejarah/wamassampang.html': {
+                h1: 'Wamas Sampang (Wisata Arsip)',
+                sub: 'Galeri arsip sajhârâ umum sè nyèmpen warisân bhudhâjâ bân dokumèn Sampang.',
+                h2: 'Parkara Wamas Sampang',
+                p1: 'WAMAS (Wisata Arsip Masyarakat Sampang) nyadiyaaghi galeri arsip digital E-GASS è adâ’na Kantor Arsip Sampang, nampilaghi catetan sajhârâ lokal kalabân cara modèren.',
+                p2: 'Pengunjung bisa ngoladhi foto-foto kona bân dokumèn penting sè nyarètaaghi parjhâlânan sosial bân bhudhâjâ Sampang.',
+                metas: ['Kennengngan: Pusat Sampang', 'Kategori: Sajhârâ, Bhudhâjâ, Èdukasi', 'Tiket Maso’: Rp 5.000'],
+                back: 'Abâli ka Situs Sajhârâ'
+            }
         }
     };
 
@@ -1347,14 +1727,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     let currentLang = 'id';
+    let autoLangApplied = false;
     try {
         const savedLang = localStorage.getItem(LANG_KEY);
-        if (savedLang && TRANSLATIONS[savedLang]) currentLang = savedLang;
+        if (savedLang && TRANSLATIONS[savedLang]) {
+            currentLang = savedLang;
+        } else {
+            // Kunjungan pertama: ikuti bahasa perangkat bila tersedia (ID / EN / AR / ZH)
+            const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'id'];
+            const guess = String(prefs[0] || 'id').slice(0, 2).toLowerCase();
+            if (TRANSLATIONS[guess] && guess !== 'id') { currentLang = guess; autoLangApplied = true; }
+        }
     } catch (e) { /* abaikan */ }
 
     let currentActivePin = 'camplong';
     let currentDictTab = 'umum';
     let currentGuideTab = 'rute';
+    let planView = 'list'; // 'list' | 'itinerary'
 
     function getSavedPlan() {
         try {
@@ -1380,6 +1769,7 @@ document.addEventListener('DOMContentLoaded', function () {
         else list.push(itemData);
         savePlan(list);
         syncPlanUI();
+        notifyPlanChange(idx < 0, itemData);
         return idx < 0;
     }
 
@@ -1408,6 +1798,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <option value="en">EN • English</option>
                 <option value="ar">AR • العربية</option>
                 <option value="zh">ZH • 中文</option>
+                <option value="mad">MAD • Madura</option>
             </select>
             <button type="button" class="header-action-btn" id="openSearchBtn" aria-label="Cari seluruh konten">
                 <i class="fas fa-search"></i>
@@ -1763,35 +2154,48 @@ document.addEventListener('DOMContentLoaded', function () {
         return dict ? { title: dict.title, cat: dict.cat } : { title: item.title, cat: item.tag };
     }
 
-    function renderSearchResults(query) {
-        const q = query.trim().toLowerCase();
-        const matches = q === ''
-            ? CATALOG.slice(0, 6)
-            : CATALOG.filter(item => {
-                const locText = getLocalizedCardText(item);
-                return (
-                    item.title.toLowerCase().includes(q) ||
-                    locText.title.toLowerCase().includes(q) ||
-                    item.group.toLowerCase().includes(q) ||
-                    item.tag.toLowerCase().includes(q) ||
-                    item.loc.toLowerCase().includes(q)
-                );
-            });
+    let searchActiveIndex = -1;
 
+    function renderSearchResults(query) {
         const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
-        if (matches.length === 0) {
-            globalSearchResults.innerHTML = `<p style="padding:18px 0;color:#666;text-align:center;">${t.emptySearch}</p>`;
+        const z = tz();
+        const q = normalizeText(query);
+        let list;
+        let heading = '';
+
+        if (q === '') {
+            const viewed = getViewed().map(p => CATALOG.find(i => i.path === p)).filter(Boolean).slice(0, 5);
+            list = viewed.length ? viewed : CATALOG.slice(0, 6);
+            heading = viewed.length ? z.search.recent : z.search.suggested;
+        } else {
+            const tokens = q.split(/\s+/).filter(Boolean);
+            list = CATALOG.map((item, idx) => {
+                const loc = getLocalizedCardText(item);
+                const grp = (t.groups && t.groups[item.group]) || item.group;
+                const title = normalizeText(`${item.title} ${loc.title}`);
+                const hay = normalizeText([item.title, loc.title, item.group, grp, item.tag, loc.cat, item.loc].join(' '));
+                if (!tokens.every(tk => hay.includes(tk))) return null;
+                let score = 0;
+                if (title.startsWith(tokens[0])) score += 3;
+                if (tokens.every(tk => title.includes(tk))) score += 2;
+                return { item, score, idx };
+            }).filter(Boolean).sort((a, b) => b.score - a.score || a.idx - b.idx).map(x => x.item);
+        }
+
+        searchActiveIndex = -1;
+        if (list.length === 0) {
+            globalSearchResults.innerHTML = `<p class="search-empty">${t.emptySearch}</p>`;
             return;
         }
 
-        globalSearchResults.innerHTML = matches.map(item => {
+        globalSearchResults.innerHTML = (heading ? `<p class="search-section-label">${escHtml(heading)}</p>` : '') + list.map((item, i) => {
             const locText = getLocalizedCardText(item);
             const grpLabel = (t.groups && t.groups[item.group]) || item.group;
             return `
-                <a href="${pathPrefix}${item.path}" class="search-result-item">
+                <a href="${pathPrefix}${item.path}" class="search-result-item" id="sr-${i}" role="option" aria-selected="false">
                     <div>
                         <span class="search-result-tag">${grpLabel} • ${locText.cat}</span>
-                        <h4>${locText.title}</h4>
+                        <h4>${highlightText(locText.title, query)}</h4>
                     </div>
                     <span class="search-result-loc"><i class="fas fa-map-marker-alt"></i> ${item.loc}</span>
                 </a>
@@ -1801,6 +2205,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function openSearchModal() {
         searchModal.classList.add('open');
+        if (globalSearchInput) globalSearchInput.value = '';
         renderSearchResults('');
         setTimeout(() => globalSearchInput && globalSearchInput.focus(), 50);
     }
@@ -1860,7 +2265,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 : `<i class="far fa-bookmark"></i> <span>${t.detailUI.save}</span>`;
         }
 
-        if (saved.length === 0) {
+        if (planView === 'itinerary' && saved.length > 0) {
+            planDrawerBody.innerHTML = renderItineraryHTML(saved, t);
+        } else if (saved.length === 0) {
             planDrawerBody.innerHTML = `<div class="plan-empty">${t.planEmpty}</div>`;
         } else {
             planDrawerBody.innerHTML = saved.map(item => {
@@ -1887,6 +2294,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             });
         }
+
+        refreshPlannerFromPlan();
     }
 
     function openPlanDrawer() {
@@ -1908,7 +2317,9 @@ document.addEventListener('DOMContentLoaded', function () {
         copyPlanBtn.addEventListener('click', () => {
             const saved = getSavedPlan();
             if (saved.length === 0) return;
-            const summary = saved.map((it, i) => `${i + 1}. ${getLocalizedCardText(it).title} (${it.loc})`).join('\n');
+            const summary = planView === 'itinerary'
+                ? buildItineraryText(saved)
+                : saved.map((it, i) => `${i + 1}. ${getLocalizedCardText(it).title} (${it.loc})`).join('\n');
             if (navigator.clipboard) navigator.clipboard.writeText(summary);
             const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
             copyPlanBtn.innerHTML = `<i class="fas fa-check"></i> <span>${t.detailUI.copied}</span>`;
@@ -1945,7 +2356,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const navLinks = document.querySelectorAll('#nav-menu li a');
         if (!isDetailPage && navLinks.length >= 7) {
-            navLinks.forEach((a, i) => { if (t.nav[i]) a.textContent = t.nav[i]; });
+            const NAV_INDEX = { '#home': 0, '#wisata': 1, '#kuliner': 2, '#sejarah': 3, '#budaya': 4, '#peta': 5, '#tentang': 6 };
+            navLinks.forEach(a => {
+                const k = NAV_INDEX[a.getAttribute('href')];
+                if (k !== undefined && t.nav[k]) a.textContent = t.nav[k];
+            });
         } else if (isDetailPage && navLinks.length >= 5) {
             const detailNavMap = [t.nav[0], t.nav[1], t.nav[2], t.nav[3], t.nav[6]];
             navLinks.forEach((a, i) => { if (detailNavMap[i]) a.textContent = detailNavMap[i]; });
@@ -2194,6 +2609,401 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         syncPlanUI();
+        applyExtraLanguage();
+        applySuramaduLanguage(lang);
+    }
+
+    const SURAMADU_I18N = {
+        id: {
+            kicker: 'Sejarah & Konektivitas Madura',
+            title: 'Jembatan Suramadu: Sebelum & Sesudahnya',
+            lead: 'Mengenal perjuangan masyarakat Madura menyeberangi Selat Madura sebelum adanya jembatan, hingga berdirinya Jembatan Suramadu yang menghubungkan Jawa dan Madura.',
+            badge: 'Ikon Penghubung Jawa – Madura',
+            heroTitle: 'Jembatan Nasional Suramadu (5.438 Meter)',
+            heroDesc: 'Membentang megah di atas Selat Madura sejak 2009, memangkas waktu penyeberangan dari berjam-jam menjadi hanya ± 10–15 menit.',
+            tabs: ['Sebelum Ada Suramadu', 'Sejarah Jembatan Suramadu', 'Dampak Bagi Madura'],
+            panels: {
+                sebelum: {
+                    h3: 'Era Perahu Layar & Feri Ujung–Kamal',
+                    ps: [
+                        'Sebelum Jembatan Suramadu diresmikan pada 2009, satu-satunya jalur penghubung utama antara Pulau Madura dan Pulau Jawa (Surabaya) adalah melalui jalur laut di Selat Madura. Pada masa lampau, masyarakat menggunakan perahu tradisional (perahu tambangan dan perahu layar) untuk menyeberang membawa hasil bumi, ternak, dan barang dagangan.',
+                        'Memasuki era modern, penyeberangan bertumpu pada Kapal Feri Pelabuhan Ujung (Surabaya) – Pelabuhan Kamal (Bangkalan). Meski menjadi urat nadi ekonomi, perjalanan ini sering kali memakan waktu berjam-jam karena antrean kendaraan yang mengular panjang—terutama saat musim mudik Lebaran atau hari libur.'
+                    ],
+                    hls: [
+                        ['Antrean Panjang', 'Penyeberangan feri memakan waktu 30–45 menit di laut, belum termasuk antrean 1–4 jam saat padat.'],
+                        ['Bergantung Cuaca', 'Saat ombak besar atau angin kencang di Selat Madura, pelayaran kerap ditunda demi keselamatan.'],
+                        ['Geliat Ekonomi Kamal', 'Pelabuhan Kamal dulunya sangat ramai oleh pedagang asongan, warung makan, dan jasa transportasi lokal.']
+                    ],
+                    cardTitle: 'Perbandingan Penyeberangan',
+                    rows: [
+                        ['Moda Utama', 'Perahu & Kapal Feri Ujung–Kamal'],
+                        ['Waktu Tempuh', '45 menit – 4 jam (termasuk antre)'],
+                        ['Operasional', 'Terjadwal & terpengaruh cuaca'],
+                        ['Akses ke Sampang', '± 3 – 4,5 jam dari Surabaya']
+                    ]
+                },
+                sejarah: {
+                    h3: 'Dari Gagasan 1960-an hingga Jembatan Terpanjang',
+                    ps: [
+                        'Gagasan menghubungkan Pulau Jawa dan Madura sudah muncul sejak tahun 1960-an oleh Prof. Dr. Ir. Sedyatmo (tokoh konstruksi Indonesia), dan kembali menguat pada era 1990-an. Setelah sempat tertunda akibat krisis moneter 1997–1998, proyek ini akhirnya resmi dimulai.',
+                        'Pembangunan fisik dimulai dengan peletakan batu pertama oleh Presiden Megawati Soekarnoputri pada 20 Agustus 2003. Dengan panjang total 5.438 meter, Jembatan Suramadu (Surabaya–Madura) terdiri dari jalan layang, jembatan penghubung, dan bentang utama bertipe cable-stayed setinggi 140 meter yang memungkinkan kapal besar melintas di bawahnya.'
+                    ],
+                    hls: [
+                        ['10 Juni 2009', 'Resmi dibuka oleh Presiden Susilo Bambang Yudhoyono sebagai jembatan terpanjang di Indonesia saat itu.'],
+                        ['Gratis Sejak 2018', 'Pada 27 Oktober 2018, tarif tol Jembatan Suramadu resmi dihapuskan untuk mendorong ekonomi Madura.']
+                    ],
+                    cardTitle: 'Linimasa Sejarah Suramadu',
+                    timeline: [
+                        ['1960-an', 'Gagasan awal jembatan Jawa–Madura dicetuskan oleh Prof. Sedyatmo.'],
+                        ['2003', 'Peletakan batu pertama pembangunan Jembatan Suramadu (20 Agustus 2003).'],
+                        ['2009', 'Peresmian Jembatan Suramadu sepanjang 5,4 km (10 Juni 2009).'],
+                        ['2018', 'Pembebasan tarif tol menjadi jembatan non-tol (27 Oktober 2018).']
+                    ]
+                },
+                dampak: {
+                    h3: 'Transformasi Ekonomi, Wisata & Mobilitas',
+                    ps: [
+                        'Hadirnya Jembatan Suramadu mengubah wajah konektivitas Pulau Madura secara drastis. Masyarakat Madura yang bekerja, bersekolah, atau berdagang di Surabaya kini dapat melintas 24 jam penuh hanya dalam waktu sekitar 10–15 menit melewati jembatan.',
+                        'Bagi Kabupaten Sampang dan wilayah Madura lainnya, akses yang semakin mudah mendorong pertumbuhan sektor pariwisata, kuliner, dan distribusi hasil bumi seperti garam, tembakau, serta produk UMKM khas Madura ke pasar yang lebih luas.'
+                    ],
+                    hls: [
+                        ['24 Jam Tanpa Antre', 'Mobilitas warga dan logistik tidak lagi terhambat jadwal kapal maupun cuaca laut.'],
+                        ['Wisata Sampang Makin Dekat', 'Wisatawan dari Surabaya kini bisa mencapai Pantai Camplong atau Air Terjun Toroan dalam 2–2,5 jam.']
+                    ],
+                    cardTitle: 'Fakta Singkat Suramadu',
+                    rows: [
+                        ['Panjang Total', '5.438 Meter (5,4 km)'],
+                        ['Lebar Jembatan', '± 30 Meter (4 lajur + jalur motor)'],
+                        ['Tinggi Pilon', '140 Meter (Cable-Stayed)'],
+                        ['Tarif Melintas', 'Gratis (Non-Tol sejak 2018)']
+                    ]
+                }
+            }
+        },
+        en: {
+            kicker: 'History & Madura Connectivity',
+            title: 'Suramadu Bridge: Before & After',
+            lead: 'Discover how Madurese people crossed the Madura Strait before the bridge existed, and the history of the Suramadu Bridge linking Java and Madura.',
+            badge: 'Java – Madura Landmark',
+            heroTitle: 'Suramadu National Bridge (5,438 Meters)',
+            heroDesc: 'Spanning across the Madura Strait since 2009, cutting crossing time from hours down to just ± 10–15 minutes.',
+            tabs: ['Before Suramadu', 'Suramadu Bridge History', 'Impact on Madura'],
+            panels: {
+                sebelum: {
+                    h3: 'Sailing Boats & Ujung–Kamal Ferry Era',
+                    ps: [
+                        'Before the Suramadu Bridge opened in 2009, the only main link between Madura Island and Java (Surabaya) was across the Madura Strait by sea. Historically, locals relied on traditional wooden sailboats (perahu tambangan) to carry crops, livestock, and goods.',
+                        'Later, crossings depended on the Ujung (Surabaya) – Kamal (Bangkalan) Ferry. While vital to the economy, trips often took hours due to long vehicle queues—especially during holidays and Eid homecomings.'
+                    ],
+                    hls: [
+                        ['Long Queues', 'The ferry crossing took 30–45 minutes at sea, plus 1–4 hours waiting in peak traffic queues.'],
+                        ['Weather Dependent', 'Rough waves and strong winds in the Madura Strait frequently delayed sailings for safety.'],
+                        ['Bustling Kamal Port', 'Kamal Harbor was once lively with street vendors, food stalls, and local transport services.']
+                    ],
+                    cardTitle: 'Crossing Comparison',
+                    rows: [
+                        ['Main Transport', 'Traditional Boats & Ujung–Kamal Ferry'],
+                        ['Travel Time', '45 mins – 4 hours (including queue)'],
+                        ['Operation', 'Scheduled & weather-dependent'],
+                        ['Access to Sampang', '± 3 – 4.5 hours from Surabaya']
+                    ]
+                },
+                sejarah: {
+                    h3: 'From a 1960s Idea to Indonesia’s Longest Bridge',
+                    ps: [
+                        'The idea of linking Java and Madura dates back to the 1960s by Prof. Dr. Ir. Sedyatmo and gained momentum in the 1990s. After delays from the 1997–1998 monetary crisis, construction officially began.',
+                        'Groundbreaking was led by President Megawati Soekarnoputri on August 20, 2003. Spanning 5,438 meters, the Suramadu Bridge features approach viaducts and a 140-meter-high cable-stayed main span allowing large ships to pass beneath.'
+                    ],
+                    hls: [
+                        ['June 10, 2009', 'Officially inaugurated by President Susilo Bambang Yudhoyono as Indonesia’s longest bridge at the time.'],
+                        ['Toll-Free Since 2018', 'On October 27, 2018, bridge tolls were abolished to boost Madura’s local economy.']
+                    ],
+                    cardTitle: 'Suramadu Historical Timeline',
+                    timeline: [
+                        ['1960s', 'Initial concept of a Java–Madura bridge proposed by Prof. Sedyatmo.'],
+                        ['2003', 'Groundbreaking ceremony for Suramadu Bridge (August 20, 2003).'],
+                        ['2009', 'Official opening of the 5.4 km Suramadu Bridge (June 10, 2009).'],
+                        ['2018', 'Bridge made completely toll-free (October 27, 2018).']
+                    ]
+                },
+                dampak: {
+                    h3: 'Economic, Tourism & Mobility Transformation',
+                    ps: [
+                        'The Suramadu Bridge dramatically transformed Madura’s connectivity. Commuters, students, and traders traveling between Madura and Surabaya can now cross 24/7 in just 10–15 minutes.',
+                        'For Sampang Regency and neighboring regions, smoother access accelerates tourism, culinary visits, and the distribution of local salt, tobacco, and SME products to wider markets.'
+                    ],
+                    hls: [
+                        ['24/7 Without Queues', 'Daily travel and logistics are no longer restricted by ferry schedules or sea weather.'],
+                        ['Sampang Closer Than Ever', 'Visitors from Surabaya can reach Camplong Beach or Toroan Waterfall in 2–2.5 hours.']
+                    ],
+                    cardTitle: 'Suramadu Quick Facts',
+                    rows: [
+                        ['Total Length', '5,438 Meters (5.4 km)'],
+                        ['Bridge Width', '± 30 Meters (4 car lanes + bike lanes)'],
+                        ['Pylon Height', '140 Meters (Cable-Stayed)'],
+                        ['Toll Fee', 'Free (Toll-free since 2018)']
+                    ]
+                }
+            }
+        },
+        ar: {
+            kicker: 'تاريخ وربط جزيرة مادورا',
+            title: 'جسر سورامادو: قبل وبعد',
+            lead: 'تعرّف على معاناة سكان مادورا في عبور مضيق مادورا قبل الجسر، وتاريخ بناء جسر سورامادو الذي يربط جاوة بمادورا.',
+            badge: 'معلم يربط جاوة – مادورا',
+            heroTitle: 'جسر سورامادو الوطني (5,438 مترًا)',
+            heroDesc: 'يمتد فوق مضيق مادورا منذ عام 2009، ليختصر وقت العبور من ساعات إلى ± 10–15 دقيقة فقط.',
+            tabs: ['قبل جسر سورامادو', 'تاريخ جسر سورامادو', 'الأثر على مادورا'],
+            panels: {
+                sebelum: {
+                    h3: 'عصر القوارب الشراعية وعبّارات أوجونغ–كامال',
+                    ps: [
+                        'قبل افتتاح جسر سورامادو عام 2009، كان البحر عبر مضيق مادورا هو الطريق الرئيسي الوحيد بين جزيرة مادورا وجزيرة جاوة (سورابايا). قديمًا، اعتمد السكان على القوارب التقليدية لنقل المحاصيل والمواشي والبضائع.',
+                        'في العصر الحديث، اعتمد التنقل على عبّارات ميناء أوجونغ (سورابايا) – ميناء كمال (بانغالان). ورغم أهميتها الاقتصادية، كانت الرحلة تستغرق ساعات طويلة بسبب طوابير المركبات، خاصة في المواسم والأعياد.'
+                    ],
+                    hls: [
+                        ['طوابير طويلة', 'تستغرق رحلة العبّارة 30–45 دقيقة بحرًا، عدا انتظار 1–4 ساعات وقت الذروة.'],
+                        ['الاعتماد على الطقس', 'عند ارتفاع الأمواج أو الرياح القوية في مضيق مادورا، تتوقف الرحلات حفاظًا على السلامة.'],
+                        ['نشاط ميناء كمال', 'كان ميناء كمال مزدحمًا بالباعة الجائلين والمطاعم ووسائل النقل المحلية.']
+                    ],
+                    cardTitle: 'مقارنة العبور قديمًا',
+                    rows: [
+                        ['الوسيلة الرئيسية', 'القوارب وعبّارة أوجونغ–كامال'],
+                        ['مدة الرحلة', '45 دقيقة – 4 ساعات (مع الانتظار)'],
+                        ['التشغيل', 'مرتبط بجدول الرحلات والطقس'],
+                        ['الوصول إلى سامبانغ', '± 3 – 4.5 ساعات من سورابايا']
+                    ]
+                },
+                sejarah: {
+                    h3: 'من فكرة في الستينيات إلى أطول جسر في إندونيسيا',
+                    ps: [
+                        'ظهرت فكرة ربط جاوة بمادورا منذ الستينيات على يد البروفيسور سيدياتمو، وتجددت في التسعينيات قبل أن تتأخر بسبب الأزمة المالية عام 1997–1998.',
+                        'بدأ البناء رسميًا بوضع حجر الأساس في 20 أغسطس 2003. يبلغ طول جسر سورامادو 5,438 مترًا ويضم جسرًا معلقًا بالكابلات بارتفاع 140 مترًا لمرور السفن الكبيرة.'
+                    ],
+                    hls: [
+                        ['10 يونيو 2009', 'افتُتح رسميًا كأطول جسر في إندونيسيا آنذاك.'],
+                        ['مجاني منذ 2018', 'في 27 أكتوبر 2018 أُلغيت رسوم المرور لدعم اقتصاد مادورا.']
+                    ],
+                    cardTitle: 'الخط الزمني لجسر سورامادو',
+                    timeline: [
+                        ['الستينيات', 'طرح البروفيسور سيدياتمو الفكرة الأولى لجسر جاوة–مادورا.'],
+                        ['2003', 'وضع حجر الأساس لبناء جسر سورامادو (20 أغسطس 2003).'],
+                        ['2009', 'افتتاح جسر سورامادو بطول 5.4 كم رسميًا (10 يونيو 2009).'],
+                        ['2018', 'إلغاء رسوم المرور ليصبح مجانيًا بالكامل (27 أكتوبر 2018).']
+                    ]
+                },
+                dampak: {
+                    h3: 'تحول اقتصادي وسياحي وحركة تنقل سريعة',
+                    ps: [
+                        'غيّر جسر سورامادو وجه التواصل في جزيرة مادورا جذريًا؛ فأصبح السكان والطلاب والتجار يعبرون إلى سورابايا على مدار 24 ساعة خلال 10–15 دقيقة فقط.',
+                        'بالنسبة لمقاطعة سامبانغ ومادورا عمومًا، ساهم الجسر في إنعاش السياحة والمأكولات وتوزيع منتجات الملح والتبغ والمشاريع الصغيرة.'
+                    ],
+                    hls: [
+                        ['24 ساعة بلا انتظار', 'لم تعد حركة السكان والبضائع مقيدة بمواعيد السفن أو أحوال البحر.'],
+                        ['سامبانغ أقرب للسياح', 'يمكن الوصول من سورابايا إلى شاطئ كامبلونغ أو شلال توروآن خلال 2–2.5 ساعة.']
+                    ],
+                    cardTitle: 'حقائق سريعة عن سورامادو',
+                    rows: [
+                        ['الطول الإجمالي', '5,438 مترًا (5.4 كم)'],
+                        ['عرض الجسر', '± 30 مترًا (4 مسارات + مسار دراجات)'],
+                        ['ارتفاع الأبراج', '140 مترًا (معلق بالكابلات)'],
+                        ['رسوم العبور', 'مجاني منذ عام 2018']
+                    ]
+                }
+            }
+        },
+        zh: {
+            kicker: '历史与马都拉交通连接',
+            title: '马都拉跨海大桥：前世与今生',
+            lead: '了解大桥建成前马都拉民众渡海的艰辛历程，以及连接爪哇与马都拉的苏拉马都大桥历史。',
+            badge: '爪哇—马都拉地标',
+            heroTitle: '苏拉马都跨海大桥（全长 5,438 米）',
+            heroDesc: '自 2009 年起横跨马都拉海峡，将原本数小时的渡海时间缩短至约 10–15 分钟。',
+            tabs: ['大桥建成前', '苏拉马都大桥历史', '对马都拉的影响'],
+            panels: {
+                sebelum: {
+                    h3: '帆船与乌戎—卡马尔轮渡时代',
+                    ps: [
+                        '在 2009 年苏拉马都大桥通车之前，马都拉岛与爪哇岛（泗水）之间唯一的交通方式是渡海。早期当地民众依靠传统木帆船运送农产品、牲畜与货物。',
+                        '进入现代后，跨海主要依赖乌戎港（泗水）至卡马尔港（邦加兰）的汽车轮渡。每逢节假日和开斋节返乡高峰，车辆排队往往长达数小时。'
+                    ],
+                    hls: [
+                        ['漫长排队', '轮渡航程约 30–45 分钟，高峰期排队候船常需 1–4 小时。'],
+                        ['受天气影响', '海峡风浪较大时，轮渡常因安全原因被迫停航或延误。'],
+                        ['卡马尔港繁华景象', '当年的卡马尔码头聚集了众多小商贩、食摊与地方客运服务。']
+                    ],
+                    cardTitle: '渡海方式对比',
+                    rows: [
+                        ['主要交通', '传统木船与乌戎–卡马尔轮渡'],
+                        ['耗时', '45 分钟 – 4 小时（含排队）'],
+                        ['运行方式', '受船期与海况天气限制'],
+                        ['前往桑邦', '从泗水出发约 3 – 4.5 小时']
+                    ]
+                },
+                sejarah: {
+                    h3: '从 1960 年代构想到印尼最长跨海大桥',
+                    ps: [
+                        '连接爪哇与马都拉的构想早在 1960 年代由工程专家 Sedyatmo 提出，并在 1990 年代重新推进，受金融危机影响一度推迟后于 2003 年正式动工。',
+                        '2003 年 8 月 20 日举行奠基仪式。大桥全长 5,438 米，主跨采用高 140 米的斜拉桥设计，可保障大型船只顺利通航。'
+                    ],
+                    hls: [
+                        ['2009 年 6 月 10 日', '正式通车，成为当时印度尼西亚最长的跨海大桥。'],
+                        ['2018 年起免费通行', '自 2018 年 10 月 27 日起取消过桥费，进一步促进马都拉经济发展。']
+                    ],
+                    cardTitle: '苏拉马都大桥历史时间线',
+                    timeline: [
+                        ['1960 年代', 'Sedyatmo 教授首次提出建设爪哇—马都拉跨海大桥构想。'],
+                        ['2003 年', '苏拉马都大桥正式奠基动工（8 月 20 日）。'],
+                        ['2009 年', '全长 5.4 公里的苏拉马都大桥正式通车（6 月 10 日）。'],
+                        ['2018 年', '正式取消收费，全面实行免费通行（10 月 27 日）。']
+                    ]
+                },
+                dampak: {
+                    h3: '经济、旅游与出行的全面跃升',
+                    ps: [
+                        '苏拉马都大桥彻底改变了马都拉的交通格局。往返泗水工作、求学和经商的民众如今可全天候 24 小时通行，过桥仅需约 10–15 分钟。',
+                        '对桑邦县及周边地区而言，便利的公路交通极大带动了海滨旅游、地道美食以及海盐、烟草和本地中小企业产品的流通。'
+                    ],
+                    hls: [
+                        ['24 小时畅行无阻', '居民出行与物流运输不再受船期和海况天气限制。'],
+                        ['桑邦旅游更便捷', '从泗水自驾 2–2.5 小时即可直达甘普隆海滩或托罗安瀑布。']
+                    ],
+                    cardTitle: '大桥速览数据',
+                    rows: [
+                        ['总长度', '5,438 米（约 5.4 公里）'],
+                        ['桥面宽度', '约 30 米（四车道 + 摩托车专用道）'],
+                        ['主塔高度', '140 米（斜拉桥结构）'],
+                        ['通行费', '免费（2018 年起免收过桥费）']
+                    ]
+                }
+            }
+        },
+        mad: {
+            kicker: 'Sajhârâ & Koneksi Madhurâ',
+            title: 'Jembatan Suramadu: Sabellunna & Saellana',
+            lead: 'Ngennal parjuwângan masyarakat Madhurâ nyebbrâng Selat Madhurâ sabellunna bâdâ jembatan, kantos manjhengnga Jembatan Suramadu sè nyambhung Jhâbâ bân Madhurâ.',
+            badge: 'Ikon Panyambhung Jhâbâ – Madhurâ',
+            heroTitle: 'Jembatan Nasional Suramadu (5.438 Mèter)',
+            heroDesc: 'Mèntang megah è attas Selat Madhurâ molaè 2009, mangkas bâkto nyebbrâng dâri ajhâm-jhâm dhâddhi pèra’ ± 10–15 mènit.',
+            tabs: ['Sabellunna Bâdâ Suramadu', 'Sajhârâ Jembatan Suramadu', 'Dampak Kaangghuy Madhurâ'],
+            panels: {
+                sebelum: {
+                    h3: 'Jhaman Parao Lajâr & Feri Ujung–Kamal',
+                    ps: [
+                        'Sabellunna Jembatan Suramadu èresmiaghi taon 2009, sèttong-sèttongnga jhâlân otama antara Polo Madhurâ bân Polo Jhâbâ (Sorbhâjâ) lèbât tasè’ Selat Madhurâ. È jhaman lambâ’, masyarakat ngangghuy parao tradisional (parao tambângan bân parao lajâr) kaangghuy ngèbâ hasèl bhumi, terna’, bân dhâghângan.',
+                        'Maso’ jhaman modèren, panyebbrângan aghântong ka Kapal Feri Palabbhuwân Ujung (Sorbhâjâ) – Palabbhuwân Kamal (Bhângkalan). Maskè dhâddhi otabâ urat nadhi èkonomi, parjhâlânan serreng abit ajhâm-jhâm polana antrean kendaraan sè lanjhâng—otamana bâkto mudik Lebaran otabâ arè libur.'
+                    ],
+                    hls: [
+                        ['Antrean Lanjhâng', 'Nyebbrâng feri abit 30–45 mènit è tasè’, ghita’ tamaso’ antre 1–4 jhâm bâkto rammè.'],
+                        ['Aghântong Cuaca', 'Bilâ ombâ’ rajâ otabâ angèn santa’ è Selat Madhurâ, pelayaran serreng ètunda demi kasalamadhân.'],
+                        ['Rammèna Èkonomi Kamal', 'Palabbhuwân Kamal lambâ’ cè’ rammèna sareng dhâghâng asongan, bârung kakanan, bân jasa angkutan lokal.']
+                    ],
+                    cardTitle: 'Parbhândhingan Panyebbrângan',
+                    rows: [
+                        ['Angkutan Otama', 'Parao & Kapal Feri Ujung–Kamal'],
+                        ['Bâkto Parjhâlânan', '45 mènit – 4 jhâm (tamaso’ antre)'],
+                        ['Operasional', 'Ajadwal & aghântong cuaca'],
+                        ['Aksès ka Sampang', '± 3 – 4,5 jhâm dâri Sorbhâjâ']
+                    ]
+                },
+                sejarah: {
+                    h3: 'Dâri Gagasan 1960-an Kantos Jembatan Palèng Lanjhâng',
+                    ps: [
+                        'Gagasan nyambhung Polo Jhâbâ bân Madhurâ ampon muncul molaè taon 1960-an sareng Prof. Dr. Ir. Sedyatmo, bân kowat polè è taon 1990-an. Saellana sempat tatunda polana krisis moneter 1997–1998, proyek panèka resmi èmolaè.',
+                        'Pambangunan fisik èmolaè kalabân peletakan bâto pertama sareng Presiden Megawati Soekarnoputri tangghâl 20 Agustus 2003. Lanjhâng totalna 5.438 mèter, Jembatan Suramadu andi’ bentang otama cable-stayed tèngghina 140 mèter sopajâ kapal rajâ bisa lèbât è bâbâna.'
+                    ],
+                    hls: [
+                        ['10 Juni 2009', 'Resmi èbukka’ sareng Presiden Susilo Bambang Yudhoyono dhâddhi jembatan palèng lanjhâng è Indonesia bâkto jarèya.'],
+                        ['Gratis Molaè 2018', 'Tangghâl 27 Oktober 2018, tarif tol Jembatan Suramadu èbhusak kaangghuy majhuaghi èkonomi Madhurâ.']
+                    ],
+                    cardTitle: 'Linimasa Sajhârâ Suramadu',
+                    timeline: [
+                        ['1960-an', 'Gagasan awal jembatan Jhâbâ–Madhurâ ècètosaghi sareng Prof. Sedyatmo.'],
+                        ['2003', 'Peletakan bâto pertama pambangunan Jembatan Suramadu (20 Agustus 2003).'],
+                        ['2009', 'Peresmian Jembatan Suramadu lanjhângnga 5,4 km (10 Juni 2009).'],
+                        ['2018', 'Pembebasan tarif tol dhâddhi jembatan gratis/non-tol (27 Oktober 2018).']
+                    ]
+                },
+                dampak: {
+                    h3: 'Kamajuwân Èkonomi, Wisata & Mobilitas',
+                    ps: [
+                        'Bâdâna Jembatan Suramadu ngobâ koneksi Polo Madhurâ kalabân sanget. Masyarakat Madhurâ sè alako, asakola, otabâ adhâghâng è Sorbhâjâ samangkèn bisa lèbât 24 jhâm pèra’ 10–15 mènit.',
+                        'Kaangghuy Kabupatèn Sampang bân wilayah Madhurâ laènna, aksès sè sajân ghâmpang nyurung sektor pariwisata, kulinèr, sarta distribusi bujâ, bhâko, bân produk UMKM Madhurâ.'
+                    ],
+                    hls: [
+                        ['24 Jhâm Ta’ Usa Antre', 'Mobilitas warga bân logistik ta’ polè kahambat jadwal kapal otabâ cuaca tasè’.'],
+                        ['Wisata Sampang Sajân Semma’', 'Wisatawan dâri Sorbhâjâ bisa napa’ ka Pantai Camplong otabâ Air Terjun Toroan dâlem 2–2,5 jhâm.']
+                    ],
+                    cardTitle: 'Fakta Singkat Suramadu',
+                    rows: [
+                        ['Lanjhâng Total', '5.438 Mèter (5,4 km)'],
+                        ['Lèbâr Jembatan', '± 30 Mèter (4 lajur + jhâlân motor)'],
+                        ['Tèngghi Pilon', '140 Mèter (Cable-Stayed)'],
+                        ['Tarif Lèbât', 'Gratis (Non-Tol molaè 2018)']
+                    ]
+                }
+            }
+        }
+    };
+
+    function applySuramaduLanguage(lang) {
+        const s = SURAMADU_I18N[lang] || SURAMADU_I18N.id;
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('suramaduKicker', s.kicker);
+        setTxt('suramaduTitle', s.title);
+        setTxt('suramaduLead', s.lead);
+        const badge = document.querySelector('.suramadu-hero-badge');
+        if (badge) badge.innerHTML = `<i class="fas fa-bridge"></i> ${escHtml(s.badge)}`;
+        const h3 = document.querySelector('.suramadu-hero-overlay h3');
+        if (h3) h3.textContent = s.heroTitle;
+        const p = document.querySelector('.suramadu-hero-overlay p');
+        if (p) p.textContent = s.heroDesc;
+        document.querySelectorAll('.suramadu-tab span').forEach((sp, i) => {
+            if (s.tabs[i]) sp.textContent = s.tabs[i];
+        });
+        Object.keys(s.panels).forEach(key => {
+            const panel = document.querySelector(`[data-suramadu-panel="${key}"]`);
+            const pd = s.panels[key];
+            if (!panel || !pd) return;
+            const ph3 = panel.querySelector('.suramadu-story h3');
+            if (ph3) {
+                const ic = ph3.querySelector('i');
+                ph3.innerHTML = `${ic ? ic.outerHTML + ' ' : ''}${escHtml(pd.h3)}`;
+            }
+            panel.querySelectorAll('.suramadu-story > p').forEach((el, i) => {
+                if (pd.ps[i]) el.textContent = pd.ps[i];
+            });
+            panel.querySelectorAll('.suramadu-hl-item').forEach((hl, i) => {
+                if (!pd.hls[i]) return;
+                const st = hl.querySelector('strong');
+                const sp = hl.querySelector('span');
+                if (st) st.textContent = pd.hls[i][0];
+                if (sp) sp.textContent = pd.hls[i][1];
+            });
+            const ch4 = panel.querySelector('.suramadu-timeline-card h4');
+            if (ch4) {
+                const ic = ch4.querySelector('i');
+                ch4.innerHTML = `${ic ? ic.outerHTML + ' ' : ''}${escHtml(pd.cardTitle)}`;
+            }
+            if (pd.rows) {
+                panel.querySelectorAll('.compare-row').forEach((row, i) => {
+                    if (!pd.rows[i]) return;
+                    const lbl = row.querySelector('.compare-label');
+                    const val = row.querySelector('.compare-old, .compare-new');
+                    if (lbl) lbl.textContent = pd.rows[i][0];
+                    if (val) val.textContent = pd.rows[i][1];
+                });
+            }
+            if (pd.timeline) {
+                panel.querySelectorAll('.suramadu-timeline li').forEach((li, i) => {
+                    if (!pd.timeline[i]) return;
+                    const yr = li.querySelector('.tl-year');
+                    const tp = li.querySelector('p');
+                    if (yr) yr.textContent = pd.timeline[i][0];
+                    if (tp) tp.textContent = pd.timeline[i][1];
+                });
+            }
+        });
     }
 
     const langSelectEl = document.getElementById('langSelect');
@@ -2237,32 +3047,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 16. Lightbox galeri foto di halaman detail
-    const galleryImages = document.querySelectorAll('.gallery-item img');
-    if (galleryImages.length > 0) {
-        const modal = document.createElement('div');
-        modal.className = 'lightbox-modal';
-        modal.innerHTML = `
-            <button type="button" class="lightbox-close" aria-label="Tutup galeri"><i class="fas fa-times"></i></button>
-            <img src="" alt="Preview galeri">
-        `;
-        document.body.appendChild(modal);
-
-        const modalImg = modal.querySelector('img');
-        const closeBtn = modal.querySelector('.lightbox-close');
-        const closeModal = () => modal.classList.remove('open');
-
-        galleryImages.forEach(img => {
-            img.addEventListener('click', () => {
-                modalImg.src = img.src;
-                modalImg.alt = img.alt || 'Galeri Wisata Sampang';
-                modal.classList.add('open');
-            });
-        });
-
-        closeBtn.addEventListener('click', closeModal);
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    }
+    // 16. Lightbox galeri foto -> lihat bagian 29 (Lightbox Pro)
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
@@ -2272,6 +3057,2103 @@ document.addEventListener('DOMContentLoaded', function () {
             if (lb) lb.classList.remove('open');
         }
     });
+
+    // =====================================================================
+    // 17–23. FITUR TAMBAHAN
+    //   Dark Mode • Progress Bar • Reveal • Statistik Count-up
+    //   Cuaca Live • Kuis Rekomendasi • Kalkulator Biaya • Auto-Itinerary
+    // =====================================================================
+    const THEME_KEY = 'wisatasampang_theme_v1';
+    const BUDGET_KEY = 'wisatasampang_budget_v1';
+    const WEATHER_KEY = 'wisatasampang_weather_v1';
+    const LOCALES = { id: 'id-ID', en: 'en-US', ar: 'ar', zh: 'zh-CN', mad: 'id-ID' };
+
+    // ---- Teks antarmuka fitur tambahan (ID / EN / AR / ZH) ----
+    const X = {
+        id: {
+            themeToLight: 'Ganti ke mode terang', themeToDark: 'Ganti ke mode gelap',
+            navPlanner: 'Perencana',
+            plannerKicker: 'Rencanakan Perjalanan', plannerTitle: 'Perencana Wisata Sampang',
+            plannerSub: 'Cek cuaca terkini, temukan destinasi yang cocok denganmu, dan hitung perkiraan biaya liburan dalam satu tempat.',
+            statsLabel: 'Statistik Wisata Sampang',
+            stats: { wisata: 'Destinasi Wisata', kuliner: 'Kuliner Khas', sejarah: 'Situs Sejarah', bahasa: 'Pilihan Bahasa' },
+            weather: {
+                title: 'Cuaca Sampang', loading: 'Memuat cuaca…', retry: 'Coba lagi',
+                error: 'Cuaca belum bisa dimuat. Periksa koneksi internet lalu coba lagi.',
+                humidity: 'Kelembapan', wind: 'Angin', rain: 'Peluang hujan',
+                today: 'Hari ini', tomorrow: 'Besok', source: 'Sumber data: Open-Meteo',
+                conds: { clear: 'Cerah', partly: 'Cerah berawan', cloudy: 'Berawan', fog: 'Berkabut', drizzle: 'Gerimis', rain: 'Hujan', storm: 'Badai petir' },
+                tipTitle: { good: 'Cuaca mendukung untuk jalan-jalan luar ruang', rainy: 'Berpotensi hujan — pilih tempat yang teduh', mixed: 'Cuaca teduh — enak buat keliling kota' },
+                tipText: {
+                    good: 'Waktu yang pas menikmati pantai dan bentang alam. Coba:',
+                    rainy: 'Siapkan jas hujan, atau pilih tempat berteduh dan kuliner hangat. Coba:',
+                    mixed: 'Langit teduh, cocok untuk santai di pusat kota. Coba:'
+                }
+            },
+            quiz: {
+                title: 'Kuis: Wisata Mana yang Cocok Buatmu?', intro: 'Jawab 3 pertanyaan singkat, dapatkan 3 rekomendasi destinasi.',
+                step: 'Pertanyaan {n} dari {m}',
+                qs: [
+                    { q: 'Suasana apa yang paling kamu cari?', opts: ['Pantai & laut', 'Alam & petualangan', 'Sejarah & budaya', 'Kuliner khas'] },
+                    { q: 'Gaya jalan-jalanmu seperti apa?', opts: ['Santai & menikmati', 'Aktif & penuh aktivitas', 'Belajar hal baru'] },
+                    { q: 'Kamu pergi bersama siapa?', opts: ['Keluarga', 'Teman / pasangan', 'Sendirian'] }
+                ],
+                resultTitle: 'Rekomendasi untukmu', restart: 'Ulangi kuis', add: 'Simpan', added: 'Tersimpan', open: 'Lihat'
+            },
+            budget: {
+                title: 'Kalkulator Biaya Liburan', intro: 'Perkiraan kasar untuk membantu menyusun anggaran. Harga sebenarnya bisa berbeda.',
+                people: 'Jumlah orang', days: 'Lama (hari)', transport: 'Transportasi', lodging: 'Penginapan', food: 'Gaya makan',
+                transportOpts: { motor: 'Sewa motor', mobil: 'Sewa mobil + BBM', sendiri: 'Kendaraan pribadi (BBM)' },
+                lodgingOpts: { none: 'Tanpa menginap', hemat: 'Hemat', standar: 'Standar', nyaman: 'Nyaman' },
+                foodOpts: { hemat: 'Hemat', standar: 'Standar', puas: 'Puas kulineran' },
+                rows: { transport: 'Transportasi', lodging: 'Penginapan', food: 'Makan & minum', tickets: 'Tiket & parkir ({n} destinasi)' },
+                total: 'Total perkiraan', perPerson: 'Per orang',
+                note: 'Asumsi: 1 motor per 2 orang, 1 mobil per 4 orang, 1 kamar per 2 orang. Jumlah destinasi mengikuti daftar Rencana-mu (minimal 2 per hari).',
+                dec: 'Kurangi', inc: 'Tambah'
+            },
+            plan: {
+                itinerary: 'Susun Itinerary', back: 'Kembali ke Daftar', day: 'Hari {n}', title: 'Itinerary Sampang',
+                slots: { morning: 'Pagi', lunch: 'Makan siang', afternoon: 'Sore', dinner: 'Makan malam' },
+                note: 'Disusun otomatis: destinasi berdekatan dikelompokkan dan kuliner ditaruh di jam makan. Silakan sesuaikan.'
+            }
+        },
+        en: {
+            themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode',
+            navPlanner: 'Planner',
+            plannerKicker: 'Plan Your Trip', plannerTitle: 'Sampang Trip Planner',
+            plannerSub: 'Check the latest weather, find destinations that suit you, and estimate your holiday budget in one place.',
+            statsLabel: 'Sampang tourism statistics',
+            stats: { wisata: 'Destinations', kuliner: 'Local Dishes', sejarah: 'Historic Sites', bahasa: 'Languages' },
+            weather: {
+                title: 'Sampang Weather', loading: 'Loading weather…', retry: 'Try again',
+                error: 'Weather could not be loaded. Check your internet connection and try again.',
+                humidity: 'Humidity', wind: 'Wind', rain: 'Chance of rain',
+                today: 'Today', tomorrow: 'Tomorrow', source: 'Data source: Open-Meteo',
+                conds: { clear: 'Clear', partly: 'Partly cloudy', cloudy: 'Cloudy', fog: 'Foggy', drizzle: 'Drizzle', rain: 'Rain', storm: 'Thunderstorm' },
+                tipTitle: { good: 'Great weather for outdoor sightseeing', rainy: 'Rain likely — pick a sheltered spot', mixed: 'Mild skies — a good day to explore town' },
+                tipText: {
+                    good: 'A perfect time for beaches and scenic landscapes. Try:',
+                    rainy: 'Bring a raincoat, or choose covered places and warm local food. Try:',
+                    mixed: 'Overcast and calm — ideal for a relaxed day in the city centre. Try:'
+                }
+            },
+            quiz: {
+                title: 'Quiz: Which Place Suits You?', intro: 'Answer 3 quick questions and get 3 destination picks.',
+                step: 'Question {n} of {m}',
+                qs: [
+                    { q: 'What kind of atmosphere are you after?', opts: ['Beach & sea', 'Nature & adventure', 'History & culture', 'Local food']},
+                    { q: 'What is your travel style?', opts: ['Relaxed & easygoing', 'Active & action-packed', 'Learning something new'] },
+                    { q: 'Who are you travelling with?', opts: ['Family', 'Friends / partner', 'Solo'] }
+                ],
+                resultTitle: 'Picked for you', restart: 'Retake quiz', add: 'Save', added: 'Saved', open: 'View'
+            },
+            budget: {
+                title: 'Trip Budget Calculator', intro: 'A rough estimate to help you plan. Actual prices may differ.',
+                people: 'Travellers', days: 'Duration (days)', transport: 'Transport', lodging: 'Lodging', food: 'Food style',
+                transportOpts: { motor: 'Rent a motorbike', mobil: 'Rent a car + fuel', sendiri: 'Own vehicle (fuel)' },
+                lodgingOpts: { none: 'No overnight stay', hemat: 'Budget', standar: 'Standard', nyaman: 'Comfort' },
+                foodOpts: { hemat: 'Budget', standar: 'Standard', puas: 'Foodie feast' },
+                rows: { transport: 'Transport', lodging: 'Lodging', food: 'Food & drinks', tickets: 'Tickets & parking ({n} places)' },
+                total: 'Estimated total', perPerson: 'Per person',
+                note: 'Assumes 1 motorbike per 2 people, 1 car per 4 people, 1 room per 2 people. The number of places follows your Plan list (at least 2 per day).',
+                dec: 'Decrease', inc: 'Increase'
+            },
+            plan: {
+                itinerary: 'Build Itinerary', back: 'Back to List', day: 'Day {n}', title: 'Sampang Itinerary',
+                slots: { morning: 'Morning', lunch: 'Lunch', afternoon: 'Afternoon', dinner: 'Dinner' },
+                note: 'Auto-arranged: nearby places are grouped and food stops are placed at mealtimes. Feel free to adjust.'
+            }
+        },
+        ar: {
+            themeToLight: 'التبديل إلى الوضع الفاتح', themeToDark: 'التبديل إلى الوضع الداكن',
+            navPlanner: 'المخطِّط',
+            plannerKicker: 'خطّط لرحلتك', plannerTitle: 'مخطِّط رحلات سامبانغ',
+            plannerSub: 'اطّلع على الطقس الحالي، واكتشف الوجهات المناسبة لك، واحسب التكلفة التقريبية لرحلتك في مكان واحد.',
+            statsLabel: 'إحصائيات السياحة في سامبانغ',
+            stats: { wisata: 'وجهة سياحية', kuliner: 'طبق محلي', sejarah: 'موقع تاريخي', bahasa: 'لغات متاحة' },
+            weather: {
+                title: 'طقس سامبانغ', loading: 'جارٍ تحميل الطقس…', retry: 'إعادة المحاولة',
+                error: 'تعذّر تحميل الطقس. تحقق من الاتصال بالإنترنت وحاول مجددًا.',
+                humidity: 'الرطوبة', wind: 'الرياح', rain: 'احتمال المطر',
+                today: 'اليوم', tomorrow: 'غدًا', source: 'مصدر البيانات: Open-Meteo',
+                conds: { clear: 'صافٍ', partly: 'غائم جزئيًا', cloudy: 'غائم', fog: 'ضبابي', drizzle: 'رذاذ', rain: 'مطر', storm: 'عاصفة رعدية' },
+                tipTitle: { good: 'الطقس مناسب للأنشطة الخارجية', rainy: 'احتمال هطول المطر — اختر مكانًا مسقوفًا', mixed: 'أجواء معتدلة — يوم مناسب لاستكشاف المدينة' },
+                tipText: {
+                    good: 'وقت مثالي للشواطئ والمناظر الطبيعية. جرّب:',
+                    rainy: 'احمل معطفًا واقيًا من المطر أو اختر أماكن مسقوفة وأطباقًا ساخنة. جرّب:',
+                    mixed: 'سماء ملبّدة تناسب التجوّل الهادئ في وسط المدينة. جرّب:'
+                }
+            },
+            quiz: {
+                title: 'اختبار: أي وجهة تناسبك؟', intro: 'أجب عن ٣ أسئلة قصيرة واحصل على ٣ ترشيحات.',
+                step: 'السؤال {n} من {m}',
+                qs: [
+                    { q: 'ما الأجواء التي تبحث عنها؟', opts: ['الشاطئ والبحر', 'الطبيعة والمغامرة', 'التاريخ والثقافة', 'المأكولات المحلية'] },
+                    { q: 'ما أسلوبك في السفر؟', opts: ['هادئ ومريح', 'نشيط ومليء بالأنشطة', 'تعلّم أشياء جديدة'] },
+                    { q: 'مع من تسافر؟', opts: ['العائلة', 'الأصدقاء / الشريك', 'بمفردي'] }
+                ],
+                resultTitle: 'ترشيحاتنا لك', restart: 'أعد الاختبار', add: 'حفظ', added: 'تم الحفظ', open: 'عرض'
+            },
+            budget: {
+                title: 'حاسبة تكلفة الرحلة', intro: 'تقدير تقريبي يساعدك على إعداد الميزانية. الأسعار الفعلية قد تختلف.',
+                people: 'عدد الأشخاص', days: 'المدة (أيام)', transport: 'المواصلات', lodging: 'الإقامة', food: 'نمط الطعام',
+                transportOpts: { motor: 'استئجار دراجة نارية', mobil: 'استئجار سيارة + وقود', sendiri: 'مركبة خاصة (وقود)' },
+                lodgingOpts: { none: 'بدون مبيت', hemat: 'اقتصادي', standar: 'عادي', nyaman: 'مريح' },
+                foodOpts: { hemat: 'اقتصادي', standar: 'عادي', puas: 'تجربة طعام كاملة' },
+                rows: { transport: 'المواصلات', lodging: 'الإقامة', food: 'الطعام والشراب', tickets: 'التذاكر ومواقف السيارات ({n} وجهات)' },
+                total: 'الإجمالي التقريبي', perPerson: 'للشخص الواحد',
+                note: 'الافتراضات: دراجة لكل شخصين، وسيارة لكل ٤ أشخاص، وغرفة لكل شخصين. عدد الوجهات يتبع قائمة خطتك (بحد أدنى وجهتان يوميًا).',
+                dec: 'إنقاص', inc: 'زيادة'
+            },
+            plan: {
+                itinerary: 'ترتيب البرنامج', back: 'العودة إلى القائمة', day: 'اليوم {n}', title: 'برنامج رحلة سامبانغ',
+                slots: { morning: 'صباحًا', lunch: 'الغداء', afternoon: 'بعد الظهر', dinner: 'العشاء' },
+                note: 'تم الترتيب تلقائيًا: تُجمع الوجهات القريبة وتوضع المأكولات في أوقات الوجبات. عدّله كما تشاء.'
+            }
+        },
+        zh: {
+            themeToLight: '切换到浅色模式', themeToDark: '切换到深色模式',
+            navPlanner: '行程规划',
+            plannerKicker: '规划旅程', plannerTitle: '三邦行程规划工具',
+            plannerSub: '一站查看实时天气、发现适合你的景点，并估算旅行预算。',
+            statsLabel: '三邦旅游统计',
+            stats: { wisata: '旅游景点', kuliner: '特色美食', sejarah: '历史遗迹', bahasa: '可选语言' },
+            weather: {
+                title: '三邦天气', loading: '正在加载天气…', retry: '重试',
+                error: '暂时无法加载天气，请检查网络后重试。',
+                humidity: '湿度', wind: '风速', rain: '降雨概率',
+                today: '今天', tomorrow: '明天', source: '数据来源：Open-Meteo',
+                conds: { clear: '晴', partly: '多云间晴', cloudy: '多云', fog: '有雾', drizzle: '毛毛雨', rain: '下雨', storm: '雷暴' },
+                tipTitle: { good: '天气适合户外游玩', rainy: '可能下雨——建议选择可避雨的地方', mixed: '天气阴凉——适合在市区漫步' },
+                tipText: {
+                    good: '正是游览海滩和自然风光的好时机。推荐：',
+                    rainy: '请备好雨具，或选择可避雨的景点和热腾腾的美食。推荐：',
+                    mixed: '天色阴凉，适合在市中心悠闲闲逛。推荐：'
+                }
+            },
+            quiz: {
+                title: '测一测：哪个景点最适合你？', intro: '回答3个小问题，获得3个推荐。',
+                step: '第 {n} 题 / 共 {m} 题',
+                qs: [
+                    { q: '你最想要什么氛围？', opts: ['海滩与大海', '自然与探险', '历史与文化', '特色美食'] },
+                    { q: '你的旅行风格是？', opts: ['悠闲享受', '活跃充实', '学习新知'] },
+                    { q: '和谁一起出发？', opts: ['家人', '朋友 / 伴侣', '独自一人'] }
+                ],
+                resultTitle: '为你推荐', restart: '重新测试', add: '收藏', added: '已收藏', open: '查看'
+            },
+            budget: {
+                title: '旅行预算计算器', intro: '粗略估算，帮助你规划预算，实际价格可能不同。',
+                people: '人数', days: '天数', transport: '交通', lodging: '住宿', food: '餐饮档次',
+                transportOpts: { motor: '租摩托车', mobil: '租车 + 油费', sendiri: '自驾（油费）' },
+                lodgingOpts: { none: '不住宿', hemat: '经济', standar: '标准', nyaman: '舒适' },
+                foodOpts: { hemat: '经济', standar: '标准', puas: '尽情品尝' },
+                rows: { transport: '交通', lodging: '住宿', food: '餐饮', tickets: '门票与停车（{n}个景点）' },
+                total: '预估总计', perPerson: '人均',
+                note: '假设：每2人1辆摩托车，每4人1辆车，每2人1间房。景点数量依据你的行程清单（每天至少2个）。',
+                dec: '减少', inc: '增加'
+            },
+            plan: {
+                itinerary: '生成行程', back: '返回清单', day: '第 {n} 天', title: '三邦行程',
+                slots: { morning: '上午', lunch: '午餐', afternoon: '下午', dinner: '晚餐' },
+                note: '行程为自动生成：相近景点排在一起，美食安排在用餐时间，可自行调整。'
+            }
+        },
+        mad: {
+            themeToLight: 'Obâ ka mode tèrang', themeToDark: 'Obâ ka mode petteng',
+            navPlanner: 'Parèncana',
+            plannerKicker: 'Rèncanaaghi Parjhâlânan', plannerTitle: 'Parèncana Wisata Sampang',
+            plannerSub: 'Cèk cuaca samangkèn, temmoaghi wisata sè cocok, bân ètong parkèraan biaya liburân è sèttong kennengngan.',
+            statsLabel: 'Statistik Wisata Sampang',
+            stats: { wisata: 'Kennengngan Wisata', kuliner: 'Kulinèr Khas', sejarah: 'Situs Sajhârâ', bahasa: 'Pèlèyan Bhâsa' },
+            weather: {
+                title: 'Cuaca Sampang', loading: 'Ngèmpo’ cuaca…', retry: 'Coba polè',
+                error: 'Cuaca ghita’ bisa èmuat. Parèksa koneksi internèt lajhu coba polè.',
+                humidity: 'Kalembapan', wind: 'Angèn', rain: 'Peluang ojhân',
+                today: 'Arè satèya', tomorrow: 'Lagghu’', source: 'Sombher data: Open-Meteo',
+                conds: { clear: 'Cerra', partly: 'Cerra aondhem', cloudy: 'Aondhem', fog: 'Kabut', drizzle: 'Gherimis', rain: 'Ojhân', storm: 'Ojhân bân kèlap' },
+                tipTitle: { good: 'Cuaca cocok kaangghuy ajhâlân è lowar', rainy: 'Bâdâ peluang ojhân — pèlè kennengngan sè taddhu', mixed: 'Cuaca taddhu — nyaman kaangghuy kalèlèng kotta' },
+                tipText: {
+                    good: 'Bâkto sè pas nikmati pasèsèr bân alam. Coba:',
+                    rainy: 'Siyapaghi jas ojhân, otabâ pèlè kennengngan sè taddhu bân kulinèr anga’. Coba:',
+                    mixed: 'Langngè’ taddhu, cocok kaangghuy santai è pusat kotta. Coba:'
+                }
+            },
+            quiz: {
+                title: 'Kuis: Wisata Ka’dimma sè Cocok?', intro: 'Jâwâb 3 partanya’an singkat, ollè 3 rekomendasi.',
+                step: 'Partanya’an {n} dâri {m}',
+                qs: [
+                    { q: 'Suasana apa sè palèng èsarè?', opts: ['Pasèsèr & tasè’', 'Alam & patualangan', 'Sajhârâ & bhudhâjâ', 'Kulinèr khas'] },
+                    { q: 'Gaya parjhâlânanna kadhi ponapa?', opts: ['Santai & nikmati', 'Aktif & bânnya’ kegiatan', 'Ajhâr hal anyar'] },
+                    { q: 'Èntar sareng pasèra?', opts: ['Kalowarga', 'Kanca / pasangan', 'Kadhibi’'] }
+                ],
+                resultTitle: 'Rekomendasi kaangghuy panjhennengngan', restart: 'Olang kuis', add: 'Sèmpen', added: 'Tarsèmpen', open: 'Oladhi'
+            },
+            budget: {
+                title: 'Kalkulator Biaya Liburân', intro: 'Parkèraan kasar kaangghuy nyoson anggaran. Arghâ sabhânderra bisa bhidhâ.',
+                people: 'Jumlah orèng', days: 'Abit (arè)', transport: 'Transportasi', lodging: 'Panginepan', food: 'Gaya ngakan',
+                transportOpts: { motor: 'Sèwa motor', mobil: 'Sèwa mobil + BBM', sendiri: 'Kendaraan pribadi (BBM)' },
+                lodgingOpts: { none: 'Ta’ nginep', hemat: 'Hèmat', standar: 'Standar', nyaman: 'Nyaman' },
+                foodOpts: { hemat: 'Hèmat', standar: 'Standar', puas: 'Puas kulinèran' },
+                rows: { transport: 'Transportasi', lodging: 'Panginepan', food: 'Ngakan & ngènom', tickets: 'Tiket & parkir ({n} kennengngan)' },
+                total: 'Total parkèraan', perPerson: 'Per orèng',
+                note: 'Asumsi: 1 motor per 2 orèng, 1 mobil per 4 orèng, 1 kamar per 2 orèng. Jumlah destinasi noro’ dhaftar Rencana (minimal 2 per arè).',
+                dec: 'Korangi', inc: 'Tambâi'
+            },
+            plan: {
+                itinerary: 'Soson Itinerary', back: 'Abâli ka Dhaftar', day: 'Arè {n}', title: 'Itinerary Sampang',
+                slots: { morning: 'Lagghu', lunch: 'Ngakan sèyang', afternoon: 'Sorè', dinner: 'Ngakan malem' },
+                note: 'Èsoson otomatis: wisata sè semma’ èkelompokaghi bân kulinèr ètaro è jhâm ngakan.'
+            }
+        }
+    };
+    const tx = () => X[currentLang] || X.id;
+    const fillTpl = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+    const byPath = (path) => CATALOG.find(i => i.path === path);
+
+    // ---------------------------------------------------------------
+    // 17. Dark Mode
+    // ---------------------------------------------------------------
+    function currentTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function paintThemeButton() {
+        const btn = document.getElementById('themeToggleBtn');
+        if (!btn) return;
+        const dark = currentTheme() === 'dark';
+        const label = dark ? tx().themeToLight : tx().themeToDark;
+        btn.innerHTML = `<i class="fas ${dark ? 'fa-sun' : 'fa-moon'}"></i>`;
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('aria-pressed', String(dark));
+        btn.title = label;
+    }
+
+    function setTheme(theme, persist) {
+        document.documentElement.setAttribute('data-theme', theme);
+        if (persist) {
+            try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* abaikan */ }
+        }
+        paintThemeButton();
+    }
+
+    (function initTheme() {
+        const actions = document.querySelector('.header-actions');
+        if (actions && !document.getElementById('themeToggleBtn')) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'themeToggleBtn';
+            btn.className = 'header-action-btn theme-toggle';
+            btn.addEventListener('click', () => {
+                const root = document.documentElement;
+                root.classList.add('theme-anim');
+                setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+                setTimeout(() => root.classList.remove('theme-anim'), 400);
+            });
+            actions.appendChild(btn);
+        }
+        paintThemeButton();
+
+        // Ikuti setelan sistem selama pengguna belum memilih manual
+        if (window.matchMedia) {
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            const onChange = (e) => {
+                let stored = null;
+                try { stored = localStorage.getItem(THEME_KEY); } catch (err) { /* abaikan */ }
+                if (!stored) setTheme(e.matches ? 'dark' : 'light', false);
+            };
+            if (mq.addEventListener) mq.addEventListener('change', onChange);
+        }
+    })();
+
+    // ---------------------------------------------------------------
+    // 18. Scroll progress bar
+    // ---------------------------------------------------------------
+    const progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progressBar);
+
+    let progressQueued = false;
+    function updateProgress() {
+        progressQueued = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    window.addEventListener('scroll', () => {
+        if (!progressQueued) { progressQueued = true; requestAnimationFrame(updateProgress); }
+    }, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    // ---------------------------------------------------------------
+    // 19. Reveal saat scroll (kartu muncul halus)
+    // ---------------------------------------------------------------
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isDetailPage && 'IntersectionObserver' in window && !reduceMotion) {
+        const revealTargets = document.querySelectorAll('.grid-item, .agenda-item, .culture-card, .planner-card, .sidebar-item');
+        if (revealTargets.length) {
+            document.documentElement.classList.add('js-reveal');
+            const revealIO = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    el.classList.add('is-visible');
+                    revealIO.unobserve(el);
+                    // Lepas kelas setelah animasi selesai agar efek hover bawaan kartu tidak terganggu
+                    setTimeout(() => {
+                        el.classList.remove('reveal', 'is-visible');
+                        el.style.removeProperty('--reveal-delay');
+                    }, 1000);
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+            revealTargets.forEach((el, i) => {
+                el.classList.add('reveal');
+                el.style.setProperty('--reveal-delay', `${(i % 4) * 70}ms`);
+                revealIO.observe(el);
+            });
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // 20. Statistik (hitung otomatis dari katalog + animasi count-up)
+    // ---------------------------------------------------------------
+    const statsEl = document.getElementById('statsStrip');
+    let statsAnimated = !('IntersectionObserver' in window) || reduceMotion;
+
+    function renderStats() {
+        if (!statsEl) return;
+        const labels = tx().stats;
+        const counts = {
+            wisata: CATALOG.filter(i => i.group === 'Wisata').length,
+            kuliner: CATALOG.filter(i => i.group === 'Kuliner').length,
+            sejarah: CATALOG.filter(i => i.group === 'Sejarah').length,
+            bahasa: Object.keys(TRANSLATIONS).length
+        };
+        statsEl.setAttribute('aria-label', tx().statsLabel);
+        statsEl.innerHTML = Object.keys(counts).map(key => `
+            <div class="stat-item">
+                <span class="stat-num" data-count="${counts[key]}">${statsAnimated ? counts[key] : 0}</span>
+                <span class="stat-label">${labels[key]}</span>
+            </div>
+        `).join('');
+    }
+
+    function animateStats() {
+        statsAnimated = true;
+        statsEl.querySelectorAll('.stat-num').forEach(el => {
+            const target = Number(el.getAttribute('data-count')) || 0;
+            const start = performance.now();
+            const duration = 1100;
+            const step = (now) => {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = String(Math.round(target * eased));
+                if (p < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        });
+    }
+
+    if (statsEl && !statsAnimated) {
+        const statsIO = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+                statsIO.disconnect();
+                animateStats();
+            }
+        }, { threshold: 0.4 });
+        statsIO.observe(statsEl);
+    }
+
+    // ---------------------------------------------------------------
+    // 21. Cuaca Live Sampang (Open-Meteo, tanpa API key)
+    // ---------------------------------------------------------------
+    const weatherCard = document.getElementById('weatherCard');
+    const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-7.19&longitude=113.25'
+        + '&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m'
+        + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+        + '&timezone=Asia%2FJakarta&forecast_days=4';
+    const WEATHER_ICONS = { clear: 'fa-sun', partly: 'fa-cloud-sun', cloudy: 'fa-cloud', fog: 'fa-smog', drizzle: 'fa-cloud-rain', rain: 'fa-cloud-showers-heavy', storm: 'fa-bolt' };
+    const WEATHER_TIPS = {
+        good: ['wisata/pantaicamplong.html', 'wisata/airterjuntoroan.html', 'wisata/bukitjaddih.html'],
+        rainy: ['sejarah/wamassampang.html', 'sejarah/masjidjamisampang.html', 'kuliner/sotomadura.html'],
+        mixed: ['wisata/aluntrunjoyo.html', 'sejarah/monumenperjuangan.html', 'kuliner/lontongcampur.html']
+    };
+    let weatherState = { status: 'idle', data: null };
+    let weatherRequested = false;
+
+    function weatherCategory(code) {
+        if (code === 0) return 'clear';
+        if (code === 1 || code === 2) return 'partly';
+        if (code === 3) return 'cloudy';
+        if (code === 45 || code === 48) return 'fog';
+        if (code >= 51 && code <= 57) return 'drizzle';
+        if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+        if (code >= 95) return 'storm';
+        return 'cloudy';
+    }
+
+    function weatherMood(cat, rainProb) {
+        if (['rain', 'drizzle', 'storm'].includes(cat) || rainProb >= 60) return 'rainy';
+        if (['clear', 'partly'].includes(cat) && rainProb < 40) return 'good';
+        return 'mixed';
+    }
+
+    function renderWeather() {
+        if (!weatherCard) return;
+        const w = tx().weather;
+        const head = `
+            <div class="weather-head">
+                <h3><i class="fas fa-cloud-sun"></i> ${w.title}</h3>
+                <span class="weather-source">${w.source}</span>
+            </div>`;
+
+        if (weatherState.status === 'idle' || weatherState.status === 'loading') {
+            weatherCard.innerHTML = `${head}
+                <div class="weather-state" role="status">${w.loading}</div>
+                <div class="skeleton-line" aria-hidden="true"></div>`;
+            return;
+        }
+        if (weatherState.status === 'error') {
+            weatherCard.innerHTML = `${head}
+                <div class="weather-state">
+                    <span><i class="fas fa-triangle-exclamation"></i> ${w.error}</span>
+                    <button type="button" class="mini-btn primary" id="weatherRetryBtn"><i class="fas fa-rotate-right"></i> ${w.retry}</button>
+                </div>`;
+            const retry = document.getElementById('weatherRetryBtn');
+            if (retry) retry.addEventListener('click', () => loadWeather(true));
+            return;
+        }
+
+        const d = weatherState.data;
+        const cat = weatherCategory(d.current.weather_code);
+        const rainToday = (d.daily.precipitation_probability_max && d.daily.precipitation_probability_max[0]) || 0;
+        const mood = weatherMood(cat, rainToday);
+        const dayFmt = new Intl.DateTimeFormat(LOCALES[currentLang] || 'id-ID', { weekday: 'short', timeZone: 'Asia/Jakarta' });
+
+        const days = d.daily.time.map((iso, i) => {
+            const dc = weatherCategory(d.daily.weather_code[i]);
+            const name = i === 0 ? w.today : (i === 1 ? w.tomorrow : dayFmt.format(new Date(`${iso}T12:00:00+07:00`)));
+            return `
+                <div class="weather-day">
+                    <span class="wd-name">${name}</span>
+                    <i class="fas ${WEATHER_ICONS[dc]}" title="${w.conds[dc]}"></i>
+                    <span class="wd-temp">${Math.round(d.daily.temperature_2m_max[i])}° / ${Math.round(d.daily.temperature_2m_min[i])}°</span>
+                    <span class="wd-rain"><i class="fas fa-droplet"></i> ${d.daily.precipitation_probability_max[i] ?? 0}%</span>
+                </div>`;
+        }).join('');
+
+        const tipLinks = WEATHER_TIPS[mood].map(byPath).filter(Boolean).map(item =>
+            `<a class="mini-btn" href="${pathPrefix}${item.path}">${getLocalizedCardText(item).title}</a>`
+        ).join('');
+
+        weatherCard.innerHTML = `${head}
+            <div class="weather-now">
+                <i class="fas ${WEATHER_ICONS[cat]} weather-icon-big" aria-hidden="true"></i>
+                <div>
+                    <span class="weather-temp">${Math.round(d.current.temperature_2m)}°C</span>
+                    <span class="weather-cond">${w.conds[cat]}</span>
+                </div>
+                <div class="weather-chips">
+                    <span class="weather-chip"><i class="fas fa-droplet"></i> ${w.humidity} ${Math.round(d.current.relative_humidity_2m)}%</span>
+                    <span class="weather-chip"><i class="fas fa-wind"></i> ${w.wind} ${Math.round(d.current.wind_speed_10m)} km/h</span>
+                    <span class="weather-chip"><i class="fas fa-umbrella"></i> ${w.rain} ${rainToday}%</span>
+                </div>
+            </div>
+            <div class="weather-days">${days}</div>
+            <div class="weather-tip">
+                <strong>${w.tipTitle[mood]}</strong>
+                <p>${w.tipText[mood]}</p>
+                <div class="tip-links">${tipLinks}</div>
+            </div>`;
+    }
+
+    async function loadWeather(force) {
+        weatherRequested = true;
+        if (!force) {
+            try {
+                const cached = JSON.parse(sessionStorage.getItem(WEATHER_KEY) || 'null');
+                if (cached && cached.data && Date.now() - cached.ts < 30 * 60 * 1000) {
+                    weatherState = { status: 'ok', data: cached.data };
+                    renderWeather();
+                    return;
+                }
+            } catch (e) { /* abaikan cache rusak */ }
+        }
+        weatherState = { status: 'loading', data: null };
+        renderWeather();
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 10000);
+            const res = await fetch(WEATHER_URL, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (!data.current || !data.daily || !data.daily.time) throw new Error('Format data tidak dikenali');
+            try { sessionStorage.setItem(WEATHER_KEY, JSON.stringify({ ts: Date.now(), data })); } catch (e) { /* abaikan */ }
+            weatherState = { status: 'ok', data };
+        } catch (err) {
+            weatherState = { status: 'error', data: null };
+        }
+        renderWeather();
+    }
+
+    // Muat cuaca hanya ketika pengunjung mendekati bagian Perencana (hemat kuota)
+    if (weatherCard) {
+        if ('IntersectionObserver' in window) {
+            const weatherIO = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                    weatherIO.disconnect();
+                    loadWeather(false);
+                }
+            }, { rootMargin: '400px 0px' });
+            weatherIO.observe(weatherCard);
+        } else {
+            loadWeather(false);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // 22. Kuis Rekomendasi Destinasi
+    // ---------------------------------------------------------------
+    const quizCard = document.getElementById('quizCard');
+    // Pilihan tiap pertanyaan dipetakan ke "tag" karakter tempat
+    const QUIZ_TAGS = [
+        ['pantai', 'alam', 'sejarah', 'kuliner'],
+        ['santai', 'aktif', 'edukatif'],
+        ['keluarga', 'foto', 'tenang']
+    ];
+    const QUIZ_WEIGHTS = [3, 2, 1];
+    const QUIZ_ICONS = [
+        ['fa-umbrella-beach', 'fa-mountain-sun', 'fa-landmark', 'fa-utensils'],
+        ['fa-couch', 'fa-person-hiking', 'fa-book-open'],
+        ['fa-people-roof', 'fa-camera', 'fa-user']
+    ];
+    const PLACE_TAGS = {
+        'wisata/pantaicamplong.html': ['pantai', 'santai', 'keluarga', 'foto'],
+        'wisata/airterjuntoroan.html': ['alam', 'aktif', 'foto'],
+        'wisata/pulaumandangin.html': ['pantai', 'aktif', 'foto'],
+        'wisata/bukitjaddih.html': ['alam', 'aktif', 'foto'],
+        'wisata/goalebar.html': ['alam', 'aktif', 'edukatif'],
+        'wisata/baharigiliketapang.html': ['pantai', 'santai', 'foto', 'tenang'],
+        'wisata/aluntrunjoyo.html': ['santai', 'keluarga'],
+        'wisata/sampangwaterpark.html': ['aktif', 'keluarga'],
+        'kuliner/satemadura.html': ['kuliner', 'santai', 'keluarga'],
+        'kuliner/bebeksinjay.html': ['kuliner', 'santai', 'keluarga'],
+        'kuliner/nasikobel.html': ['kuliner', 'edukatif'],
+        'kuliner/lenolen.html': ['kuliner', 'santai'],
+        'kuliner/nasiserpang.html': ['kuliner', 'tenang'],
+        'kuliner/sotomadura.html': ['kuliner', 'santai', 'keluarga'],
+        'kuliner/lontongcampur.html': ['kuliner', 'santai', 'tenang'],
+        'kuliner/kueladrang.html': ['kuliner', 'edukatif', 'keluarga'],
+        'sejarah/masjidjamisampang.html': ['sejarah', 'tenang', 'edukatif'],
+        'sejarah/astatinggi.html': ['sejarah', 'edukatif', 'tenang'],
+        'sejarah/wamassampang.html': ['sejarah', 'edukatif', 'keluarga'],
+        'sejarah/makamratuibu.html': ['sejarah', 'tenang'],
+        'sejarah/makampangerantjakraningrat.html': ['sejarah', 'tenang', 'edukatif'],
+        'sejarah/situsbabarantrunojoyo.html': ['sejarah', 'edukatif', 'aktif'],
+        'sejarah/rumahadatmadura.html': ['sejarah', 'edukatif', 'foto'],
+        'sejarah/monumenperjuangan.html': ['sejarah', 'foto', 'keluarga']
+    };
+    let quizState = { step: 0, answers: [] };
+
+    function quizPicks() {
+        const chosen = quizState.answers.map((a, qi) => QUIZ_TAGS[qi][a]);
+        return CATALOG
+            .map((item, idx) => {
+                const tags = PLACE_TAGS[item.path] || [];
+                const score = chosen.reduce((sum, tag, qi) => sum + (tags.includes(tag) ? QUIZ_WEIGHTS[qi] : 0), 0);
+                return { item, score, idx };
+            })
+            .sort((a, b) => b.score - a.score || a.idx - b.idx)
+            .slice(0, 3)
+            .map(x => x.item);
+    }
+
+    function renderQuiz() {
+        if (!quizCard) return;
+        const q = tx().quiz;
+        const total = q.qs.length;
+
+        if (quizState.step < total) {
+            const cur = q.qs[quizState.step];
+            const pct = Math.round((quizState.step / total) * 100);
+            quizCard.innerHTML = `
+                <h3><i class="fas fa-compass"></i> ${q.title}</h3>
+                <p class="planner-intro">${q.intro}</p>
+                <div class="quiz-progress" aria-hidden="true"><span style="width:${pct}%"></span></div>
+                <span class="quiz-step">${fillTpl(q.step, { n: quizState.step + 1, m: total })}</span>
+                <p class="quiz-q">${cur.q}</p>
+                <div class="quiz-opts">
+                    ${cur.opts.map((label, i) => `
+                        <button type="button" class="quiz-opt" data-opt="${i}">
+                            <i class="fas ${QUIZ_ICONS[quizState.step][i]}"></i> <span>${label}</span>
+                        </button>`).join('')}
+                </div>`;
+            quizCard.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    quizState.answers[quizState.step] = Number(btn.getAttribute('data-opt'));
+                    quizState.step += 1;
+                    renderQuiz();
+                });
+            });
+            return;
+        }
+
+        const picks = quizPicks();
+        quizCard.innerHTML = `
+            <h3><i class="fas fa-award"></i> ${q.resultTitle}</h3>
+            <div class="quiz-progress" aria-hidden="true"><span style="width:100%"></span></div>
+            ${picks.map((item, i) => {
+                const loc = getLocalizedCardText(item);
+                const saved = isSaved(item.path);
+                return `
+                    <div class="quiz-result-item">
+                        <span class="quiz-result-rank">${i + 1}</span>
+                        <img src="${item.img}" alt="${loc.title}" loading="lazy" referrerpolicy="no-referrer">
+                        <div class="quiz-result-body">
+                            <span>${loc.cat}</span>
+                            <h4>${loc.title}</h4>
+                            <div class="quiz-result-actions">
+                                <a class="mini-btn" href="${pathPrefix}${item.path}"><i class="fas fa-arrow-right"></i> ${q.open}</a>
+                                <button type="button" class="mini-btn quiz-save-btn ${saved ? 'saved' : ''}" data-path="${item.path}">
+                                    <i class="${saved ? 'fas' : 'far'} fa-bookmark"></i> ${saved ? q.added : q.add}
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('')}
+            <div class="quiz-footer">
+                <button type="button" class="mini-btn" id="quizRestartBtn"><i class="fas fa-rotate-left"></i> ${q.restart}</button>
+            </div>`;
+        quizCard.querySelectorAll('.quiz-save-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = byPath(btn.getAttribute('data-path'));
+                if (item) togglePlanItem(item); // syncPlanUI -> refreshPlannerFromPlan akan menggambar ulang tombol
+            });
+        });
+        const restart = document.getElementById('quizRestartBtn');
+        if (restart) restart.addEventListener('click', () => { quizState = { step: 0, answers: [] }; renderQuiz(); });
+    }
+
+    // ---------------------------------------------------------------
+    // 23. Kalkulator Biaya Liburan
+    // ---------------------------------------------------------------
+    const budgetCard = document.getElementById('budgetCard');
+    // Tarif perkiraan (Rupiah) — ubah angka di sini bila ingin menyesuaikan
+    const BUDGET_RATES = {
+        motor: 90000,    // sewa motor per unit per hari
+        mobil: 550000,   // sewa mobil + BBM per unit per hari
+        sendiri: 150000, // BBM kendaraan pribadi per unit per hari
+        room: { none: 0, hemat: 200000, standar: 350000, nyaman: 600000 }, // per kamar per malam
+        food: { hemat: 50000, standar: 90000, puas: 150000 },              // per orang per hari
+        ticket: 10000    // rata-rata tiket + parkir per orang per destinasi
+    };
+
+    function loadBudgetState() {
+        const state = { people: 2, days: 2, transport: 'motor', lodging: 'hemat', food: 'standar' };
+        try {
+            const raw = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null');
+            if (raw && typeof raw === 'object') {
+                if (Number.isFinite(raw.people)) state.people = Math.min(30, Math.max(1, Math.round(raw.people)));
+                if (Number.isFinite(raw.days)) state.days = Math.min(14, Math.max(1, Math.round(raw.days)));
+                if (['motor', 'mobil', 'sendiri'].includes(raw.transport)) state.transport = raw.transport;
+                if (['none', 'hemat', 'standar', 'nyaman'].includes(raw.lodging)) state.lodging = raw.lodging;
+                if (['hemat', 'standar', 'puas'].includes(raw.food)) state.food = raw.food;
+            }
+        } catch (e) { /* pakai bawaan */ }
+        return state;
+    }
+    let budgetState = loadBudgetState();
+
+    function calcBudget(s) {
+        const vehicles = Math.ceil(s.people / (s.transport === 'motor' ? 2 : 4));
+        const transport = vehicles * BUDGET_RATES[s.transport] * s.days;
+        const rooms = Math.ceil(s.people / 2);
+        const nights = Math.max(s.days - 1, 0);
+        const lodging = rooms * BUDGET_RATES.room[s.lodging] * nights;
+        const food = s.people * s.days * BUDGET_RATES.food[s.food];
+        const planPlaces = getSavedPlan().filter(i => i.group !== 'Kuliner').length;
+        const destinations = Math.max(planPlaces, s.days * 2);
+        const tickets = s.people * destinations * BUDGET_RATES.ticket;
+        const total = transport + lodging + food + tickets;
+        return { transport, lodging, food, tickets, destinations, total, perPerson: Math.round(total / s.people) };
+    }
+
+    function formatRupiah(n) {
+        try {
+            return new Intl.NumberFormat(LOCALES[currentLang] || 'id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
+        } catch (e) {
+            return `Rp ${Math.round(n).toLocaleString('id-ID')}`;
+        }
+    }
+
+    function updateBudgetResult() {
+        const box = document.getElementById('budgetResult');
+        if (!box) return;
+        const b = tx().budget;
+        const r = calcBudget(budgetState);
+        box.innerHTML = `
+            <div class="budget-row"><span>${b.rows.transport}</span><strong>${formatRupiah(r.transport)}</strong></div>
+            <div class="budget-row"><span>${b.rows.lodging}</span><strong>${formatRupiah(r.lodging)}</strong></div>
+            <div class="budget-row"><span>${b.rows.food}</span><strong>${formatRupiah(r.food)}</strong></div>
+            <div class="budget-row"><span>${fillTpl(b.rows.tickets, { n: r.destinations })}</span><strong>${formatRupiah(r.tickets)}</strong></div>
+            <div class="budget-total">
+                <span class="bt-label">${b.total}</span>
+                <span class="bt-value">${formatRupiah(r.total)}</span>
+                <span class="bt-per">${b.perPerson}: ${formatRupiah(r.perPerson)}</span>
+            </div>
+            <p class="budget-note">${b.note}</p>`;
+    }
+
+    function saveBudgetState() {
+        try { localStorage.setItem(BUDGET_KEY, JSON.stringify(budgetState)); } catch (e) { /* abaikan */ }
+    }
+
+    function renderBudget() {
+        if (!budgetCard) return;
+        const b = tx().budget;
+        const opts = (map, current) => Object.keys(map).map(k => `<option value="${k}" ${k === current ? 'selected' : ''}>${map[k]}</option>`).join('');
+        const stepper = (id, label, min, max, val) => `
+            <div class="field">
+                <label for="${id}">${label}</label>
+                <div class="stepper">
+                    <button type="button" data-step="${id}" data-delta="-1" aria-label="${b.dec}: ${label}">−</button>
+                    <input type="number" id="${id}" min="${min}" max="${max}" inputmode="numeric" value="${val}">
+                    <button type="button" data-step="${id}" data-delta="1" aria-label="${b.inc}: ${label}">+</button>
+                </div>
+            </div>`;
+
+        budgetCard.innerHTML = `
+            <h3><i class="fas fa-calculator"></i> ${b.title}</h3>
+            <p class="planner-intro">${b.intro}</p>
+            <div class="budget-form">
+                ${stepper('budgetPeople', b.people, 1, 30, budgetState.people)}
+                ${stepper('budgetDays', b.days, 1, 14, budgetState.days)}
+                <div class="field full">
+                    <label for="budgetTransport">${b.transport}</label>
+                    <select id="budgetTransport">${opts(b.transportOpts, budgetState.transport)}</select>
+                </div>
+                <div class="field">
+                    <label for="budgetLodging">${b.lodging}</label>
+                    <select id="budgetLodging">${opts(b.lodgingOpts, budgetState.lodging)}</select>
+                </div>
+                <div class="field">
+                    <label for="budgetFood">${b.food}</label>
+                    <select id="budgetFood">${opts(b.foodOpts, budgetState.food)}</select>
+                </div>
+            </div>
+            <div class="budget-result" id="budgetResult" aria-live="polite"></div>`;
+
+        const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(v) ? Math.round(v) : lo));
+        const bind = (id, key, lo, hi) => {
+            const el = document.getElementById(id);
+            el.addEventListener('input', () => {
+                const v = parseInt(el.value, 10);
+                if (Number.isFinite(v)) { budgetState[key] = clamp(v, lo, hi); saveBudgetState(); updateBudgetResult(); }
+            });
+            el.addEventListener('change', () => { el.value = budgetState[key]; });
+        };
+        bind('budgetPeople', 'people', 1, 30);
+        bind('budgetDays', 'days', 1, 14);
+
+        budgetCard.querySelectorAll('.stepper button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-step');
+                const key = id === 'budgetPeople' ? 'people' : 'days';
+                const [lo, hi] = key === 'people' ? [1, 30] : [1, 14];
+                budgetState[key] = clamp(budgetState[key] + Number(btn.getAttribute('data-delta')), lo, hi);
+                document.getElementById(id).value = budgetState[key];
+                saveBudgetState();
+                updateBudgetResult();
+            });
+        });
+        [['budgetTransport', 'transport'], ['budgetLodging', 'lodging'], ['budgetFood', 'food']].forEach(([id, key]) => {
+            document.getElementById(id).addEventListener('change', (e) => {
+                budgetState[key] = e.target.value;
+                saveBudgetState();
+                updateBudgetResult();
+            });
+        });
+        updateBudgetResult();
+    }
+
+    // ---------------------------------------------------------------
+    // 24. Auto-Itinerary di drawer Rencana
+    // ---------------------------------------------------------------
+    // Hanya dipakai untuk mengurutkan agar lokasi yang berdekatan berurutan (tidak ditampilkan ke pengunjung)
+    const PLACE_ZONE = {
+        'wisata/pantaicamplong.html': 1, 'wisata/pulaumandangin.html': 1,
+        'wisata/bukitjaddih.html': 2,
+        'wisata/airterjuntoroan.html': 3, 'wisata/baharigiliketapang.html': 3
+    };
+    const SLOT_ORDER = ['morning', 'lunch', 'afternoon', 'dinner'];
+
+    function buildItinerary(saved) {
+        const places = saved.filter(i => i.group !== 'Kuliner')
+            .map((item, idx) => ({ item, idx, zone: PLACE_ZONE[item.path] || 0 }))
+            .sort((a, b) => a.zone - b.zone || a.idx - b.idx)
+            .map(x => x.item);
+        const foods = saved.filter(i => i.group === 'Kuliner');
+        const dayCount = Math.max(1, Math.ceil((places.length || foods.length) / 2));
+        const days = Array.from({ length: dayCount }, () => ({ slots: [] }));
+
+        const perDay = Math.ceil(places.length / dayCount) || 0;
+        places.forEach((item, i) => {
+            const d = Math.min(dayCount - 1, Math.floor(i / perDay));
+            const used = days[d].slots.filter(s => s.slot === 'morning' || s.slot === 'afternoon').length;
+            days[d].slots.push({ slot: used === 0 ? 'morning' : 'afternoon', item });
+        });
+        foods.forEach((item, i) => {
+            const d = i % dayCount;
+            const usedFood = days[d].slots.filter(s => s.slot === 'lunch' || s.slot === 'dinner').length;
+            days[d].slots.push({ slot: usedFood === 0 ? 'lunch' : 'dinner', item });
+        });
+        days.forEach(day => day.slots.sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)));
+        return days.filter(day => day.slots.length > 0);
+    }
+
+    function renderItineraryHTML(saved, t) {
+        const p = tx().plan;
+        const days = buildItinerary(saved);
+        return `
+            <p class="itin-note">${p.note}</p>
+            ${days.map((day, i) => `
+                <div class="itin-day">
+                    <h4>${fillTpl(p.day, { n: i + 1 })}</h4>
+                    ${day.slots.map(s => {
+                        const loc = getLocalizedCardText(s.item);
+                        return `
+                            <div class="itin-slot">
+                                <span class="itin-time">${p.slots[s.slot]}</span>
+                                <div><a href="${pathPrefix}${s.item.path}">${loc.title}</a><small>${s.item.loc}</small></div>
+                            </div>`;
+                    }).join('')}
+                </div>`).join('')}`;
+    }
+
+    function buildItineraryText(saved) {
+        const p = tx().plan;
+        const lines = [p.title, ''];
+        buildItinerary(saved).forEach((day, i) => {
+            lines.push(fillTpl(p.day, { n: i + 1 }));
+            day.slots.forEach(s => lines.push(`  • ${p.slots[s.slot]}: ${getLocalizedCardText(s.item).title} (${s.item.loc})`));
+            lines.push('');
+        });
+        return lines.join('\n').trim();
+    }
+
+    const itineraryBtn = document.createElement('button');
+    itineraryBtn.type = 'button';
+    itineraryBtn.className = 'btn btn-itinerary';
+    itineraryBtn.id = 'itineraryBtn';
+    (function mountItineraryBtn() {
+        const footer = planDrawer.querySelector('.plan-drawer-footer');
+        if (footer) footer.insertBefore(itineraryBtn, footer.firstChild);
+    })();
+    itineraryBtn.addEventListener('click', () => {
+        planView = planView === 'itinerary' ? 'list' : 'itinerary';
+        syncPlanUI();
+    });
+
+    function paintItineraryBtn() {
+        const p = tx().plan;
+        const hasItems = getSavedPlan().length > 0;
+        if (!hasItems) planView = 'list';
+        itineraryBtn.style.display = hasItems ? '' : 'none';
+        itineraryBtn.innerHTML = planView === 'itinerary'
+            ? `<i class="fas fa-list-ul"></i> <span>${p.back}</span>`
+            : `<i class="fas fa-route"></i> <span>${p.itinerary}</span>`;
+    }
+
+    // Dipanggil setiap kali daftar Rencana berubah (dari syncPlanUI)
+    function refreshPlannerFromPlan() {
+        paintItineraryBtn();
+        paintShareRow();
+        if (budgetCard && document.getElementById('budgetResult')) updateBudgetResult();
+        if (quizCard && quizState.step >= QUIZ_TAGS.length) renderQuiz();
+    }
+
+    // Dipanggil setiap kali bahasa berganti (dari applyLanguage)
+    function applyExtraLanguage() {
+        const t = tx();
+        paintThemeButton();
+        paintItineraryBtn();
+
+        const navPlanner = document.querySelector('#nav-menu a[href="#perencana"]');
+        if (navPlanner) navPlanner.textContent = t.navPlanner;
+        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        setText('plannerKicker', t.plannerKicker);
+        setText('plannerTitle', t.plannerTitle);
+        setText('plannerSubtitle', t.plannerSub);
+
+        applyWave2Language();
+        renderStats();
+        if (statsEl && statsAnimated) statsEl.querySelectorAll('.stat-num').forEach(el => { el.textContent = el.getAttribute('data-count'); });
+        renderWeather();
+        renderQuiz();
+        renderBudget();
+    }
+
+    // =====================================================================
+    // 25–36. GELOMBANG 2
+    //   Toast • Gambar tangguh • Pencarian 2.0 • Aksesibilitas • Lightbox Pro
+    //   Rute & Pager Detail • Bagikan/Cetak Rencana • Urutkan • PWA & Offline
+    // =====================================================================
+    const VIEWED_KEY = 'wisatasampang_viewed_v1';
+    const INSTALL_DISMISS_KEY = 'wisatasampang_install_dismissed_v1';
+
+    const Z = {
+        id: {
+            skip: 'Lewati ke konten utama',
+            toast: {
+                added: '{name} ditambahkan ke Rencana', removed: '{name} dihapus dari Rencana', view: 'Lihat', undo: 'Urungkan',
+                linkCopied: 'Tautan rencana disalin',
+                offline: 'Kamu sedang offline. Halaman yang pernah dibuka tetap bisa diakses.', online: 'Kembali online',
+                updateAvail: 'Versi baru tersedia', reload: 'Muat ulang',
+                autoLang: 'Bahasa diatur otomatis sesuai perangkatmu. Ubah lewat menu bahasa di atas.'
+            },
+            search: { recent: 'Terakhir dilihat', suggested: 'Disarankan', hint: '↑ ↓ pilih · Enter buka · Esc tutup', open: 'Cari (/)' },
+            detail: { directions: 'Petunjuk Arah', findFood: 'Cari Tempat Makan', prev: 'Sebelumnya', next: 'Berikutnya', pagerLabel: 'Navigasi antar destinasi' },
+            lightbox: { close: 'Tutup galeri', prev: 'Foto sebelumnya', next: 'Foto berikutnya', zoom: 'Perbesar foto' },
+            plan: {
+                share: 'Bagikan', whatsapp: 'WhatsApp', print: 'Cetak / PDF', shareTitle: 'Rencana Wisata Sampang',
+                importTitle: 'Rencana kunjungan dibagikan', importBody: 'Seseorang membagikan rencana berisi {n} tempat. Simpan ke Rencana-mu?',
+                importAccept: 'Simpan & Lihat', importDismiss: 'Abaikan', imported: '{n} tempat ditambahkan ke Rencana', printHead: 'Itinerary Wisata Sampang'
+            },
+            sort: { label: 'Urutkan', def: 'Rekomendasi', rating: 'Rating tertinggi', az: 'Nama A–Z' },
+            install: { title: 'Pasang Wisata Sampang', body: 'Akses cepat dan bisa dibuka offline langsung dari layar utama.', install: 'Pasang', later: 'Nanti', installed: 'Aplikasi terpasang. Selamat menjelajah!' }
+        },
+        en: {
+            skip: 'Skip to main content',
+            toast: {
+                added: '{name} added to your Plan', removed: '{name} removed from your Plan', view: 'View', undo: 'Undo',
+                linkCopied: 'Plan link copied',
+                offline: 'You are offline. Pages you have opened before are still available.', online: 'Back online',
+                updateAvail: 'A new version is available', reload: 'Reload',
+                autoLang: 'Language was set automatically from your device. Change it from the language menu above.'
+            },
+            search: { recent: 'Recently viewed', suggested: 'Suggested', hint: '↑ ↓ select · Enter open · Esc close', open: 'Search (/)' },
+            detail: { directions: 'Get Directions', findFood: 'Find Where to Eat', prev: 'Previous', next: 'Next', pagerLabel: 'Browse destinations' },
+            lightbox: { close: 'Close gallery', prev: 'Previous photo', next: 'Next photo', zoom: 'Enlarge photo' },
+            plan: {
+                share: 'Share', whatsapp: 'WhatsApp', print: 'Print / PDF', shareTitle: 'Sampang Trip Plan',
+                importTitle: 'A trip plan was shared with you', importBody: 'Someone shared a plan with {n} places. Save it to your Plan?',
+                importAccept: 'Save & View', importDismiss: 'Dismiss', imported: '{n} places added to your Plan', printHead: 'Sampang Trip Itinerary'
+            },
+            sort: { label: 'Sort', def: 'Recommended', rating: 'Top rated', az: 'Name A–Z' },
+            install: { title: 'Install Wisata Sampang', body: 'Faster access and offline use straight from your home screen.', install: 'Install', later: 'Not now', installed: 'App installed. Happy exploring!' }
+        },
+        ar: {
+            skip: 'تخطَّ إلى المحتوى الرئيسي',
+            toast: {
+                added: 'تمت إضافة {name} إلى خطتك', removed: 'تمت إزالة {name} من خطتك', view: 'عرض', undo: 'تراجع',
+                linkCopied: 'تم نسخ رابط الخطة',
+                offline: 'أنت غير متصل بالإنترنت. الصفحات التي زرتها سابقًا ما زالت متاحة.', online: 'عاد الاتصال بالإنترنت',
+                updateAvail: 'يتوفر إصدار جديد', reload: 'تحديث',
+                autoLang: 'تم ضبط اللغة تلقائيًا حسب جهازك. يمكنك تغييرها من قائمة اللغة أعلاه.'
+            },
+            search: { recent: 'شوهد مؤخرًا', suggested: 'مقترحات', hint: '↑ ↓ للاختيار · Enter للفتح · Esc للإغلاق', open: 'بحث (/)' },
+            detail: { directions: 'الاتجاهات', findFood: 'ابحث عن مكان لتناول الطعام', prev: 'السابق', next: 'التالي', pagerLabel: 'التنقل بين الوجهات' },
+            lightbox: { close: 'إغلاق المعرض', prev: 'الصورة السابقة', next: 'الصورة التالية', zoom: 'تكبير الصورة' },
+            plan: {
+                share: 'مشاركة', whatsapp: 'واتساب', print: 'طباعة / PDF', shareTitle: 'خطة رحلة سامبانغ',
+                importTitle: 'تمت مشاركة خطة رحلة معك', importBody: 'شارك أحدهم خطة تضم {n} أماكن. هل تريد حفظها في خطتك؟',
+                importAccept: 'حفظ وعرض', importDismiss: 'تجاهل', imported: 'تمت إضافة {n} أماكن إلى خطتك', printHead: 'برنامج رحلة سامبانغ'
+            },
+            sort: { label: 'ترتيب', def: 'المقترح', rating: 'الأعلى تقييمًا', az: 'الاسم (أ–ي)' },
+            install: { title: 'ثبّت تطبيق ويساتا سامبانغ', body: 'وصول أسرع ويعمل دون إنترنت من الشاشة الرئيسية.', install: 'تثبيت', later: 'لاحقًا', installed: 'تم تثبيت التطبيق. رحلة سعيدة!' }
+        },
+        zh: {
+            skip: '跳到主要内容',
+            toast: {
+                added: '已将“{name}”加入行程', removed: '已从行程移除“{name}”', view: '查看', undo: '撤销',
+                linkCopied: '行程链接已复制',
+                offline: '你当前处于离线状态，已访问过的页面仍可打开。', online: '网络已恢复',
+                updateAvail: '有新版本可用', reload: '刷新',
+                autoLang: '已根据你的设备自动设置语言，可在上方语言菜单中更改。'
+            },
+            search: { recent: '最近浏览', suggested: '推荐', hint: '↑ ↓ 选择 · Enter 打开 · Esc 关闭', open: '搜索 (/)' },
+            detail: { directions: '路线导航', findFood: '查找用餐地点', prev: '上一个', next: '下一个', pagerLabel: '景点导航' },
+            lightbox: { close: '关闭相册', prev: '上一张', next: '下一张', zoom: '放大图片' },
+            plan: {
+                share: '分享', whatsapp: 'WhatsApp', print: '打印 / PDF', shareTitle: '三邦旅行行程',
+                importTitle: '收到分享的行程', importBody: '有人分享了包含 {n} 个地点的行程，要保存到你的行程中吗？',
+                importAccept: '保存并查看', importDismiss: '忽略', imported: '已添加 {n} 个地点到行程', printHead: '三邦旅行行程'
+            },
+            sort: { label: '排序', def: '推荐', rating: '评分最高', az: '名称 A–Z' },
+            install: { title: '安装三邦旅游应用', body: '从主屏幕快速打开，离线也能使用。', install: '安装', later: '以后再说', installed: '应用已安装，旅途愉快！' }
+        },
+        mad: {
+            skip: 'Loncèng ka èssè otama',
+            toast: {
+                added: '{name} ètambâi ka Rencana', removed: '{name} èbhusak dâri Rencana', view: 'Oladhi', undo: 'Bâliaghi',
+                linkCopied: 'Tautan rencana èsalin',
+                offline: 'Samangkèn offline. Halaman sè perna èbukka’ pagghun bisa èbukka’.', online: 'Online polè',
+                updateAvail: 'Versi anyar bâdâ', reload: 'Muat olang',
+                autoLang: 'Bhâsa èator otomatis noro’ perangkat. Obâ lèbât menu bhâsa è attas.'
+            },
+            search: { recent: 'Sè palèng anyar èoladhi', suggested: 'Èsaranaghi', hint: '↑ ↓ pèlè · Enter bukka’ · Esc totop', open: 'Sarè (/)' },
+            detail: { directions: 'Pètodhu Jhâlân', findFood: 'Sarè Kennengngan Ngakan', prev: 'Sabellunna', next: 'Saterrossa', pagerLabel: 'Navigasi antar-destinasi' },
+            lightbox: { close: 'Totop galeri', prev: 'Foto sabellunna', next: 'Foto saterrossa', zoom: 'Pabhâjheng foto' },
+            plan: {
+                share: 'Bâgi', whatsapp: 'WhatsApp', print: 'Cèta’ / PDF', shareTitle: 'Rencana Wisata Sampang',
+                importTitle: 'Rencana kunjungan èbâgi', importBody: 'Bâdâ orèng mâgi rencana sè aèssè {n} kennengngan. Sèmpen ka Rencana?',
+                importAccept: 'Sèmpen & Oladhi', importDismiss: 'Abâiaghi', imported: '{n} kennengngan ètambâi ka Rencana', printHead: 'Itinerary Wisata Sampang'
+            },
+            sort: { label: 'Orot', def: 'Rekomendasi', rating: 'Rating palèng tèngghi', az: 'Nyama A–Z' },
+            install: { title: 'Pasang Wisata Sampang', body: 'Aksès lekkas bân bisa èbukka’ offline dâri layar otama.', install: 'Pasang', later: 'Sabbhân', installed: 'Aplikasi ampon tapasan. Sèlamat ajhâlân!' }
+        }
+    };
+    const tz = () => Z[currentLang] || Z.id;
+    const escHtml = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const normalizeText = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').trim();
+
+    function highlightText(text, query) {
+        const raw = String(text);
+        const nq = normalizeText(query);
+        const nt = normalizeText(raw);
+        if (!nq || nt.length !== raw.length) return escHtml(raw);
+        const i = nt.indexOf(nq.split(/\s+/)[0]);
+        const len = nq.split(/\s+/)[0].length;
+        if (i < 0 || !len) return escHtml(raw);
+        return `${escHtml(raw.slice(0, i))}<mark>${escHtml(raw.slice(i, i + len))}</mark>${escHtml(raw.slice(i + len))}`;
+    }
+
+    // ---------------------------------------------------------------
+    // 25. Toast
+    // ---------------------------------------------------------------
+    const toastHost = document.createElement('div');
+    toastHost.className = 'toast-host';
+    toastHost.setAttribute('role', 'status');
+    toastHost.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastHost);
+
+    function showToast(message, opts) {
+        const o = opts || {};
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<i class="fas ${o.icon || 'fa-circle-check'}" aria-hidden="true"></i><span class="toast-msg"></span>`;
+        el.querySelector('.toast-msg').textContent = message;
+        let timer = null;
+        const dismiss = () => {
+            clearTimeout(timer);
+            el.classList.remove('show');
+            setTimeout(() => el.remove(), 260);
+        };
+        if (o.actionLabel) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'toast-action';
+            btn.textContent = o.actionLabel;
+            btn.addEventListener('click', () => { if (o.onAction) o.onAction(); dismiss(); });
+            el.appendChild(btn);
+        }
+        toastHost.appendChild(el);
+        while (toastHost.children.length > 3) toastHost.firstElementChild.remove();
+        requestAnimationFrame(() => el.classList.add('show'));
+        timer = setTimeout(dismiss, o.duration || 4200);
+        return dismiss;
+    }
+
+    let suppressPlanToast = false;
+    function notifyPlanChange(added, item) {
+        if (suppressPlanToast) return;
+        const z = tz().toast;
+        const name = getLocalizedCardText(item).title;
+        if (added) {
+            showToast(fillTpl(z.added, { name }), { icon: 'fa-bookmark', actionLabel: z.view, onAction: openPlanDrawer });
+        } else {
+            showToast(fillTpl(z.removed, { name }), {
+                icon: 'fa-trash-can', actionLabel: z.undo,
+                onAction: () => { suppressPlanToast = true; togglePlanItem(item); suppressPlanToast = false; }
+            });
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // 26. Gambar tangguh: lazy-load + placeholder bila gambar gagal dimuat
+    // ---------------------------------------------------------------
+    function fallbackImageSrc(label) {
+        const text = escHtml(String(label || 'Wisata Sampang').slice(0, 38));
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">`
+            + `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f1414"/><stop offset="1" stop-color="#1a1716"/></linearGradient></defs>`
+            + `<rect width="640" height="400" fill="url(#g)"/>`
+            + `<g stroke="#c8961e" stroke-width="3"><path d="M215 190c5-26 33-42 68-44l40 4 40-3c30-1 54 10 62 28l-8 28-44 8-40-6-44 12-52-10c-14-4-24-10-22-17z" fill="#ffffff22"/><circle cx="325" cy="178" r="9" fill="#ffffff"/></g>`
+            + `<text x="320" y="288" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#ffffff">${text}</text>`
+            + `<text x="320" y="322" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" fill="#c8961e">WISATA SAMPANG</text></svg>`;
+        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function applyImageFallback(img) {
+        if (!img || img.dataset.fallback) return;
+        img.dataset.fallback = '1';
+        img.removeAttribute('srcset');
+        img.src = fallbackImageSrc(img.alt);
+        img.classList.add('img-fallback');
+    }
+
+    document.addEventListener('error', (e) => {
+        const el = e.target;
+        if (el && el.tagName === 'IMG' && el.getAttribute('src')) applyImageFallback(el);
+    }, true);
+
+    document.querySelectorAll('img').forEach(img => {
+        if (!img.hasAttribute('loading') && !img.closest('.hero-editorial, header, .detail-image')) img.loading = 'lazy';
+        img.decoding = 'async';
+        if (img.getAttribute('src') && img.complete && img.naturalWidth === 0) applyImageFallback(img);
+    });
+
+    // ---------------------------------------------------------------
+    // 27. Aksesibilitas: skip-link, fokus dialog, jebakan Tab
+    // ---------------------------------------------------------------
+    const mainTarget = document.querySelector('.detail-page') || document.querySelector('.hero-editorial');
+    const skipLink = document.createElement('a');
+    skipLink.className = 'skip-link';
+    skipLink.href = '#main-content';
+    if (mainTarget) {
+        mainTarget.id = mainTarget.id === 'home' ? 'home' : 'main-content';
+        mainTarget.setAttribute('tabindex', '-1');
+        skipLink.setAttribute('href', `#${mainTarget.id}`);
+        skipLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            mainTarget.focus({ preventScroll: true });
+            window.scrollTo({ top: Math.max(0, mainTarget.offsetTop - 74), behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+        document.body.insertBefore(skipLink, document.body.firstChild);
+    }
+
+    function focusableIn(root) {
+        return Array.from(root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetParent !== null || el === document.activeElement);
+    }
+
+    // Menjaga fokus tetap di dalam dialog yang terbuka & mengembalikannya saat ditutup
+    function manageDialog(el, getInitialFocus) {
+        let lastFocused = null;
+        let wasOpen = el.classList.contains('open');
+        new MutationObserver(() => {
+            const open = el.classList.contains('open');
+            if (open && !wasOpen) {
+                lastFocused = document.activeElement;
+                setTimeout(() => {
+                    const target = (getInitialFocus && getInitialFocus()) || focusableIn(el)[0] || el;
+                    if (target && target.focus) target.focus();
+                }, 70);
+            } else if (!open && wasOpen && lastFocused && lastFocused.focus) {
+                lastFocused.focus();
+            }
+            wasOpen = open;
+        }).observe(el, { attributes: true, attributeFilter: ['class'] });
+
+        el.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !el.classList.contains('open')) return;
+            const items = focusableIn(el);
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+    }
+
+    const searchBoxEl = searchModal.querySelector('.search-modal-box');
+    if (searchBoxEl) searchBoxEl.setAttribute('aria-modal', 'true');
+    planDrawer.setAttribute('role', 'dialog');
+    planDrawer.setAttribute('aria-modal', 'true');
+    planDrawer.setAttribute('aria-labelledby', 'planDrawerTitle');
+    manageDialog(searchModal, () => globalSearchInput);
+    manageDialog(planDrawer, () => closePlanBtn);
+
+    // ---------------------------------------------------------------
+    // 28. Pencarian 2.0: pintasan keyboard, navigasi panah, terakhir dilihat
+    // ---------------------------------------------------------------
+    function getViewed() {
+        try { const v = JSON.parse(localStorage.getItem(VIEWED_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+    }
+    function pushViewed(path) {
+        try {
+            const list = [path].concat(getViewed().filter(p => p !== path)).slice(0, 8);
+            localStorage.setItem(VIEWED_KEY, JSON.stringify(list));
+        } catch (e) { /* abaikan */ }
+    }
+    if (isDetailPage && CATALOG.some(i => i.path === currentDetailPath)) pushViewed(currentDetailPath);
+
+    const searchHint = document.createElement('div');
+    searchHint.className = 'search-hint';
+    if (searchBoxEl) searchBoxEl.appendChild(searchHint);
+
+    if (globalSearchInput) {
+        globalSearchInput.addEventListener('keydown', (e) => {
+            const items = Array.from(globalSearchResults.querySelectorAll('.search-result-item'));
+            if (!items.length) return;
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                let next = searchActiveIndex + (e.key === 'ArrowDown' ? 1 : -1);
+                if (next >= items.length) next = 0;
+                if (next < 0) next = items.length - 1;
+                searchActiveIndex = next;
+                items.forEach((el, i) => {
+                    el.classList.toggle('active', i === next);
+                    el.setAttribute('aria-selected', String(i === next));
+                });
+                items[next].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter') {
+                const target = items[searchActiveIndex >= 0 ? searchActiveIndex : 0];
+                if (target) { e.preventDefault(); window.location.href = target.getAttribute('href'); }
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable);
+        const combo = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k';
+        const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
+        if (combo || slash) {
+            e.preventDefault();
+            if (!searchModal.classList.contains('open')) openSearchModal();
+        }
+    });
+
+    // ---------------------------------------------------------------
+    // 29. Lightbox Pro: navigasi foto, keyboard, swipe, penghitung
+    // ---------------------------------------------------------------
+    const galleryItems = Array.from(document.querySelectorAll('.gallery-item img'));
+    const lightbox = { modal: null, idx: 0 };
+    if (galleryItems.length > 0) {
+        const modal = document.createElement('div');
+        modal.className = 'lightbox-modal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.innerHTML = `
+            <button type="button" class="lightbox-close" data-lb="close"><i class="fas fa-times"></i></button>
+            <button type="button" class="lightbox-nav prev" data-lb="prev"><i class="fas fa-chevron-left"></i></button>
+            <figure class="lightbox-figure">
+                <img alt="">
+                <figcaption><span class="lb-caption"></span><span class="lb-counter"></span></figcaption>
+            </figure>
+            <button type="button" class="lightbox-nav next" data-lb="next"><i class="fas fa-chevron-right"></i></button>
+        `;
+        document.body.appendChild(modal);
+        lightbox.modal = modal;
+        const lbImg = modal.querySelector('img');
+        const lbCaption = modal.querySelector('.lb-caption');
+        const lbCounter = modal.querySelector('.lb-counter');
+        const multi = galleryItems.length > 1;
+        modal.classList.toggle('single', !multi);
+
+        function showPhoto(i) {
+            lightbox.idx = (i + galleryItems.length) % galleryItems.length;
+            const src = galleryItems[lightbox.idx];
+            delete lbImg.dataset.fallback;
+            lbImg.classList.remove('img-fallback');
+            lbImg.src = src.dataset.fallback ? src.src : (src.currentSrc || src.src);
+            lbImg.alt = src.alt || 'Galeri Wisata Sampang';
+            lbCaption.textContent = src.alt || '';
+            lbCounter.textContent = `${lightbox.idx + 1} / ${galleryItems.length}`;
+        }
+        const openPhoto = (i) => { showPhoto(i); modal.classList.add('open'); };
+        const closePhoto = () => modal.classList.remove('open');
+
+        galleryItems.forEach((img, i) => {
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.addEventListener('click', () => openPhoto(i));
+            img.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhoto(i); }
+            });
+        });
+
+        modal.addEventListener('click', (e) => {
+            const act = e.target.closest('[data-lb]');
+            if (act) {
+                const k = act.getAttribute('data-lb');
+                if (k === 'close') closePhoto();
+                else showPhoto(lightbox.idx + (k === 'next' ? 1 : -1));
+            } else if (e.target === modal || e.target.classList.contains('lightbox-figure')) closePhoto();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('open')) return;
+            const rtl = document.documentElement.dir === 'rtl';
+            if (e.key === 'ArrowRight') showPhoto(lightbox.idx + (rtl ? -1 : 1));
+            if (e.key === 'ArrowLeft') showPhoto(lightbox.idx + (rtl ? 1 : -1));
+        });
+
+        let touchX = null;
+        modal.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        modal.addEventListener('touchend', (e) => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            touchX = null;
+            if (Math.abs(dx) > 50) showPhoto(lightbox.idx + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+
+        manageDialog(modal, () => modal.querySelector('.lightbox-close'));
+    }
+
+    // ---------------------------------------------------------------
+    // 30. Halaman detail: petunjuk arah + navigasi antar-destinasi
+    // ---------------------------------------------------------------
+    const detailItem = isDetailPage ? CATALOG.find(i => i.path === currentDetailPath) : null;
+    let directionsBtn = null;
+    let pagerEl = null;
+    if (detailItem) {
+        const actionsBar = document.querySelector('.detail-actions');
+        if (actionsBar) {
+            const isFood = detailItem.group === 'Kuliner';
+            const q = encodeURIComponent(`${detailItem.title} Sampang Madura`);
+            directionsBtn = document.createElement('a');
+            directionsBtn.className = 'detail-action-btn';
+            directionsBtn.target = '_blank';
+            directionsBtn.rel = 'noopener';
+            directionsBtn.href = isFood
+                ? `https://www.google.com/maps/search/?api=1&query=${q}`
+                : `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+            directionsBtn.innerHTML = `<i class="fas ${isFood ? 'fa-utensils' : 'fa-diamond-turn-right'}"></i> <span></span>`;
+            actionsBar.appendChild(directionsBtn);
+        }
+
+        const siblings = CATALOG.filter(i => i.group === detailItem.group);
+        const pos = siblings.findIndex(i => i.path === detailItem.path);
+        if (siblings.length > 1 && pos >= 0) {
+            const prev = siblings[(pos - 1 + siblings.length) % siblings.length];
+            const next = siblings[(pos + 1) % siblings.length];
+            pagerEl = document.createElement('nav');
+            pagerEl.className = 'detail-pager';
+            pagerEl.innerHTML = `
+                <a class="pager-link prev" href="../${prev.path}" rel="prev">
+                    <span class="pager-dir"><i class="fas fa-arrow-left"></i> <em data-pager="prev"></em></span>
+                    <strong data-pager-title="${prev.path}"></strong>
+                </a>
+                <a class="pager-link next" href="../${next.path}" rel="next">
+                    <span class="pager-dir"><em data-pager="next"></em> <i class="fas fa-arrow-right"></i></span>
+                    <strong data-pager-title="${next.path}"></strong>
+                </a>`;
+            const related = document.getElementById('relatedSection');
+            const container = document.querySelector('.detail-page .container');
+            if (related) related.parentNode.insertBefore(pagerEl, related);
+            else if (container) container.appendChild(pagerEl);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // 31. Bagikan, WhatsApp, Cetak & Impor Rencana
+    // ---------------------------------------------------------------
+    const slugOf = (p) => p.split('/').pop().replace('.html', '');
+    function planShareUrl(saved) {
+        const base = new URL(`${pathPrefix}index.html`, window.location.href);
+        base.hash = '';
+        base.search = '';
+        return `${base.toString()}?rencana=${saved.map(i => slugOf(i.path)).join(',')}`;
+    }
+
+    const shareRow = document.createElement('div');
+    shareRow.className = 'plan-share-row';
+    shareRow.innerHTML = `
+        <button type="button" class="mini-btn" id="planShareBtn"><i class="fas fa-share-nodes"></i> <span></span></button>
+        <a class="mini-btn" id="planWaBtn" target="_blank" rel="noopener" href="#"><i class="fab fa-whatsapp"></i> <span></span></a>
+        <button type="button" class="mini-btn" id="planPrintBtn"><i class="fas fa-print"></i> <span></span></button>`;
+    (function mountShareRow() {
+        const footer = planDrawer.querySelector('.plan-drawer-footer');
+        if (footer) footer.insertBefore(shareRow, footer.firstChild);
+    })();
+
+    const printHead = document.createElement('div');
+    printHead.className = 'print-head print-only';
+    planDrawer.insertBefore(printHead, planDrawer.firstChild);
+
+    function paintShareRow() {
+        const saved = getSavedPlan();
+        shareRow.style.display = saved.length ? '' : 'none';
+        if (!saved.length) return;
+        const wa = document.getElementById('planWaBtn');
+        const text = `${buildItineraryText(saved)}\n\n${planShareUrl(saved)}`;
+        if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    document.getElementById('planShareBtn').addEventListener('click', async () => {
+        const saved = getSavedPlan();
+        if (!saved.length) return;
+        const url = planShareUrl(saved);
+        const p = tz().plan;
+        if (navigator.share) {
+            try { await navigator.share({ title: p.shareTitle, text: buildItineraryText(saved), url }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        try { await navigator.clipboard.writeText(url); showToast(tz().toast.linkCopied, { icon: 'fa-link' }); }
+        catch (err) { window.prompt(p.shareTitle, url); }
+    });
+
+    document.getElementById('planPrintBtn').addEventListener('click', () => {
+        const saved = getSavedPlan();
+        if (!saved.length) return;
+        planView = 'itinerary';
+        syncPlanUI();
+        printHead.innerHTML = `<strong>${escHtml(tz().plan.printHead)}</strong><span>${escHtml(new Date().toLocaleDateString(LOCALES[currentLang] || 'id-ID', { dateStyle: 'long' }))} · ${escHtml(planShareUrl(saved))}</span>`;
+        document.body.classList.add('print-plan');
+        setTimeout(() => window.print(), 150);
+    });
+    window.addEventListener('afterprint', () => document.body.classList.remove('print-plan'));
+
+    // Impor rencana dari tautan (?rencana=slug1,slug2)
+    let importSheet = null;
+    (function setupImport() {
+        if (isDetailPage) return;
+        let param = null;
+        try { param = new URLSearchParams(window.location.search).get('rencana'); } catch (e) { /* abaikan */ }
+        if (!param) return;
+        const items = [];
+        param.split(',').slice(0, 30).forEach(slug => {
+            const found = CATALOG.find(i => slugOf(i.path) === slug.trim().toLowerCase());
+            if (found && !items.includes(found)) items.push(found);
+        });
+        try { window.history.replaceState(null, '', window.location.pathname + window.location.hash); } catch (e) { /* abaikan */ }
+        if (!items.length) return;
+
+        importSheet = document.createElement('div');
+        importSheet.className = 'import-sheet';
+        importSheet.setAttribute('role', 'dialog');
+        importSheet.setAttribute('aria-live', 'polite');
+        document.body.appendChild(importSheet);
+        const render = () => {
+            const p = tz().plan;
+            importSheet.innerHTML = `
+                <i class="fas fa-route import-icon" aria-hidden="true"></i>
+                <div class="import-body">
+                    <strong>${escHtml(p.importTitle)}</strong>
+                    <p>${escHtml(fillTpl(p.importBody, { n: items.length }))}</p>
+                    <small>${items.slice(0, 4).map(i => escHtml(getLocalizedCardText(i).title)).join(' • ')}${items.length > 4 ? ' …' : ''}</small>
+                    <div class="import-actions">
+                        <button type="button" class="mini-btn primary" data-imp="ok">${escHtml(p.importAccept)}</button>
+                        <button type="button" class="mini-btn" data-imp="no">${escHtml(p.importDismiss)}</button>
+                    </div>
+                </div>`;
+        };
+        render();
+        importSheet._render = render;
+        requestAnimationFrame(() => importSheet.classList.add('show'));
+        importSheet.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-imp]');
+            if (!btn) return;
+            if (btn.getAttribute('data-imp') === 'ok') {
+                const merged = getSavedPlan();
+                items.forEach(it => { if (!merged.some(m => m.path === it.path)) merged.push(it); });
+                savePlan(merged);
+                planView = 'itinerary';
+                syncPlanUI();
+                openPlanDrawer();
+                showToast(fillTpl(tz().plan.imported, { n: items.length }), { icon: 'fa-circle-check' });
+            }
+            importSheet.classList.remove('show');
+            setTimeout(() => { importSheet.remove(); importSheet = null; }, 300);
+        });
+    })();
+
+    // ---------------------------------------------------------------
+    // 32. Urutkan kartu (rekomendasi / rating / A–Z)
+    // ---------------------------------------------------------------
+    const sortControls = [];
+    function setupSort(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+        const cards = Array.from(section.querySelectorAll('.grid-item'));
+        const host = section.querySelector('.filter-buttons');
+        if (!host || cards.length < 2) return;
+        const ratingOf = (card) => {
+            const el = card.querySelector('.rating');
+            const m = el && el.textContent.match(/[0-9]+(?:[.,][0-9]+)?/);
+            return m ? parseFloat(m[0].replace(',', '.')) : null;
+        };
+        const hasRatings = cards.filter(c => ratingOf(c) !== null).length >= cards.length / 2;
+        const wrap = document.createElement('label');
+        wrap.className = 'sort-wrap';
+        wrap.innerHTML = `<span class="sort-label"></span><select class="sort-select"></select>`;
+        host.appendChild(wrap);
+        const select = wrap.querySelector('select');
+        const ctrl = { select, label: wrap.querySelector('.sort-label'), hasRatings };
+        sortControls.push(ctrl);
+
+        select.addEventListener('change', () => {
+            const mode = select.value;
+            if (mode === 'default') { cards.forEach(c => { c.style.order = ''; }); return; }
+            const sorted = cards.slice().sort((a, b) => {
+                if (mode === 'rating') return (ratingOf(b) ?? -1) - (ratingOf(a) ?? -1);
+                const ta = (a.querySelector('h3') || a).textContent.trim();
+                const tb = (b.querySelector('h3') || b).textContent.trim();
+                return ta.localeCompare(tb, LOCALES[currentLang] || 'id');
+            });
+            sorted.forEach((c, i) => { c.style.order = String(i); });
+        });
+    }
+    ['wisata', 'kuliner', 'sejarah'].forEach(setupSort);
+
+    // ---------------------------------------------------------------
+    // 33. PWA: service worker, status offline, banner pasang aplikasi
+    // ---------------------------------------------------------------
+    let deferredInstall = null;
+    let installBanner = null;
+
+    function installDismissedRecently() {
+        try { const t = Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0); return t && Date.now() - t < 14 * 24 * 3600 * 1000; } catch (e) { return false; }
+    }
+
+    function removeInstallBanner() {
+        if (!installBanner) return;
+        installBanner.classList.remove('show');
+        const el = installBanner;
+        installBanner = null;
+        setTimeout(() => el.remove(), 300);
+    }
+
+    function renderInstallBanner() {
+        if (!installBanner) return;
+        const z = tz().install;
+        installBanner.innerHTML = `
+            <img src="${pathPrefix}assets/icons/icon-192.png" alt="" width="44" height="44">
+            <div class="install-text"><strong>${escHtml(z.title)}</strong><span>${escHtml(z.body)}</span></div>
+            <div class="install-actions">
+                <button type="button" class="mini-btn primary" data-inst="yes">${escHtml(z.install)}</button>
+                <button type="button" class="mini-btn" data-inst="no">${escHtml(z.later)}</button>
+            </div>`;
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstall = e;
+        if (installDismissedRecently() || installBanner) return;
+        setTimeout(() => {
+            if (!deferredInstall || installBanner) return;
+            installBanner = document.createElement('div');
+            installBanner.className = 'install-banner';
+            installBanner.setAttribute('role', 'dialog');
+            installBanner.setAttribute('aria-label', tz().install.title);
+            document.body.appendChild(installBanner);
+            renderInstallBanner();
+            installBanner.addEventListener('click', async (ev) => {
+                const btn = ev.target.closest('[data-inst]');
+                if (!btn) return;
+                if (btn.getAttribute('data-inst') === 'yes' && deferredInstall) {
+                    deferredInstall.prompt();
+                    try { await deferredInstall.userChoice; } catch (err) { /* abaikan */ }
+                    deferredInstall = null;
+                } else {
+                    try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (err) { /* abaikan */ }
+                }
+                removeInstallBanner();
+            });
+            requestAnimationFrame(() => installBanner && installBanner.classList.add('show'));
+        }, 6000);
+    });
+
+    window.addEventListener('appinstalled', () => {
+        deferredInstall = null;
+        removeInstallBanner();
+        showToast(tz().install.installed, { icon: 'fa-mobile-screen-button' });
+    });
+
+    window.addEventListener('offline', () => showToast(tz().toast.offline, { icon: 'fa-wifi', duration: 6000 }));
+    window.addEventListener('online', () => {
+        showToast(tz().toast.online, { icon: 'fa-wifi' });
+        if (weatherCard && weatherState.status === 'error') loadWeather(true);
+    });
+
+    if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register(`${pathPrefix}sw.js`).then(reg => {
+                reg.addEventListener('updatefound', () => {
+                    const worker = reg.installing;
+                    if (!worker) return;
+                    worker.addEventListener('statechange', () => {
+                        if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                            showToast(tz().toast.updateAvail, {
+                                icon: 'fa-rotate', duration: 15000, actionLabel: tz().toast.reload,
+                                onAction: () => worker.postMessage('SKIP_WAITING')
+                            });
+                        }
+                    });
+                });
+            }).catch(() => { /* SW opsional */ });
+        });
+        let reloading = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!hadController || reloading) return;
+            reloading = true;
+            window.location.reload();
+        });
+    }
+
+    // ---------------------------------------------------------------
+    // 34. Terapkan bahasa untuk elemen gelombang 2 (dipanggil dari applyExtraLanguage)
+    // ---------------------------------------------------------------
+    function applyWave2Language() {
+        const z = tz();
+        skipLink.textContent = z.skip;
+        searchHint.textContent = z.search.hint;
+        if (openSearchBtn) { openSearchBtn.title = z.search.open; }
+
+        if (lightbox.modal) {
+            const q = (sel, label) => { const el = lightbox.modal.querySelector(sel); if (el) el.setAttribute('aria-label', label); };
+            q('[data-lb="close"]', z.lightbox.close);
+            q('[data-lb="prev"]', z.lightbox.prev);
+            q('[data-lb="next"]', z.lightbox.next);
+            lightbox.modal.setAttribute('aria-label', z.lightbox.zoom);
+        }
+        galleryItems.forEach(img => img.setAttribute('aria-label', `${z.lightbox.zoom}: ${img.alt || ''}`));
+
+        if (detailItem) {
+            if (directionsBtn) directionsBtn.querySelector('span').textContent = detailItem.group === 'Kuliner' ? z.detail.findFood : z.detail.directions;
+            if (pagerEl) {
+                pagerEl.setAttribute('aria-label', z.detail.pagerLabel);
+                pagerEl.querySelector('[data-pager="prev"]').textContent = z.detail.prev;
+                pagerEl.querySelector('[data-pager="next"]').textContent = z.detail.next;
+                pagerEl.querySelectorAll('[data-pager-title]').forEach(el => {
+                    const item = byPath(el.getAttribute('data-pager-title'));
+                    if (item) el.textContent = getLocalizedCardText(item).title;
+                });
+            }
+        }
+
+        const setShare = (id, label) => { const s = document.querySelector(`#${id} span`); if (s) s.textContent = label; };
+        setShare('planShareBtn', z.plan.share);
+        setShare('planWaBtn', z.plan.whatsapp);
+        setShare('planPrintBtn', z.plan.print);
+        paintShareRow();
+
+        sortControls.forEach(c => {
+            c.label.textContent = z.sort.label;
+            const current = c.select.value || 'default';
+            c.select.innerHTML = `<option value="default">${z.sort.def}</option>`
+                + (c.hasRatings ? `<option value="rating">${z.sort.rating}</option>` : '')
+                + `<option value="az">${z.sort.az}</option>`;
+            c.select.value = Array.from(c.select.options).some(o => o.value === current) ? current : 'default';
+        });
+
+        if (installBanner) renderInstallBanner();
+        if (importSheet && importSheet._render) importSheet._render();
+        applyDetailProLanguage();
+    }
+
+    // ---------------------------------------------------------------
+    // 37. DETAIL PRO: hero sinematik, kartu info, dengarkan (TTS),
+    //     tips berkunjung, peta, galeri bento, reveal, bar aksi mobile
+    // ---------------------------------------------------------------
+    var DP = null;
+    (function initDetailPro() {
+        if (!isDetailPage || !detailItem) return;
+        const section = document.querySelector('.detail-page');
+        const container = section && section.querySelector('.container');
+        const header = document.querySelector('.detail-header');
+        const breadcrumb = document.getElementById('detailBreadcrumb');
+        const content = document.querySelector('.detail-content');
+        const info = document.querySelector('.detail-info');
+        const meta = document.querySelector('.detail-meta');
+        const mainImg = document.querySelector('.detail-image img');
+        const gallery = document.querySelector('.detail-gallery');
+        if (!section || !container || !header || !content || !info) return;
+
+        const I18N = {
+            id: {
+                scroll: 'Gulir', read: (n) => `${n} menit baca`, listen: 'Dengarkan', stop: 'Berhenti',
+                facts: 'Info Singkat', map: 'Lokasi di Peta', openMap: 'Buka di Google Maps',
+                ratingLabel: 'Rating Pengunjung', of5: 'dari 5', tipsEyebrow: 'Sebelum Berangkat', share: 'Bagikan',
+                copied: 'Tautan disalin', photos: (n) => `${n} foto`, save: 'Simpan', saved: 'Tersimpan', dir: 'Rute', food: 'Cari',
+                tipsTitle: { Wisata: 'Tips Berkunjung', Kuliner: 'Tips Menikmati', Sejarah: 'Etika Berkunjung' },
+                tips: {
+                    Wisata: [['Waktu Terbaik', 'Datang pagi (07.00–10.00) atau sore menjelang senja untuk cuaca sejuk dan cahaya foto terbaik.'], ['Pakaian Nyaman', 'Kenakan pakaian ringan, alas kaki anti-selip, topi, dan tabir surya.'], ['Siapkan Tunai', 'Tiket, parkir, dan warung sekitar umumnya lebih mudah dibayar tunai.'], ['Jaga Kebersihan', 'Bawa pulang sampahmu dan hormati warga serta aturan setempat.']],
+                    Kuliner: [['Hindari Jam Ramai', 'Datang sebelum jam makan siang (11.00) atau sore agar tidak antre panjang.'], ['Level Pedas', 'Sambal khas Madura cukup pedas; minta dipisah bila kurang suka pedas.'], ['Pilih yang Lokal', 'Warung lokal yang ramai pembeli biasanya pertanda rasa yang otentik.'], ['Untuk Oleh-Oleh', 'Tanyakan versi bungkus atau kemasan untuk dibawa pulang.']],
+                    Sejarah: [['Pakaian Sopan', 'Kenakan pakaian tertutup dan sopan, terutama di area makam dan masjid.'], ['Jaga Ketenangan', 'Hormati peziarah dengan menjaga suara dan tidak mengganggu ibadah.'], ['Izin Memotret', 'Tanyakan juru kunci atau pengelola sebelum memotret area tertentu.'], ['Dengar Kisahnya', 'Juru kunci atau pemandu lokal bisa menceritakan sejarah yang tak tertulis.']]
+                }
+            },
+            en: {
+                scroll: 'Scroll', read: (n) => `${n} min read`, listen: 'Listen', stop: 'Stop',
+                facts: 'Quick Facts', map: 'On the Map', openMap: 'Open in Google Maps',
+                ratingLabel: 'Visitor Rating', of5: 'out of 5', tipsEyebrow: 'Before You Go', share: 'Share',
+                copied: 'Link copied', photos: (n) => `${n} photos`, save: 'Save', saved: 'Saved', dir: 'Route', food: 'Find',
+                tipsTitle: { Wisata: 'Visiting Tips', Kuliner: 'Tasting Tips', Sejarah: 'Visitor Etiquette' },
+                tips: {
+                    Wisata: [['Best Time', 'Come in the morning (7–10 AM) or late afternoon for cooler weather and the best light.'], ['Dress Comfortably', 'Wear light clothes, non-slip footwear, a hat, and sunscreen.'], ['Bring Cash', 'Tickets, parking, and nearby stalls are usually easier to pay in cash.'], ['Keep It Clean', 'Take your trash home and respect locals and local rules.']],
+                    Kuliner: [['Avoid Peak Hours', 'Arrive before lunch (11 AM) or in the afternoon to skip long queues.'], ['Spice Level', 'Madurese sambal is quite hot; ask for it on the side if you prefer mild.'], ['Go Local', 'A busy local stall is usually a sign of authentic flavor.'], ['Take Some Home', 'Ask for a packed or boxed version to bring home as a souvenir.']],
+                    Sejarah: [['Dress Modestly', 'Wear modest, covered clothing, especially at tombs and mosques.'], ['Keep Quiet', 'Respect pilgrims by keeping your voice down and not disturbing prayers.'], ['Ask Before Photos', 'Check with the caretaker before photographing certain areas.'], ['Hear the Stories', 'Caretakers and local guides share history you won’t find in books.']]
+                }
+            },
+            ar: {
+                scroll: 'مرّر', read: (n) => `${n} دقائق قراءة`, listen: 'استمع', stop: 'إيقاف',
+                facts: 'معلومات سريعة', map: 'على الخريطة', openMap: 'افتح في خرائط جوجل',
+                ratingLabel: 'تقييم الزوار', of5: 'من 5', tipsEyebrow: 'قبل أن تذهب', share: 'مشاركة',
+                copied: 'تم نسخ الرابط', photos: (n) => `${n} صور`, save: 'حفظ', saved: 'محفوظ', dir: 'الطريق', food: 'بحث',
+                tipsTitle: { Wisata: 'نصائح الزيارة', Kuliner: 'نصائح التذوق', Sejarah: 'آداب الزيارة' },
+                tips: {
+                    Wisata: [['أفضل وقت', 'تعال صباحًا (7–10) أو قبيل الغروب لطقس ألطف وأجمل إضاءة للصور.'], ['ملابس مريحة', 'ارتدِ ملابس خفيفة وحذاءً مانعًا للانزلاق وقبعة وواقي شمس.'], ['احمل نقودًا', 'التذاكر والمواقف والأكشاك القريبة تُدفع غالبًا نقدًا.'], ['حافظ على النظافة', 'خذ نفاياتك معك واحترم السكان والقواعد المحلية.']],
+                    Kuliner: [['تجنّب الزحام', 'تعال قبل الغداء (11) أو بعد الظهر لتجنب الطوابير الطويلة.'], ['درجة الحرارة', 'السامبال المادوري حار؛ اطلبه منفصلًا إن كنت لا تحب الحار.'], ['اختر المحلي', 'الكشك المحلي المزدحم علامة غالبًا على الطعم الأصيل.'], ['هدية للأهل', 'اسأل عن نسخة مغلّفة لتأخذها معك.']],
+                    Sejarah: [['لباس محتشم', 'ارتدِ ملابس محتشمة خاصة في المقابر والمساجد.'], ['الهدوء', 'احترم الزوار بخفض صوتك وعدم إزعاج المصلين.'], ['استأذن للتصوير', 'اسأل القائم على المكان قبل تصوير بعض المناطق.'], ['استمع للحكايات', 'القائمون والمرشدون المحليون يروون تاريخًا غير مكتوب.']]
+                }
+            },
+            zh: {
+                scroll: '向下', read: (n) => `阅读约 ${n} 分钟`, listen: '朗读', stop: '停止',
+                facts: '速览信息', map: '地图位置', openMap: '在 Google 地图中打开',
+                ratingLabel: '游客评分', of5: '满分 5', tipsEyebrow: '出发之前', share: '分享',
+                copied: '链接已复制', photos: (n) => `${n} 张照片`, save: '收藏', saved: '已收藏', dir: '路线', food: '查找',
+                tipsTitle: { Wisata: '游览贴士', Kuliner: '品尝贴士', Sejarah: '参观礼仪' },
+                tips: {
+                    Wisata: [['最佳时间', '早上（7–10点）或傍晚前往，天气凉爽，光线最适合拍照。'], ['穿着舒适', '穿轻便衣物和防滑鞋，戴帽子并涂防晒霜。'], ['备好现金', '门票、停车和周边小摊通常使用现金更方便。'], ['保持清洁', '带走垃圾，尊重当地居民和规定。']],
+                    Kuliner: [['避开高峰', '午饭前（11点）或下午前往，避免长时间排队。'], ['辣度提醒', '马都拉辣酱较辣，不吃辣可要求分开放。'], ['选择本地店', '顾客多的本地小店通常味道更地道。'], ['打包带走', '可询问打包或盒装，作为伴手礼。']],
+                    Sejarah: [['衣着得体', '请穿着端庄，尤其是在陵墓和清真寺区域。'], ['保持安静', '尊重朝拜者，轻声细语，不打扰礼拜。'], ['拍照先问', '在某些区域拍照前请先征得管理人同意。'], ['聆听故事', '守墓人和当地向导会讲述书本之外的历史。']]
+                }
+            },
+            mad: {
+                scroll: 'Gulir', read: (n) => `${n} mènit bâca`, listen: 'Dhingngaghi', stop: 'Ambu',
+                facts: 'Info Singkat', map: 'Kennengngan è Pèta', openMap: 'Bukka’ è Google Maps',
+                ratingLabel: 'Rating Pengunjung', of5: 'dâri 5', tipsEyebrow: 'Sabellunna Mangkat', share: 'Bâgi',
+                copied: 'Tautan èsalin', photos: (n) => `${n} foto`, save: 'Sèmpen', saved: 'Tarsèmpen', dir: 'Jhâlân', food: 'Sarè',
+                tipsTitle: { Wisata: 'Tips Èntar', Kuliner: 'Tips Nyicipi', Sejarah: 'Etika Èntar' },
+                tips: {
+                    Wisata: [['Bâkto Palèng Bhâghus', 'Dâteng lagghu (07.00–10.00) otabâ sorè kaangghuy hawa sejjuk bân cahya foto palèng bhâghus.'], ['Kalambhi Nyaman', 'Angghuy kalambhi tèpès, sandhal sè ta’ lècèn, topi, bân tabir surya.'], ['Siyapaghi Pèssè Tunai', 'Tiket, parkir, bân bârung sakètar lebbi ghâmpang èbâjâr tunai.'], ['Jâgâ Kabersèyan', 'Ghibâ molè sampana bân hormati atoran warga setempat.']],
+                    Kuliner: [['Èndhâri Jhâm Rammè', 'Dâteng sabellunna jhâm ngakan sèyang (11.00) sopajâ ta’ antre lanjhâng.'], ['Tingkat Peddhis', 'Sambhâl khas Madhurâ cokop peddhis; mènta èpèsa bilâ ta’ kowat peddhis.'], ['Pèlè Bârung Lokal', 'Bârung lokal sè rammè biasana tandhâ rassa otèntik.'], ['Kaangghuy Olè-Olè', 'Tanyaaghi versi bhungkos kaangghuy èghibâ molè.']],
+                    Sejarah: [['Kalambhi Sopan', 'Angghuy kalambhi sè totop bân sopan, otamana è makam bân masjid.'], ['Jâgâ Katenangan', 'Hormati peziarah kalabân ajâgâ sowara.'], ['Èdhi Mèlo Foto', 'Tanyaaghi ka juru konci sabellunna motrèt kennengngan tertentu.'], ['Dhingngaghi Caretana', 'Juru konci bisa nyarètaaghi sajhârâ sè ta’ tatolès è buku.']]
+                }
+            }
+        };
+        const TIP_ICONS = {
+            Wisata: ['fa-sun', 'fa-shirt', 'fa-wallet', 'fa-leaf'],
+            Kuliner: ['fa-clock', 'fa-pepper-hot', 'fa-store', 'fa-bag-shopping'],
+            Sejarah: ['fa-user-shield', 'fa-volume-xmark', 'fa-camera', 'fa-book-open']
+        };
+        const GROUP_ICON = { Wisata: 'fa-umbrella-beach', Kuliner: 'fa-utensils', Sejarah: 'fa-landmark' };
+        const group = detailItem.group;
+        const heroSrc = (mainImg && (mainImg.getAttribute('src') || mainImg.src)) || detailItem.img;
+
+        section.classList.add('dp-pro');
+        if (!container.id) container.id = 'dpMain';
+
+        // ---- Hero sinematik ----
+        const hero = document.createElement('div');
+        hero.className = 'dp-hero';
+        hero.innerHTML = `
+            <div class="dp-hero-bg" aria-hidden="true"><div class="dp-hero-img"></div></div>
+            <div class="dp-hero-shade" aria-hidden="true"></div>
+            <div class="container dp-hero-inner">
+                <div class="dp-hero-badges">
+                    <span class="dp-badge dp-badge-group"><i class="fas ${GROUP_ICON[group] || 'fa-map'}"></i> <span data-dp="group"></span></span>
+                    <span class="dp-badge dp-badge-tag" data-dp="tag"></span>
+                </div>
+            </div>
+            <a href="#${container.id}" class="dp-scroll-cue"><span data-dp="scroll"></span><i class="fas fa-chevron-down"></i></a>`;
+        const heroImgEl = hero.querySelector('.dp-hero-img');
+        heroImgEl.style.backgroundImage = `url("${String(heroSrc).replace(/"/g, '%22')}")`;
+        const probe = new Image();
+        probe.onerror = () => hero.classList.add('dp-hero--noimg');
+        probe.src = heroSrc;
+
+        const heroInner = hero.querySelector('.dp-hero-inner');
+        if (breadcrumb) heroInner.insertBefore(breadcrumb, heroInner.firstChild);
+        heroInner.appendChild(header);
+        const chips = document.createElement('div');
+        chips.className = 'dp-chips';
+        const actionsBar = header.querySelector('.detail-actions');
+        if (actionsBar) header.insertBefore(chips, actionsBar); else header.appendChild(chips);
+        section.insertBefore(hero, container);
+
+        // Parallax halus
+        const heroBg = hero.querySelector('.dp-hero-bg');
+        if (!reduceMotion) {
+            let ticking = false;
+            const onScroll = () => {
+                ticking = false;
+                const y = window.scrollY;
+                if (y > hero.offsetHeight + 100) return;
+                heroBg.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+                heroInner.style.opacity = String(Math.max(0, 1 - y / (hero.offsetHeight * 0.9)));
+            };
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        }
+
+        // ---- Artikel: waktu baca + dengarkan ----
+        info.classList.add('dp-article');
+        const h2 = info.querySelector('h2');
+        const bar = document.createElement('div');
+        bar.className = 'dp-article-bar';
+        bar.innerHTML = `
+            <span class="dp-readtime"><i class="far fa-clock"></i> <span data-dp="readtime"></span></span>
+            <button type="button" class="dp-listen-btn" data-dp-listen><i class="fas fa-volume-high"></i> <span data-dp="listen"></span><span class="dp-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+        if (h2) h2.insertAdjacentElement('afterend', bar); else info.insertBefore(bar, info.firstChild);
+
+        const synth = window.speechSynthesis;
+        const listenBtn = bar.querySelector('[data-dp-listen]');
+        let speaking = false;
+        function stopSpeech() {
+            if (synth) synth.cancel();
+            speaking = false;
+            paintListen();
+        }
+        function paintListen() {
+            const L = I18N[currentLang] || I18N.id;
+            listenBtn.classList.toggle('is-playing', speaking);
+            listenBtn.querySelector('i').className = speaking ? 'fas fa-stop' : 'fas fa-volume-high';
+            listenBtn.querySelector('[data-dp="listen"]').textContent = speaking ? L.stop : L.listen;
+            info.classList.toggle('dp-reading', speaking);
+        }
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+            listenBtn.hidden = true;
+        } else {
+            listenBtn.addEventListener('click', () => {
+                if (speaking) { stopSpeech(); return; }
+                const h1 = header.querySelector('h1');
+                const sub = header.querySelector('p');
+                const parts = [h1 && h1.textContent, sub && sub.textContent]
+                    .concat(Array.from(info.querySelectorAll('p')).map(p => p.textContent))
+                    .filter(Boolean).join('. ');
+                const chunks = parts.match(/[^.!?。！？]+[.!?。！？]*/g) || [parts];
+                const langCode = { id: 'id-ID', en: 'en-US', ar: 'ar-SA', zh: 'zh-CN' }[currentLang] || 'id-ID';
+                const voice = (synth.getVoices() || []).find(v => v.lang && v.lang.toLowerCase().startsWith(langCode.slice(0, 2)));
+                synth.cancel();
+                chunks.forEach((txt, i) => {
+                    const u = new SpeechSynthesisUtterance(txt.trim());
+                    u.lang = langCode;
+                    if (voice) u.voice = voice;
+                    u.rate = 1;
+                    if (i === chunks.length - 1) u.onend = () => { speaking = false; paintListen(); };
+                    u.onerror = () => { speaking = false; paintListen(); };
+                    synth.speak(u);
+                });
+                speaking = true;
+                paintListen();
+            });
+            window.addEventListener('pagehide', () => synth.cancel());
+        }
+
+        // ---- Sidebar: skor, info singkat, peta ----
+        const aside = document.createElement('aside');
+        aside.className = 'dp-aside';
+        const mapQuery = encodeURIComponent(`${detailItem.title}, Sampang, Madura`);
+        const mapHref = directionsBtn ? directionsBtn.href : `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+        aside.innerHTML = `
+            <div class="dp-card dp-score" data-dp="score"></div>
+            <div class="dp-card dp-facts"><h3 class="dp-card-title"><i class="fas fa-circle-info"></i> <span data-dp="facts"></span></h3></div>
+            <div class="dp-card dp-map">
+                <h3 class="dp-card-title"><i class="fas fa-map-location-dot"></i> <span data-dp="map"></span></h3>
+                <div class="dp-map-frame"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escHtml(detailItem.title)}" src="https://maps.google.com/maps?q=${mapQuery}&z=13&output=embed"></iframe></div>
+                <a class="dp-map-link" href="${mapHref}" target="_blank" rel="noopener"><span data-dp="openMap"></span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>`;
+        if (meta) aside.querySelector('.dp-facts').appendChild(meta);
+        content.appendChild(aside);
+
+        // ---- Tips berkunjung ----
+        const tips = document.createElement('div');
+        tips.className = 'dp-tips';
+        tips.innerHTML = `
+            <div class="dp-section-head"><span class="dp-eyebrow" data-dp="tipsEyebrow"></span><h2 data-dp="tipsTitle"></h2></div>
+            <div class="dp-tips-grid">
+                ${(TIP_ICONS[group] || TIP_ICONS.Wisata).map((ic, i) => `
+                    <div class="dp-tip">
+                        <span class="dp-tip-num">0${i + 1}</span>
+                        <span class="dp-tip-icon"><i class="fas ${ic}"></i></span>
+                        <h3 data-dp-tip-title="${i}"></h3>
+                        <div class="dp-tip-text" data-dp-tip-text="${i}"></div>
+                    </div>`).join('')}
+            </div>`;
+        content.insertAdjacentElement('afterend', tips);
+
+        // ---- Galeri bento ----
+        let galCount = null;
+        if (gallery) {
+            const items = gallery.querySelectorAll('.gallery-item');
+            items.forEach(it => {
+                const z = document.createElement('span');
+                z.className = 'dp-gal-zoom';
+                z.setAttribute('aria-hidden', 'true');
+                z.innerHTML = '<i class="fas fa-expand"></i>';
+                it.appendChild(z);
+            });
+            const gh2 = gallery.querySelector('h2');
+            if (gh2) {
+                const head = document.createElement('div');
+                head.className = 'dp-gallery-head';
+                gh2.parentNode.insertBefore(head, gh2);
+                head.appendChild(gh2);
+                galCount = document.createElement('span');
+                galCount.className = 'dp-gal-count';
+                galCount.dataset.n = String(items.length);
+                head.appendChild(galCount);
+            }
+        }
+
+        // ---- Reveal saat scroll ----
+        if ('IntersectionObserver' in window && !reduceMotion) {
+            const targets = Array.from(document.querySelectorAll('.dp-article, .dp-aside .dp-card, .dp-tips .dp-section-head, .dp-tip, .detail-gallery .dp-gallery-head, .detail-gallery .gallery-item, .detail-pager, .related-section'));
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(en => {
+                    if (en.isIntersecting) { en.target.classList.add('dp-in'); io.unobserve(en.target); }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            targets.forEach(el => {
+                const sibs = el.parentNode ? Array.from(el.parentNode.children) : [];
+                el.classList.add('dp-reveal');
+                el.style.setProperty('--dp-delay', `${Math.max(0, sibs.indexOf(el)) % 4 * 90}ms`);
+                io.observe(el);
+            });
+        }
+
+        // ---- Bar aksi mobile ----
+        const mbar = document.createElement('div');
+        mbar.className = 'dp-mobile-bar';
+        mbar.innerHTML = `
+            <button type="button" data-dpm="save"><i class="far fa-bookmark"></i><span></span></button>
+            <a data-dpm="dir" href="${mapHref}" target="_blank" rel="noopener"><i class="fas ${group === 'Kuliner' ? 'fa-utensils' : 'fa-diamond-turn-right'}"></i><span></span></a>
+            <button type="button" data-dpm="share"><i class="fas fa-share-nodes"></i><span></span></button>`;
+        document.body.appendChild(mbar);
+        const mSave = mbar.querySelector('[data-dpm="save"]');
+        const paintMobileSave = () => {
+            const L = I18N[currentLang] || I18N.id;
+            const s = isSaved(detailItem.path);
+            mSave.classList.toggle('saved', s);
+            mSave.querySelector('i').className = s ? 'fas fa-bookmark' : 'far fa-bookmark';
+            mSave.querySelector('span').textContent = s ? L.saved : L.save;
+        };
+        mSave.addEventListener('click', () => { togglePlanItem(detailItem); paintMobileSave(); });
+        const deskSave = document.getElementById('detailSaveBtn');
+        if (deskSave && 'MutationObserver' in window) new MutationObserver(paintMobileSave).observe(deskSave, { attributes: true, attributeFilter: ['class'] });
+        mbar.querySelector('[data-dpm="share"]').addEventListener('click', async () => {
+            const L = I18N[currentLang] || I18N.id;
+            const h1 = header.querySelector('h1');
+            const title = `${h1 ? h1.textContent : detailItem.title} - Wisata Sampang`;
+            if (navigator.share) {
+                try { await navigator.share({ title, url: window.location.href }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+            }
+            try { if (navigator.clipboard) await navigator.clipboard.writeText(window.location.href); } catch (e) { /* abaikan */ }
+            showToast(L.copied, { icon: 'fa-link' });
+        });
+        const toggleBar = () => {
+            const on = window.scrollY > hero.offsetHeight * 0.75;
+            mbar.classList.toggle('show', on);
+            document.body.classList.toggle('dp-bar-on', on);
+        };
+        window.addEventListener('scroll', toggleBar, { passive: true });
+        toggleBar();
+
+        DP = { I18N, group, hero, header, info, chips, aside, tips, galCount, mbar, paintMobileSave, stopSpeech, isSpeaking: () => speaking, paintListen };
+    })();
+
+    function starsHTML(v) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+            if (v >= i - 0.25) html += '<i class="fas fa-star"></i>';
+            else if (v >= i - 0.75) html += '<i class="fas fa-star-half-stroke"></i>';
+            else html += '<i class="far fa-star"></i>';
+        }
+        return html;
+    }
+
+    function splitMeta(text) {
+        const m = String(text).match(/^([^:：]+)[:：]\s*(.+)$/);
+        return m ? { label: m[1].trim(), value: m[2].trim() } : { label: '', value: String(text).trim() };
+    }
+
+    function applyDetailProLanguage() {
+        if (!DP) return;
+        const L = DP.I18N[currentLang] || DP.I18N.id;
+        const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
+        const set = (key, val) => document.querySelectorAll(`[data-dp="${key}"]`).forEach(el => { el.textContent = val; });
+        if (DP.isSpeaking()) DP.stopSpeech(); else DP.paintListen();
+
+        const loc = getLocalizedCardText(detailItem);
+        set('group', (t.groups && t.groups[DP.group]) || DP.group);
+        set('tag', loc.cat || detailItem.tag);
+        set('scroll', L.scroll);
+        set('facts', L.facts);
+        set('map', L.map);
+        set('openMap', L.openMap);
+        set('tipsEyebrow', L.tipsEyebrow);
+        set('tipsTitle', L.tipsTitle[DP.group] || L.tipsTitle.Wisata);
+        (L.tips[DP.group] || L.tips.Wisata).forEach((tip, i) => {
+            const h = DP.tips.querySelector(`[data-dp-tip-title="${i}"]`);
+            const p = DP.tips.querySelector(`[data-dp-tip-text="${i}"]`);
+            if (h) h.textContent = tip[0];
+            if (p) p.textContent = tip[1];
+        });
+        if (DP.galCount) DP.galCount.textContent = L.photos(DP.galCount.dataset.n);
+
+        // Waktu baca
+        const txt = Array.from(DP.info.querySelectorAll('p')).map(p => p.textContent).join(' ');
+        const mins = currentLang === 'zh'
+            ? Math.max(1, Math.round(txt.replace(/\s/g, '').length / 400))
+            : Math.max(1, Math.round(txt.split(/\s+/).filter(Boolean).length / 200));
+        set('readtime', L.read(mins));
+
+        // Info singkat: pecah label / nilai + chip hero
+        const chipHTML = [];
+        let historyMeta = null;
+        document.querySelectorAll('.detail-meta-item').forEach(el => {
+            const icon = el.querySelector('i');
+            const iconClass = icon ? icon.className : 'fas fa-info-circle';
+            let parts;
+            if (el.querySelector('.dp-meta-txt')) {
+                parts = { label: el.querySelector('small').textContent, value: el.querySelector('strong').textContent };
+            } else {
+                parts = splitMeta(el.textContent);
+                el.innerHTML = `<i class="${iconClass}"></i><span class="dp-meta-txt"><small>${escHtml(parts.label)}</small><strong>${escHtml(parts.value)}</strong></span>`;
+            }
+            if (/fa-history|fa-clock-rotate-left/.test(iconClass)) historyMeta = { iconClass, ...parts };
+            if (!/fa-tag/.test(iconClass)) chipHTML.push(`<span class="dp-chip"><i class="${iconClass}"></i>${escHtml(parts.value)}</span>`);
+        });
+        DP.chips.innerHTML = chipHTML.join('');
+
+        // Kartu skor
+        const scoreEl = DP.aside.querySelector('[data-dp="score"]');
+        const ratingMeta = ORIG_DETAIL && ORIG_DETAIL.metas.find(m => /fa-star/.test(m.iconClass));
+        const rv = ratingMeta && ratingMeta.text.match(/(\d+(?:[.,]\d+)?)\s*\/\s*5/);
+        if (rv) {
+            const v = parseFloat(rv[1].replace(',', '.'));
+            scoreEl.className = 'dp-card dp-score';
+            scoreEl.innerHTML = `
+                <div class="dp-score-num">${v.toFixed(1)}</div>
+                <div class="dp-score-side">
+                    <div class="dp-stars" aria-hidden="true">${starsHTML(v)}</div>
+                    <div class="dp-score-label">${escHtml(L.ratingLabel)} · ${escHtml(L.of5)}</div>
+                </div>
+                <div class="dp-score-bar"><span style="width:${(v / 5) * 100}%"></span></div>`;
+        } else {
+            scoreEl.className = 'dp-card dp-score dp-score--alt';
+            const hm = historyMeta || { iconClass: `fas ${DP.group === 'Sejarah' ? 'fa-landmark' : 'fa-map'}`, label: (t.groups && t.groups[DP.group]) || DP.group, value: loc.cat || detailItem.tag };
+            scoreEl.innerHTML = `
+                <span class="dp-score-icon"><i class="${hm.iconClass}"></i></span>
+                <div class="dp-score-side">
+                    <div class="dp-score-label">${escHtml(hm.label)}</div>
+                    <div class="dp-score-value">${escHtml(hm.value)}</div>
+                </div>`;
+        }
+
+        // Bar mobile
+        const dirSpan = DP.mbar.querySelector('[data-dpm="dir"] span');
+        if (dirSpan) dirSpan.textContent = DP.group === 'Kuliner' ? L.food : L.dir;
+        const shareSpan = DP.mbar.querySelector('[data-dpm="share"] span');
+        if (shareSpan) shareSpan.textContent = L.share;
+        DP.paintMobileSave();
+    }
+
+    if (autoLangApplied) {
+        setTimeout(() => showToast(tz().toast.autoLang, { icon: 'fa-language', duration: 6500 }), 1200);
+    }
+
+    // 38. Tab interaktif Sejarah Jembatan Suramadu & Sebelumnya
+    const suramaduTabs = document.querySelectorAll('.suramadu-tab');
+    const suramaduPanels = document.querySelectorAll('.suramadu-panel');
+    if (suramaduTabs.length && suramaduPanels.length) {
+        suramaduTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-suramadu-tab');
+                suramaduTabs.forEach(t => {
+                    const active = t === tab;
+                    t.classList.toggle('active', active);
+                    t.setAttribute('aria-selected', String(active));
+                });
+                suramaduPanels.forEach(p => {
+                    p.classList.toggle('active', p.getAttribute('data-suramadu-panel') === target);
+                });
+            });
+        });
+    }
 
     applyLanguage(currentLang);
     toggleBackToTopButton();
