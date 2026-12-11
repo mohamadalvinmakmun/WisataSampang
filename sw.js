@@ -6,7 +6,7 @@
    - Gambar luar   : hanya disimpan bila respons "ok" (CORS); gambar opaque TIDAK disimpan
                      (menghindari pembengkakan kuota penyimpanan)
    Naikkan VERSION setiap kali ada perubahan besar agar cache lama dibersihkan. */
-const VERSION = 'v3.3.0';
+const VERSION = 'v3.5.0';
 const CORE = `ws-core-${VERSION}`;
 const PAGES = `ws-pages-${VERSION}`;
 const ASSETS = `ws-assets-${VERSION}`;
@@ -56,11 +56,15 @@ async function staleWhileRevalidate(request, cacheName) {
 
 async function networkFirstPage(request) {
   const cache = await caches.open(PAGES);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4000);
   try {
-    const res = await fetch(request);
+    const res = await fetch(request, { signal: ctrl.signal });
+    clearTimeout(timer);
     if (res && res.ok) cache.put(request, res.clone()).catch(() => {});
     return res;
   } catch (err) {
+    clearTimeout(timer);
     const cached = (await cache.match(request, { ignoreSearch: true })) || (await caches.match(request, { ignoreSearch: true }));
     if (cached) return cached;
     const offline = await caches.match('offline.html');

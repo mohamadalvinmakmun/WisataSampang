@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
     const isDetailPage = Boolean(document.querySelector('.detail-page'));
     const pathPrefix = isDetailPage ? '../' : '';
+    // Gambar lokal (assets/img/...) otomatis diberi awalan folder; URL luar / data: dibiarkan apa adanya
+    const imgSrc = (u) => (!u || /^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(u)) ? u : pathPrefix + u;
     const STORAGE_KEY = 'wisatasampang_plan_v1';
     const LANG_KEY = 'wisatasampang_lang_v1';
 
@@ -18,31 +20,41 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Katalog lengkap 24 destinasi, kuliner, dan situs sejarah
     const CATALOG = [
-        { path: 'wisata/pantaicamplong.html', group: 'Wisata', tag: 'Pantai', title: 'Pantai Camplong', loc: 'Camplong', img: 'https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg' },
-        { path: 'wisata/airterjuntoroan.html', group: 'Wisata', tag: 'Alam', title: 'Air Terjun Toroan', loc: 'Banyuates', img: 'https://img.inews.co.id/media/600/files/inews_new/2019/03/13/madura.jpg?1552467874268' },
-        { path: 'wisata/pulaumandangin.html', group: 'Wisata', tag: 'Pantai', title: 'Pulau Mandangin', loc: 'Sampang', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTMBiGvWXoY97MQgtvWtf80V2rUDIPI7bMdvAuapAlvFO6kFG9UWu2FoIa&s=10' },
-        { path: 'wisata/bukitjaddih.html', group: 'Wisata', tag: 'Alam', title: 'Bukit Jaddih', loc: 'Jaddih', img: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/07/30/65/img-20170102-005423-658.jpg?w=1200&h=-1&s=1' },
-        { path: 'wisata/goalebar.html', group: 'Wisata', tag: 'Alam', title: 'Goa Lebar Madura', loc: 'Madura', img: 'https://cdn.suaranetwork.com/images/2022/08/06/b7caddb6ea4d.jpg' },
-        { path: 'wisata/baharigiliketapang.html', group: 'Wisata', tag: 'Pantai', title: 'Bahari Giliketapang', loc: 'Ketapang', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxV_cp4AVVWq1g8dNh994o6exsPjp6idAFzLAdjBrXbEXCk3m-teJuzf0&s=10' },
-        { path: 'wisata/aluntrunjoyo.html', group: 'Wisata', tag: 'Keluarga', title: 'Alun Alun Trunjoyo', loc: 'Kota Sampang', img: 'https://jatimnet.com/jinet/assets/media/news/news/image_front/IMG-20231018-WA0030.jpg.2000x1333_q85_crop.jpg' },
-        { path: 'wisata/sampangwaterpark.html', group: 'Wisata', tag: 'Keluarga', title: 'Sampang Water Park', loc: 'Kota Sampang', img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAkn8TcoSMTV5EBbdQADILLh1UFvuVa5yV-6TxkEJgBzMxaakc0QJBbXz7T2dVYLGtlF8QnXWM_lwbLuMGtfA5hYpFUny3_5HFmqBNM-3BZmqkRcDDGCHYSpt6WQNNLDNSf4XjWSIE1ZkUHq28t3BT_dh8PcBXQaDAhwbBldw13Votunqr9tDgfY-5ew/s450/RUTE%20DAN%20HTM%20SAMPANG%20WATERPARK,%20KOLAM%20RENANG%20TERBESAR%20DI%20MADURA2.png' },
-        { path: 'kuliner/satemadura.html', group: 'Kuliner', tag: 'Kuliner Ikonik', title: 'Sate Madura', loc: 'Khas Madura', img: 'https://cdn.suaranetwork.com/images/2025/01/17/851cdfcd7a5d.jpg' },
-        { path: 'kuliner/bebeksinjay.html', group: 'Kuliner', tag: 'Daging & Rempah', title: 'Bebek Sinjay', loc: 'Bangkalan', img: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/2e51e3a8-b63e-458b-bebe-683bce27833a_restaurant-image_1623989121188.jpg' },
-        { path: 'kuliner/nasikobel.html', group: 'Kuliner', tag: 'Kuliner Nelayan', title: 'Nasi Kobel', loc: 'Khas Sampang', img: 'https://img.okezone.com/content/2022/09/29/301/2677274/mengenal-nasi-kobel-makanan-nelayan-khas-sampang-madura-yang-melegenda-MFFWhwCWBU.JPG' },
-        { path: 'kuliner/lenolen.html', group: 'Kuliner', tag: 'Jajanan Tradisional', title: 'Len Olen', loc: 'Khas Sampang', img: 'https://awsimages.detik.net.id/community/media/visual/2021/03/30/lenjongan-yu-sum-2.jpeg?w=1280' },
-        { path: 'kuliner/nasiserpang.html', group: 'Kuliner', tag: 'Hidangan Pesisir', title: 'Nasi Serpang', loc: 'Khas Sampang', img: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/fab55ff0-22e8-4124-b9e7-0790065010bf_0b4322c3-7248-4eb0-99a7-4b688c38c765_Go-Biz_20190624_195649.jpeg' },
-        { path: 'kuliner/sotomadura.html', group: 'Kuliner', tag: 'Kuah Rempah', title: 'Soto Madura', loc: 'Khas Madura', img: 'https://rajominang.id/blog/uploads/images/202502/image_750x_67bf5652c99c6.jpg' },
-        { path: 'kuliner/lontongcampur.html', group: 'Kuliner', tag: 'Kuliner Rakyat', title: 'Lontong Campur', loc: 'Khas Sampang', img: 'https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/sinergimadura/2021/10/IMG-20211024-WA0004.jpg' },
-        { path: 'kuliner/kueladrang.html', group: 'Kuliner', tag: 'Oleh-Oleh Khas', title: 'Kue Ladrang', loc: 'Khas Sampang', img: 'https://pdbifiles.nos.jkt-1.neo.id/files/2018/12/13/azeee__184.jpg' },
-        { path: 'sejarah/masjidjamisampang.html', group: 'Sejarah', tag: 'Religi & Sejarah', title: "Masjid Jami' Sampang", loc: 'Pusat Kota', img: 'https://nativeindonesia.com/foto/2024/03/Masjid-Agung-Sampang-1.jpg' },
-        { path: 'sejarah/astatinggi.html', group: 'Sejarah', tag: 'Situs Keraton', title: 'Asta Tinggi', loc: 'Madura', img: 'https://img.okezone.com/content/2023/06/11/519/2828822/asta-tinggi-kompleks-pemakaman-raja-raja-sumenep-punya-aura-mistis-0EOnRV2ngf.jpg' },
-        { path: 'sejarah/wamassampang.html', group: 'Sejarah', tag: 'Arsip Budaya', title: 'Wamas Sampang', loc: 'Pusat Kota', img: 'https://assets.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/radarmadura/2019/09/wisata-arsip-masyarakat-wamas-satu-satunya-di-madura_m_155727.jpg' },
-        { path: 'sejarah/makamratuibu.html', group: 'Sejarah', tag: 'Ziarah Leluhur', title: 'Makam Ratu Ibu Sampang', loc: 'Madegen', img: 'https://nativeindonesia.com/foto/2024/03/makam-ratu-ibu-1.jpg' },
-        { path: 'sejarah/makampangerantjakraningrat.html', group: 'Sejarah', tag: 'Tokoh Sejarah', title: 'Makam Pangeran Tjakraningrat', loc: 'Sampang', img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9Mctj1gMPDD2sM0UWZ5kZY5-75rhNuQ6xuQFPKSwlF4Nv3BaZIjQ57vojPevUVrsz-hEbiiIXVJv6dWW4Hwm5jf5YsQGlMlWZgQGSSneZuw6YWfcqYpTnNDd2u7Y2O6h7sNyYZxNh8aY/s320/MAKAM+CAKRANINGRAT+IV.jpg' },
-        { path: 'sejarah/situsbabarantrunojoyo.html', group: 'Sejarah', tag: 'Arkeologi', title: 'Situs Pababaran Trunojoyo', loc: 'Aeng Sareh', img: 'https://www.tempatwisata.pro/users_media/3092/trunojoyo2.jpg' },
-        { path: 'sejarah/rumahadatmadura.html', group: 'Sejarah', tag: 'Arsitektur Adat', title: 'Rumah Adat Madura', loc: 'Sampang', img: 'https://beritalima.com/wp-content/uploads/2020/04/IMG_20200416_110716.jpg' },
-        { path: 'sejarah/monumenperjuangan.html', group: 'Sejarah', tag: 'Monumen', title: 'Monumen Perjuangan Sampang', loc: 'Pusat Kota', img: 'https://media.zcreators.id/crop/0x0:0x0/750x500/photo/indizone/2023/02/22/jzs7l0j/unik-monumen-kota-ini-berbentuk-tombak-ada-3-unsur-islam-di-dalamnya61.jpg' }
+        { path: 'wisata/pantaicamplong.html', group: 'Wisata', tag: 'Pantai', title: 'Pantai Camplong', loc: 'Camplong', img: 'https://nativeindonesia.com/foto/2024/03/pantai-camplong-sampang.jpg', quizTags: ['pantai', 'santai', 'keluarga', 'foto'], zone: 1 },
+        { path: 'wisata/airterjuntoroan.html', group: 'Wisata', tag: 'Alam', title: 'Air Terjun Toroan', loc: 'Banyuates', img: 'https://img.inews.co.id/media/600/files/inews_new/2019/03/13/madura.jpg?1552467874268', quizTags: ['alam', 'aktif', 'foto'], zone: 3 },
+        { path: 'wisata/pulaumandangin.html', group: 'Wisata', tag: 'Pantai', title: 'Pulau Mandangin', loc: 'Sampang', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTMBiGvWXoY97MQgtvWtf80V2rUDIPI7bMdvAuapAlvFO6kFG9UWu2FoIa&s=10', quizTags: ['pantai', 'aktif', 'foto'], zone: 1 },
+        { path: 'wisata/bukitjaddih.html', group: 'Wisata', tag: 'Alam', title: 'Bukit Jaddih', loc: 'Jaddih', img: 'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/07/30/65/img-20170102-005423-658.jpg?w=1200&h=-1&s=1', quizTags: ['alam', 'aktif', 'foto'], zone: 2 },
+        { path: 'wisata/goalebar.html', group: 'Wisata', tag: 'Alam', title: 'Goa Lebar Madura', loc: 'Madura', img: 'https://cdn.suaranetwork.com/images/2022/08/06/b7caddb6ea4d.jpg', quizTags: ['alam', 'aktif', 'edukatif'] },
+        { path: 'wisata/baharigiliketapang.html', group: 'Wisata', tag: 'Pantai', title: 'Bahari Giliketapang', loc: 'Ketapang', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxV_cp4AVVWq1g8dNh994o6exsPjp6idAFzLAdjBrXbEXCk3m-teJuzf0&s=10', quizTags: ['pantai', 'santai', 'foto', 'tenang'], zone: 3 },
+        { path: 'wisata/aluntrunjoyo.html', group: 'Wisata', tag: 'Keluarga', title: 'Alun Alun Trunjoyo', loc: 'Kota Sampang', img: 'https://jatimnet.com/jinet/assets/media/news/news/image_front/IMG-20231018-WA0030.jpg.2000x1333_q85_crop.jpg', quizTags: ['santai', 'keluarga'] },
+        { path: 'wisata/sampangwaterpark.html', group: 'Wisata', tag: 'Keluarga', title: 'Sampang Water Park', loc: 'Kota Sampang', img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAkn8TcoSMTV5EBbdQADILLh1UFvuVa5yV-6TxkEJgBzMxaakc0QJBbXz7T2dVYLGtlF8QnXWM_lwbLuMGtfA5hYpFUny3_5HFmqBNM-3BZmqkRcDDGCHYSpt6WQNNLDNSf4XjWSIE1ZkUHq28t3BT_dh8PcBXQaDAhwbBldw13Votunqr9tDgfY-5ew/s450/RUTE%20DAN%20HTM%20SAMPANG%20WATERPARK,%20KOLAM%20RENANG%20TERBESAR%20DI%20MADURA2.png', quizTags: ['aktif', 'keluarga'] },
+        { path: 'kuliner/satemadura.html', group: 'Kuliner', tag: 'Kuliner Ikonik', title: 'Sate Madura', loc: 'Khas Madura', img: 'https://cdn.suaranetwork.com/images/2025/01/17/851cdfcd7a5d.jpg', quizTags: ['kuliner', 'santai', 'keluarga'] },
+        { path: 'kuliner/bebeksinjay.html', group: 'Kuliner', tag: 'Daging & Rempah', title: 'Bebek Sinjay', loc: 'Bangkalan', img: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/2e51e3a8-b63e-458b-bebe-683bce27833a_restaurant-image_1623989121188.jpg', quizTags: ['kuliner', 'santai', 'keluarga'] },
+        { path: 'kuliner/nasikobel.html', group: 'Kuliner', tag: 'Kuliner Nelayan', title: 'Nasi Kobel', loc: 'Khas Sampang', img: 'https://img.okezone.com/content/2022/09/29/301/2677274/mengenal-nasi-kobel-makanan-nelayan-khas-sampang-madura-yang-melegenda-MFFWhwCWBU.JPG', quizTags: ['kuliner', 'edukatif'] },
+        { path: 'kuliner/lenolen.html', group: 'Kuliner', tag: 'Jajanan Tradisional', title: 'Len Olen', loc: 'Khas Sampang', img: 'https://awsimages.detik.net.id/community/media/visual/2021/03/30/lenjongan-yu-sum-2.jpeg?w=1280', quizTags: ['kuliner', 'santai'] },
+        { path: 'kuliner/nasiserpang.html', group: 'Kuliner', tag: 'Hidangan Pesisir', title: 'Nasi Serpang', loc: 'Khas Sampang', img: 'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/fab55ff0-22e8-4124-b9e7-0790065010bf_0b4322c3-7248-4eb0-99a7-4b688c38c765_Go-Biz_20190624_195649.jpeg', quizTags: ['kuliner', 'tenang'] },
+        { path: 'kuliner/sotomadura.html', group: 'Kuliner', tag: 'Kuah Rempah', title: 'Soto Madura', loc: 'Khas Madura', img: 'https://rajominang.id/blog/uploads/images/202502/image_750x_67bf5652c99c6.jpg', quizTags: ['kuliner', 'santai', 'keluarga'] },
+        { path: 'kuliner/lontongcampur.html', group: 'Kuliner', tag: 'Kuliner Rakyat', title: 'Lontong Campur', loc: 'Khas Sampang', img: 'https://assets.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/sinergimadura/2021/10/IMG-20211024-WA0004.jpg', quizTags: ['kuliner', 'santai', 'tenang'] },
+        { path: 'kuliner/kueladrang.html', group: 'Kuliner', tag: 'Oleh-Oleh Khas', title: 'Kue Ladrang', loc: 'Khas Sampang', img: 'https://pdbifiles.nos.jkt-1.neo.id/files/2018/12/13/azeee__184.jpg', quizTags: ['kuliner', 'edukatif', 'keluarga'] },
+        { path: 'sejarah/masjidjamisampang.html', group: 'Sejarah', tag: 'Religi & Sejarah', title: "Masjid Jami' Sampang", loc: 'Pusat Kota', img: 'https://nativeindonesia.com/foto/2024/03/Masjid-Agung-Sampang-1.jpg', quizTags: ['sejarah', 'tenang', 'edukatif'] },
+        { path: 'sejarah/astatinggi.html', group: 'Sejarah', tag: 'Situs Keraton', title: 'Asta Tinggi', loc: 'Madura', img: 'https://img.okezone.com/content/2023/06/11/519/2828822/asta-tinggi-kompleks-pemakaman-raja-raja-sumenep-punya-aura-mistis-0EOnRV2ngf.jpg', quizTags: ['sejarah', 'edukatif', 'tenang'] },
+        { path: 'sejarah/wamassampang.html', group: 'Sejarah', tag: 'Arsip Budaya', title: 'Wamas Sampang', loc: 'Pusat Kota', img: 'https://assets.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/radarmadura/2019/09/wisata-arsip-masyarakat-wamas-satu-satunya-di-madura_m_155727.jpg', quizTags: ['sejarah', 'edukatif', 'keluarga'] },
+        { path: 'sejarah/makamratuibu.html', group: 'Sejarah', tag: 'Ziarah Leluhur', title: 'Makam Ratu Ibu Sampang', loc: 'Madegen', img: 'https://nativeindonesia.com/foto/2024/03/makam-ratu-ibu-1.jpg', quizTags: ['sejarah', 'tenang'] },
+        { path: 'sejarah/makampangerantjakraningrat.html', group: 'Sejarah', tag: 'Tokoh Sejarah', title: 'Makam Pangeran Tjakraningrat', loc: 'Sampang', img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg9Mctj1gMPDD2sM0UWZ5kZY5-75rhNuQ6xuQFPKSwlF4Nv3BaZIjQ57vojPevUVrsz-hEbiiIXVJv6dWW4Hwm5jf5YsQGlMlWZgQGSSneZuw6YWfcqYpTnNDd2u7Y2O6h7sNyYZxNh8aY/s320/MAKAM+CAKRANINGRAT+IV.jpg', quizTags: ['sejarah', 'tenang', 'edukatif'] },
+        { path: 'sejarah/situsbabarantrunojoyo.html', group: 'Sejarah', tag: 'Arkeologi', title: 'Situs Pababaran Trunojoyo', loc: 'Aeng Sareh', img: 'https://www.tempatwisata.pro/users_media/3092/trunojoyo2.jpg', quizTags: ['sejarah', 'edukatif', 'aktif'] },
+        { path: 'sejarah/rumahadatmadura.html', group: 'Sejarah', tag: 'Arsitektur Adat', title: 'Rumah Adat Madura', loc: 'Sampang', img: 'https://beritalima.com/wp-content/uploads/2020/04/IMG_20200416_110716.jpg', quizTags: ['sejarah', 'edukatif', 'foto'] },
+        { path: 'sejarah/monumenperjuangan.html', group: 'Sejarah', tag: 'Monumen', title: 'Monumen Perjuangan Sampang', loc: 'Pusat Kota', img: 'https://media.zcreators.id/crop/0x0:0x0/750x500/photo/indizone/2023/02/22/jzs7l0j/unik-monumen-kota-ini-berbentuk-tombak-ada-3-unsur-islam-di-dalamnya61.jpg', quizTags: ['sejarah', 'foto', 'keluarga'] }
     ];
+
+    // Koordinat lokasi [lat, lng]. Hanya tempat yang terverifikasi dari sumber tercantum.
+    // Tempat yang belum ada di sini otomatis tidak tampil di peta / "terdekat".
+    // Cara menambah: salin koordinat dari Google Maps (klik kanan titik > angka pertama) lalu tambahkan baris baru.
+    const PLACE_COORDS = {
+        'wisata/pantaicamplong.html': [-7.21786, 113.31958], // Jurnal Teknik ITS (7°13'4.30"S 113°19'10.49"E); cocok dgn Direktori Pariwisata Indonesia
+        'wisata/airterjuntoroan.html': [-6.89329, 113.3117], // Jurnal Teknik ITS (6°53'35.86"S 113°18'42.12"E) - satu sumber, mohon cek di Google Maps
+        'wisata/bukitjaddih.html': [-7.08311, 112.7609], // Jurnal Teknik ITS Vol.5 No.2 2016 (7°4'59.2"S 112°45'39.25"E)
+        'sejarah/astatinggi.html': [-6.997166, 113.843864] // Direktori Pariwisata Indonesia (Kemenparekraf); lokasinya di Sumenep
+    };
 
     const MAP_PINS = {
         suramadu: {
@@ -1745,17 +1757,24 @@ document.addEventListener('DOMContentLoaded', function () {
     let currentGuideTab = 'rute';
     let planView = 'list'; // 'list' | 'itinerary'
 
+    let planCache = null;
+
     function getSavedPlan() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            return raw ? JSON.parse(raw) : [];
-        } catch (err) {
-            return [];
+        if (planCache === null) {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                planCache = Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                planCache = [];
+            }
         }
+        return planCache.slice();
     }
 
     function savePlan(list) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (err) { /* abaikan */ }
+        planCache = list.slice();
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(planCache)); } catch (err) { /* abaikan */ }
     }
 
     function isSaved(path) {
@@ -1856,10 +1875,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     const header = document.getElementById('header');
+    let headerTicking = false;
     window.addEventListener('scroll', () => {
-        if (header) header.classList.toggle('scrolled', window.scrollY > 30);
-        toggleBackToTopButton();
-    });
+        if (headerTicking) return;
+        headerTicking = true;
+        requestAnimationFrame(() => {
+            headerTicking = false;
+            if (header) header.classList.toggle('scrolled', window.scrollY > 30);
+            toggleBackToTopButton();
+        });
+    }, { passive: true });
 
     // 4. Hero Slider
     const slides = document.querySelectorAll('.slide');
@@ -1881,13 +1906,28 @@ document.addEventListener('DOMContentLoaded', function () {
     function prevSlide() { if (slides.length > 0) showSlide((currentSlide - 1 + slides.length) % slides.length); }
 
     if (slides.length > 0) {
-        let slideInterval = setInterval(nextSlide, 5500);
-        const resetInterval = () => { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 5500); };
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let slideInterval = null;
+        const stopSlider = () => { clearInterval(slideInterval); slideInterval = null; };
+        const startSlider = () => {
+            stopSlider();
+            if (!document.hidden && !prefersReduced) slideInterval = setInterval(nextSlide, 5500);
+        };
+        const resetInterval = startSlider;
+
         if (nextBtn) nextBtn.addEventListener('click', () => { nextSlide(); resetInterval(); });
         if (prevBtn) prevBtn.addEventListener('click', () => { prevSlide(); resetInterval(); });
         indicators.forEach((indicator, index) => {
             indicator.addEventListener('click', () => { showSlide(index); resetInterval(); });
         });
+
+        document.addEventListener('visibilitychange', () => { document.hidden ? stopSlider() : startSlider(); });
+        const sliderBox = document.querySelector('.hero-slider');
+        if (sliderBox) {
+            sliderBox.addEventListener('mouseenter', stopSlider);
+            sliderBox.addEventListener('mouseleave', startSlider);
+        }
+        startSlider();
     }
 
     // 5. Filter terpadu untuk Wisata, Kuliner, dan Sejarah
@@ -2009,7 +2049,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const rateEl = document.getElementById('mapInfoRating');
         const linkEl = document.getElementById('mapInfoLink');
 
-        if (imgEl) { imgEl.src = pin.img; imgEl.alt = locData.title; }
+        if (imgEl) { imgEl.src = imgSrc(pin.img); imgEl.alt = locData.title; }
         if (tagEl) tagEl.textContent = locData.tag;
         if (titleEl) titleEl.textContent = locData.title;
         if (descEl) descEl.textContent = locData.desc;
@@ -2109,7 +2149,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         ${related.map(item => `
                             <a href="../${item.path}" class="grid-item" data-rel-path="${item.path}">
                                 <div class="item-img-wrap">
-                                    <img src="${item.img}" alt="${item.title}" class="item-img">
+                                    <img src="${imgSrc(item.img)}" alt="${item.title}" class="item-img">
                                 </div>
                                 <div class="item-content">
                                     <span class="item-category">${item.tag}</span>
@@ -2246,11 +2286,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function syncPlanUI() {
         const t = TRANSLATIONS[currentLang] || TRANSLATIONS.id;
         const saved = getSavedPlan();
+        const savedPaths = new Set(saved.map(i => i.path));
         const badge = document.getElementById('planCount');
         if (badge) badge.textContent = String(saved.length);
 
         document.querySelectorAll('.card-bookmark-btn').forEach(btn => {
-            const savedState = isSaved(btn.getAttribute('data-path'));
+            const savedState = savedPaths.has(btn.getAttribute('data-path'));
             btn.classList.toggle('saved', savedState);
             const icon = btn.querySelector('i');
             if (icon) icon.className = savedState ? 'fas fa-bookmark' : 'far fa-bookmark';
@@ -2258,7 +2299,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const detailSaveBtn = document.getElementById('detailSaveBtn');
         if (detailSaveBtn) {
-            const savedState = isSaved(detailSaveBtn.getAttribute('data-path'));
+            const savedState = savedPaths.has(detailSaveBtn.getAttribute('data-path'));
             detailSaveBtn.classList.toggle('saved', savedState);
             detailSaveBtn.innerHTML = savedState
                 ? `<i class="fas fa-bookmark"></i> <span>${t.detailUI.saved}</span>`
@@ -2297,6 +2338,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         refreshPlannerFromPlan();
     }
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) { planCache = null; syncPlanUI(); }
+    });
 
     function openPlanDrawer() {
         syncPlanUI();
@@ -3033,18 +3078,15 @@ document.addEventListener('DOMContentLoaded', function () {
     if (document.getElementById('home')) {
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('nav a[href^="#"]');
-        window.addEventListener('scroll', () => {
-            let currentSection = 'home';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 120;
-                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + section.clientHeight) {
-                    currentSection = section.getAttribute('id');
-                }
-            });
-            navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${currentSection}`);
-            });
+        const setActive = (id) => navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
         });
+        if ('IntersectionObserver' in window) {
+            const navIO = new IntersectionObserver((entries) => {
+                entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+            }, { rootMargin: '-120px 0px -60% 0px' });
+            sections.forEach(sec => navIO.observe(sec));
+        }
     }
 
     // 16. Lightbox galeri foto -> lihat bagian 29 (Lightbox Pro)
@@ -3629,32 +3671,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ['fa-couch', 'fa-person-hiking', 'fa-book-open'],
         ['fa-people-roof', 'fa-camera', 'fa-user']
     ];
-    const PLACE_TAGS = {
-        'wisata/pantaicamplong.html': ['pantai', 'santai', 'keluarga', 'foto'],
-        'wisata/airterjuntoroan.html': ['alam', 'aktif', 'foto'],
-        'wisata/pulaumandangin.html': ['pantai', 'aktif', 'foto'],
-        'wisata/bukitjaddih.html': ['alam', 'aktif', 'foto'],
-        'wisata/goalebar.html': ['alam', 'aktif', 'edukatif'],
-        'wisata/baharigiliketapang.html': ['pantai', 'santai', 'foto', 'tenang'],
-        'wisata/aluntrunjoyo.html': ['santai', 'keluarga'],
-        'wisata/sampangwaterpark.html': ['aktif', 'keluarga'],
-        'kuliner/satemadura.html': ['kuliner', 'santai', 'keluarga'],
-        'kuliner/bebeksinjay.html': ['kuliner', 'santai', 'keluarga'],
-        'kuliner/nasikobel.html': ['kuliner', 'edukatif'],
-        'kuliner/lenolen.html': ['kuliner', 'santai'],
-        'kuliner/nasiserpang.html': ['kuliner', 'tenang'],
-        'kuliner/sotomadura.html': ['kuliner', 'santai', 'keluarga'],
-        'kuliner/lontongcampur.html': ['kuliner', 'santai', 'tenang'],
-        'kuliner/kueladrang.html': ['kuliner', 'edukatif', 'keluarga'],
-        'sejarah/masjidjamisampang.html': ['sejarah', 'tenang', 'edukatif'],
-        'sejarah/astatinggi.html': ['sejarah', 'edukatif', 'tenang'],
-        'sejarah/wamassampang.html': ['sejarah', 'edukatif', 'keluarga'],
-        'sejarah/makamratuibu.html': ['sejarah', 'tenang'],
-        'sejarah/makampangerantjakraningrat.html': ['sejarah', 'tenang', 'edukatif'],
-        'sejarah/situsbabarantrunojoyo.html': ['sejarah', 'edukatif', 'aktif'],
-        'sejarah/rumahadatmadura.html': ['sejarah', 'edukatif', 'foto'],
-        'sejarah/monumenperjuangan.html': ['sejarah', 'foto', 'keluarga']
-    };
+    const PLACE_TAGS = Object.fromEntries(CATALOG.map(i => [i.path, i.quizTags || []]));
     let quizState = { step: 0, answers: [] };
 
     function quizPicks() {
@@ -3710,7 +3727,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 return `
                     <div class="quiz-result-item">
                         <span class="quiz-result-rank">${i + 1}</span>
-                        <img src="${item.img}" alt="${loc.title}" loading="lazy" referrerpolicy="no-referrer">
+                        <img src="${imgSrc(item.img)}" alt="${loc.title}" loading="lazy" referrerpolicy="no-referrer">
                         <div class="quiz-result-body">
                             <span>${loc.cat}</span>
                             <h4>${loc.title}</h4>
@@ -3882,11 +3899,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 24. Auto-Itinerary di drawer Rencana
     // ---------------------------------------------------------------
     // Hanya dipakai untuk mengurutkan agar lokasi yang berdekatan berurutan (tidak ditampilkan ke pengunjung)
-    const PLACE_ZONE = {
-        'wisata/pantaicamplong.html': 1, 'wisata/pulaumandangin.html': 1,
-        'wisata/bukitjaddih.html': 2,
-        'wisata/airterjuntoroan.html': 3, 'wisata/baharigiliketapang.html': 3
-    };
+    const PLACE_ZONE = Object.fromEntries(CATALOG.filter(i => i.zone).map(i => [i.path, i.zone]));
     const SLOT_ORDER = ['morning', 'lunch', 'afternoon', 'dinner'];
 
     function buildItinerary(saved) {
@@ -3979,6 +3992,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const t = tx();
         paintThemeButton();
         paintItineraryBtn();
+        if (geoPaintLang) geoPaintLang();
 
         const navPlanner = document.querySelector('#nav-menu a[href="#perencana"]');
         if (navPlanner) navPlanner.textContent = t.navPlanner;
@@ -4822,7 +4836,7 @@ document.addEventListener('DOMContentLoaded', function () {
         };
         const GROUP_ICON = { Wisata: 'fa-umbrella-beach', Kuliner: 'fa-utensils', Sejarah: 'fa-landmark' };
         const group = detailItem.group;
-        const heroSrc = (mainImg && (mainImg.getAttribute('src') || mainImg.src)) || detailItem.img;
+        const heroSrc = (mainImg && (mainImg.getAttribute('src') || mainImg.src)) || imgSrc(detailItem.img);
 
         section.classList.add('dp-pro');
         if (!container.id) container.id = 'dpMain';
@@ -5154,6 +5168,205 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    // ---------------------------------------------------------------
+    // 36. Peta lokasi nyata (Leaflet + OpenStreetMap) & "Terdekat dari saya"
+    // ---------------------------------------------------------------
+    var geoPaintLang = null;
+    (function setupGeoMap() {
+        const block = document.getElementById('geoMapBlock');
+        const mapEl = document.getElementById('geoMap');
+        if (!block || !mapEl) return;
+
+        const points = CATALOG.filter(i => PLACE_COORDS[i.path])
+            .map(i => ({ item: i, lat: PLACE_COORDS[i.path][0], lng: PLACE_COORDS[i.path][1] }));
+        if (!points.length) { block.hidden = true; return; }
+
+        // Bahasa Madura memakai teks Indonesia (belum ada terjemahan khusus)
+        const GEO_I18N = {
+            id: { title: 'Peta Lokasi Nyata', sub: 'Titik lokasi destinasi di peta OpenStreetMap. Klik pin untuk melihat detail.', near: 'Terdekat dari saya', busy: 'Mencari lokasi…', nearTitle: 'Destinasi terdekat', straight: 'jarak garis lurus', km: 'km', you: 'Lokasi kamu', open: 'Buka halaman detail', note: 'Lokasimu hanya diproses di browser ini dan tidak dikirim ke server mana pun.', aria: 'Peta lokasi destinasi wisata Sampang', mapFail: 'Peta gagal dimuat. Periksa koneksi internet lalu muat ulang.', denied: 'Izin lokasi ditolak. Aktifkan izin lokasi di browser untuk memakai fitur ini.', unavailable: 'Lokasi tidak tersedia saat ini. Coba lagi.', unsupported: 'Browser ini tidak mendukung layanan lokasi.' },
+            en: { title: 'Real Location Map', sub: 'Destination pins on an OpenStreetMap map. Click a pin for details.', near: 'Nearest to me', busy: 'Finding your location…', nearTitle: 'Nearest destinations', straight: 'straight-line distance', km: 'km', you: 'Your location', open: 'Open detail page', note: 'Your location is processed only in this browser and is never sent to any server.', aria: 'Map of Sampang tourist destinations', mapFail: 'The map failed to load. Check your connection and reload.', denied: 'Location permission denied. Enable location access in your browser to use this feature.', unavailable: 'Location is unavailable right now. Please try again.', unsupported: 'This browser does not support location services.' },
+            ar: { title: 'خريطة المواقع الحقيقية', sub: 'مواقع الوجهات على خريطة OpenStreetMap. اضغط على الدبوس لعرض التفاصيل.', near: 'الأقرب إليّ', busy: 'جارٍ تحديد موقعك…', nearTitle: 'أقرب الوجهات', straight: 'المسافة المباشرة', km: 'كم', you: 'موقعك', open: 'فتح صفحة التفاصيل', note: 'تتم معالجة موقعك داخل هذا المتصفح فقط ولا يُرسل إلى أي خادم.', aria: 'خريطة الوجهات السياحية في سامبانغ', mapFail: 'تعذّر تحميل الخريطة. تحقق من الاتصال ثم أعد التحميل.', denied: 'تم رفض إذن الموقع. فعّل إذن الموقع في المتصفح لاستخدام هذه الميزة.', unavailable: 'الموقع غير متاح حاليًا. حاول مرة أخرى.', unsupported: 'هذا المتصفح لا يدعم خدمات الموقع.' },
+            zh: { title: '实景位置地图', sub: '基于 OpenStreetMap 的景点位置。点击图钉查看详情。', near: '离我最近', busy: '正在定位…', nearTitle: '最近的景点', straight: '直线距离', km: '公里', you: '你的位置', open: '打开详情页', note: '你的位置仅在本浏览器中处理，不会发送到任何服务器。', aria: '桑邦旅游景点地图', mapFail: '地图加载失败，请检查网络后刷新。', denied: '位置权限被拒绝。请在浏览器中允许定位后再使用此功能。', unavailable: '暂时无法获取位置，请重试。', unsupported: '此浏览器不支持定位服务。' }
+        };
+        const G = () => GEO_I18N[currentLang] || GEO_I18N.id;
+        const LEAFLET_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';
+        const LEAFLET_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';
+
+        const nearBtn = document.getElementById('geoNearBtn');
+        const nearLabel = document.getElementById('geoNearLabel');
+        const nearList = document.getElementById('geoNearList');
+        let map = null;
+        let userPos = null;
+        let userMarker = null;
+        let busy = false;
+        let leafletPromise = null;
+        let leafletCssAdded = false;
+
+        function loadLeaflet() {
+            if (window.L && window.L.map) return Promise.resolve(window.L);
+            if (leafletPromise) return leafletPromise;
+            leafletPromise = new Promise((resolve, reject) => {
+                if (!leafletCssAdded) {
+                    const css = document.createElement('link');
+                    css.rel = 'stylesheet';
+                    css.href = LEAFLET_CSS;
+                    document.head.appendChild(css);
+                    leafletCssAdded = true;
+                }
+                const js = document.createElement('script');
+                js.src = LEAFLET_JS;
+                js.async = true;
+                js.onload = () => resolve(window.L);
+                js.onerror = () => { leafletPromise = null; js.remove(); reject(new Error('leaflet')); };
+                document.head.appendChild(js);
+            });
+            return leafletPromise;
+        }
+
+        function popupFor(p) {
+            const wrap = document.createElement('div');
+            wrap.className = 'geo-popup';
+            const title = document.createElement('strong');
+            title.textContent = getLocalizedCardText(p.item).title;
+            const loc = document.createElement('small');
+            loc.textContent = p.item.loc;
+            const link = document.createElement('a');
+            link.href = pathPrefix + p.item.path;
+            link.textContent = G().open;
+            wrap.append(title, loc, link);
+            return wrap;
+        }
+
+        async function initMap() {
+            if (map) return map;
+            try { await loadLeaflet(); } catch (err) {
+                mapEl.classList.add('geo-map-failed');
+                mapEl.textContent = G().mapFail;
+                return null;
+            }
+            const Lf = window.L;
+            mapEl.classList.remove('geo-map-failed');
+            mapEl.textContent = '';
+            map = Lf.map(mapEl, { scrollWheelZoom: false });
+            Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 18,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+            }).addTo(map);
+            points.forEach(p => {
+                const icon = Lf.divIcon({
+                    className: 'geo-pin-wrap',
+                    html: '<span class="geo-pin"><i class="fas fa-location-dot" aria-hidden="true"></i></span>',
+                    iconSize: [34, 34], iconAnchor: [17, 32], popupAnchor: [0, -28]
+                });
+                Lf.marker([p.lat, p.lng], { icon, title: getLocalizedCardText(p.item).title, keyboard: true })
+                    .addTo(map)
+                    .bindPopup(() => popupFor(p));
+            });
+            map.fitBounds(Lf.latLngBounds(points.map(p => [p.lat, p.lng])), { padding: [36, 36], maxZoom: 11 });
+            return map;
+        }
+
+        const toRad = (d) => d * Math.PI / 180;
+        function distKm(aLat, aLng, bLat, bLng) {
+            const dLat = toRad(bLat - aLat);
+            const dLng = toRad(bLng - aLng);
+            const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(aLat)) * Math.cos(toRad(bLat)) * Math.sin(dLng / 2) ** 2;
+            return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+        }
+
+        function fmtKm(km) {
+            const loc = currentLang === 'mad' ? 'id' : currentLang;
+            try { return new Intl.NumberFormat(loc, { maximumFractionDigits: km < 10 ? 1 : 0 }).format(km); }
+            catch (err) { return String(Math.round(km * 10) / 10); }
+        }
+
+        function sortedByDistance() {
+            return points
+                .map(p => ({ p, km: distKm(userPos.lat, userPos.lng, p.lat, p.lng) }))
+                .sort((a, b) => a.km - b.km);
+        }
+
+        function renderNear() {
+            if (!userPos) { nearList.hidden = true; nearList.textContent = ''; return; }
+            const Lx = G();
+            nearList.textContent = '';
+            sortedByDistance().slice(0, 5).forEach(({ p, km }) => {
+                const li = document.createElement('li');
+                const left = document.createElement('div');
+                const a = document.createElement('a');
+                a.href = pathPrefix + p.item.path;
+                a.textContent = getLocalizedCardText(p.item).title;
+                const small = document.createElement('small');
+                small.textContent = `${p.item.loc} • ${Lx.straight}`;
+                left.append(a, small);
+                const dist = document.createElement('span');
+                dist.className = 'geo-near-dist';
+                dist.textContent = `${fmtKm(km)} ${Lx.km}`;
+                li.append(left, dist);
+                nearList.appendChild(li);
+            });
+            nearList.setAttribute('aria-label', Lx.nearTitle);
+            nearList.hidden = false;
+        }
+
+        function showUserOnMap() {
+            if (!map || !userPos || !window.L) return;
+            const Lf = window.L;
+            if (userMarker) userMarker.remove();
+            userMarker = Lf.circleMarker([userPos.lat, userPos.lng], { radius: 9, weight: 3, color: '#ffffff', fillColor: '#2563eb', fillOpacity: 1 })
+                .addTo(map)
+                .bindTooltip(G().you);
+            const nearest = sortedByDistance()[0].p;
+            map.fitBounds([[userPos.lat, userPos.lng], [nearest.lat, nearest.lng]], { padding: [48, 48], maxZoom: 13 });
+        }
+
+        function paintLang() {
+            const Lx = G();
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('geoMapTitle', Lx.title);
+            set('geoMapSub', Lx.sub);
+            set('geoMapNote', Lx.note);
+            if (nearLabel) nearLabel.textContent = busy ? Lx.busy : Lx.near;
+            mapEl.setAttribute('aria-label', Lx.aria);
+            if (mapEl.classList.contains('geo-map-failed')) mapEl.textContent = Lx.mapFail;
+            renderNear();
+        }
+        geoPaintLang = paintLang;
+
+        function setBusy(v) {
+            busy = v;
+            nearBtn.disabled = v;
+            nearBtn.setAttribute('aria-busy', String(v));
+            nearLabel.textContent = v ? G().busy : G().near;
+        }
+
+        nearBtn.addEventListener('click', () => {
+            if (!navigator.geolocation) { showToast(G().unsupported, { icon: 'fa-location-crosshairs' }); return; }
+            setBusy(true);
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                renderNear();
+                const m = await initMap();
+                if (m) showUserOnMap();
+                setBusy(false);
+            }, (err) => {
+                setBusy(false);
+                showToast(err && err.code === 1 ? G().denied : G().unavailable, { icon: 'fa-location-crosshairs', duration: 6000 });
+            }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+        });
+
+        // Muat Leaflet hanya saat blok peta mendekati layar (hemat kuota)
+        if ('IntersectionObserver' in window) {
+            const geoIO = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) { geoIO.disconnect(); initMap(); }
+            }, { rootMargin: '300px 0px' });
+            geoIO.observe(block);
+        } else {
+            initMap();
+        }
+        paintLang();
+    })();
 
     applyLanguage(currentLang);
     toggleBackToTopButton();
